@@ -108,3 +108,17 @@ Repository 不保存：
 Claude 完整包依實測上傳拒絕訊息採 200 檔上限，建包預算為 190 檔（含 bundle-manifest.json），超過即失敗；ZIP 不加入目錄 entry。各平台設定集中在 scripts/verify_portable_bundle.py 的 TARGET_PROFILES，其他三平台不精簡內容。
 
 Claude 僅省略 agents/openai.yaml，將 schemas 及 core/governance、visual、director、pedagogy、presentation 的純 Markdown 合併為各目錄 BUNDLE_REFERENCE.md。全部原文保留，只重寫本機路徑為章節引用，逐節 hash 與原路徑對照寫入 manifest；JSON schema 與腳本原路徑不動。沒有停用四學、平板、決策或教學記憶。其他平台 adapter 與 launcher 保留作交接參考，不作 Claude 入口。品質 docs 和引用的 tests 文件保留。此為檔案及引用驗證，尚未證明 claude.ai 實際上傳或執行成功。
+
+## 改一次規則，五平台重新讀取
+
+日常修改 Core／skills 的共用規則並發布 GitHub；各平台使用薄 Launcher，輸入「重新讀取 V-MAX」後核對回條的 commit。共用契約見 `core/governance/shared-platform-loading-policy.md`。
+
+| 平台 | REMOTE 入口 |
+| --- | --- |
+| Antigravity | launchers/vmax-teaching-skills-antigravity/SKILL.md |
+| Gemini App／CLI | launchers/vmax-teaching-skills-gemini/SKILL.md |
+| ChatGPT Work | chatgpt-work/vmax-teaching-skills/SKILL.md |
+| Codex | launchers/vmax-teaching-skills-codex/SKILL.md |
+| Claude／Claude Code | launchers/vmax-teaching-skills-claude/SKILL.md |
+
+既有厚入口需一次性替換；資料夾安裝時使用與 frontmatter name 相同的名稱，ChatGPT 歷史來源路徑保留。Codex 原 Plugin／同步模式仍可選用，不能再重複啟用 REMOTE 入口。Gemini App 需實際確認 GitHub 原文可讀；沒有讀取能力時改用明確更新的快照包。完整離線包不會自動更新。平台工具與模型輸出仍需分別驗收。

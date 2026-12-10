@@ -1,20 +1,25 @@
-# V-MAX Manifest 3.10.6
+# V-MAX Manifest 3.10.7
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.6
+vmax_manifest_version: 3.10.7
 bootstrap: V-MAX_BOOTSTRAP.md
+gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
+codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
+shared_platform_loading: { path: core/governance/shared-platform-loading-policy.md, current_version: "1.0" }
+gemini_launcher: { path: launchers/vmax-teaching-skills-gemini/SKILL.md, current_version: "1.0" }
+codex_launcher: { path: launchers/vmax-teaching-skills-codex/SKILL.md, current_version: "1.0" }
 classroom_image_slide_policy: { path: core/presentation/classroom-image-slide-policy.md, current_version: "1.6" }
-claude_launcher: { path: launchers/vmax-teaching-skills-claude/SKILL.md, current_version: "1.0" }
-antigravity_launcher: { path: launchers/vmax-teaching-skills-antigravity/SKILL.md, current_version: "1.0" }
-antigravity_adapter: { path: adapters/antigravity.md, current_version: "1.2" }
+claude_launcher: { path: launchers/vmax-teaching-skills-claude/SKILL.md, current_version: "1.1" }
+antigravity_launcher: { path: launchers/vmax-teaching-skills-antigravity/SKILL.md, current_version: "1.1" }
+antigravity_adapter: { path: adapters/antigravity.md, current_version: "1.3" }
 course_orchestrator: { path: skills/vmax-course-orchestrator/SKILL.md, current_version: "0.6.1" }
 character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.5.1" }
 font_safety: { path: skills/traditional-chinese-font-safety/SKILL.md, current_version: "1.2.3" }
 lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_version: "1.6.1" }
 portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.1" }
-claude_adapter: { path: adapters/claude.md, current_version: "1.1" }
+claude_adapter: { path: adapters/claude.md, current_version: "1.2" }
 knowledge_lab_ordering: { path: core/director/knowledge-lab-ordering-policy.md, current_version: "1.10" }
 lesson_knowledge_builder: { path: skills/chinese-lesson-knowledge-builder/SKILL.md, current_version: "0.3.5" }
 learning_module_builder: { path: skills/learning-module-builder/SKILL.md, current_version: "0.2.1" }
@@ -23,13 +28,13 @@ role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.1" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.1" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.3" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.5" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
 contextual_enrichment_policy: { path: core/director/contextual-enrichment-policy.md, current_version: "1.2" }
 pedagogy_method_integration: { path: core/pedagogy/pedagogy-method-integration.md, current_version: "1.2" }
-bootstrap_policy: { path: V-MAX_BOOTSTRAP.md, current_version: "1.8.1" }
+bootstrap_policy: { path: V-MAX_BOOTSTRAP.md, current_version: "1.8.2" }
 lesson_master_preflight: { path: core/governance/lesson-master-preflight.md, current_version: 1.1 }
 runtime_contract: runtime/lesson-state.md
 runtime_contract_version: 2.6
@@ -40,9 +45,9 @@ step1_source_anchor_policy: { path: core/governance/step1-source-anchor-policy.m
 chinese_textbook_transcriber: { path: skills/chinese-textbook-transcriber/SKILL.md, current_version: "0.4.6" }
 presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.6" }
 idiom_expression_policy: { path: core/director/idiom-expression-visualization-policy.md, current_version: "1.2" }
-chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.15" }
-front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.1" }
-chatgpt_work_launcher: { path: chatgpt-work/vmax-teaching-skills/SKILL.md, current_version: "2.2" }
+chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.16" }
+front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
+chatgpt_work_launcher: { path: chatgpt-work/vmax-teaching-skills/SKILL.md, current_version: "2.3" }
 main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.2" }
 cloud_checkpoint_policy: { path: core/governance/cloud-checkpoint-policy.md, current_version: 1.2 }
 executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3.1.1" }
