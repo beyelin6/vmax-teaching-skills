@@ -68,7 +68,7 @@ class ApprovalContracts(unittest.TestCase):
 class WorkflowContracts(unittest.TestCase):
     def test_grouped_stage_order_matches_canonical_policy(self):
         canonical = read("core/governance/chinese-visual-presentation-workflow.md")
-        expected = re.findall(r"^\| (VP\w+) \|", canonical, re.MULTILINE)
+        expected = re.findall(r"^\| (VP\w+) \|", canonical.replace("\\_", "_"), re.MULTILINE)
         self.assertTrue(expected)
         def sequence(path):
             text = read(path)
