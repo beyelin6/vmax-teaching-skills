@@ -1,4 +1,6 @@
-# V-MAX Adapter｜Claude 1.1
+# V-MAX Adapter｜Claude 1.2
+
+共用載入與更新依 `core/governance/shared-platform-loading-policy.md`。本 Adapter 的流程重述僅供工具轉譯參考；階段、核准、standalone 路由與續作以同一快照的 Bootstrap／Core 為準，不另設平台 Gate。
 
 優先使用 `launchers/vmax-teaching-skills-claude/SKILL.md` 的 REMOTE 輕量入口，從 GitHub 同一 commit 讀取共用規則；新任務、跨大階段及教師要求時檢查更新。
 

@@ -1,4 +1,6 @@
-# V-MAX Adapter｜Antigravity 1.2
+# V-MAX Adapter｜Antigravity 1.3
+
+共用載入與更新依 `core/governance/shared-platform-loading-policy.md`。本 Adapter 的流程重述僅供工具轉譯參考；階段、核准、standalone 路由與續作以同一快照的 Bootstrap／Core 為準，不另設平台 Gate。
 
 ## 定位與載入
 

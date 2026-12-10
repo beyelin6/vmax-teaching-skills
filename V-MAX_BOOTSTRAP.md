@@ -1,4 +1,4 @@
-# V-MAX Bootstrap 1.8.1
+# V-MAX Bootstrap 1.8.2
 
 ## 目的
 
@@ -134,3 +134,7 @@ SOURCE 0／STEP 1 的來源擷取不以 LKB 或本 Preflight 為前置條件。�
 > GitHub 發布規格；選定快照執行規則；每課綁定後端保存生命週期。
 
 > 語詞隨文理解；句型回到原句；修辭從文本發現。
+
+## 跨平台共用入口
+
+REMOTE 入口與「重新讀取 V-MAX」依 `core/governance/shared-platform-loading-policy.md`；入口只啟動載入，任務與教學規則由本快照的共用 Core 決定。

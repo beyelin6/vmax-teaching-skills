@@ -5,7 +5,7 @@ description: V-MAX 國語整課教材與視覺簡報的總入口。當教師要�
 
 # V-MAX Teaching Skills Front Door
 
-版本：1.9.1
+版本：1.9.2
 
 Before starting any presentation task, initialize or read the lesson's `00_施工中_接續區` and follow `core/governance/working-handoff-area-policy.md`. Conversation memory is never the sole handoff source.
 
@@ -52,3 +52,7 @@ Front Door 必須確認 load receipt、canonical files、runtime、teacher revie
 ## STEP 1 整合擷取
 
 SOURCE 0／STEP 1、重新製作或來源補漏時，必讀 `core/governance/step1-source-anchor-policy.md` 第 G 節。依既定清單完成所有可查頁區與類別，包含多音字旁欄補充；階段內持續處理，剩餘缺口集中詢問，來源完整後，國語簡報在 VP1 完成候選分析再集中送審；DETAILED_LESSON 才單獨停 HOLD 1。LKB、成語延伸選教、風格、角色、頁數及代表頁不作為 STEP 1 前置條件。
+
+## 跨平台共用入口
+
+REMOTE 入口與「重新讀取 V-MAX」依 `core/governance/shared-platform-loading-policy.md`；入口只啟動載入，任務與教學規則由本快照的共用 Core 決定。

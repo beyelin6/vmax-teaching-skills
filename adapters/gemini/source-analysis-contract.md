@@ -1,5 +1,7 @@
 # Gemini Source Analysis Contract 1.0
 
+本檔保留來源分析證據與母檔細節；共用 Bootstrap／workflow 決定階段、核准與載入。歷史 Gemini Gate 名稱只用於讀舊報告，不新增平台關卡。
+
 ## 目的
 
 防止 Gemini 收到新教材後直接製作成品，或以短摘要冒充完整的該課知識分析；同時避免每次任務重跑已完成的教材分析。本合約只約束 Gemini 執行方式，不改寫 V-MAX Core 的正式知識分類。

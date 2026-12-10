@@ -1,4 +1,6 @@
-# V-MAX Adapter｜ChatGPT 1.15
+# V-MAX Adapter｜ChatGPT 1.16
+
+共用載入與更新依 `core/governance/shared-platform-loading-policy.md`。本 Adapter 的流程重述僅供工具轉譯參考；階段、核准、standalone 路由與續作以同一快照的 Bootstrap／Core 為準，不另設平台 Gate。
 
 
 所有來源載入、Drive／本機讀寫及離線分支依 `core/governance/portable-runtime-policy.md`；下文 Drive 為該後端的實作，不限制已綁定 LOCAL／HANDOFF 的課程。

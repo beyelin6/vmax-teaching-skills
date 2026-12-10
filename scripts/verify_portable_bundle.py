@@ -55,7 +55,7 @@ def verify(root):
     for path in root.rglob("*.md"):
         text = path.read_text(encoding="utf-8")
         for filename, anchor in re.findall(r"([\w/-]+/BUNDLE_REFERENCE\.md)#(ref-[\w-]+)", text):
-            dest = root / filename
+            dest = root / filename.lstrip("/")
             if not dest.is_file() or f'id="{anchor}"' not in dest.read_text(encoding="utf-8"):
                 raise ValueError(f"Missing reference anchor: {filename}#{anchor}")
         for ref in re.findall(r"(?:skills|chatgpt-work)/[\w-]+/MODULE\.md", text):
