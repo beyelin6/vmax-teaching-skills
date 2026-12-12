@@ -77,6 +77,10 @@ class WorkflowContracts(unittest.TestCase):
                      "skills/vmax-golden-path-executor/SKILL.md", "V-MAX_MANIFEST.md"):
             with self.subTest(path=path):
                 self.assertEqual(sequence(path), expected)
+                batch = next(line for line in read(path).splitlines() if "VP5_BATCH_REVIEW｜" in line)
+                self.assertIn("每批 QA", batch)
+                self.assertIn("有效連續授權", batch)
+                self.assertIn("否則等教師核准", batch)
 
     def test_no_idiom_runtime_keeps_confirmation_gate(self):
         text = read("runtime/lesson-state.md")

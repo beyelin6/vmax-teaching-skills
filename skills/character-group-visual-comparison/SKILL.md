@@ -5,11 +5,11 @@ description: 將形近字、字群比較與多音字轉成清楚、可投影、�
 
 # V-MAX Character Group Visual Comparison Skill
 
-版本：1.5.1
+版本：1.5.2
 
 ## 詳細規格與版型參考（按需載入）
 
-執行細部頁型配置、欄位定義或範例核對時，讀取 `references/page-type-and-layout-rules.md`。
+決定角色分組、每頁容量或比較頁配置，或核對欄位與範例前，先讀取 `references/page-type-and-layout-rules.md`。
 
 ## 目的
 

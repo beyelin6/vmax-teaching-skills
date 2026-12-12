@@ -1,6 +1,6 @@
 # 可攜載入與進度保存政策
 
-版本：1.1
+版本：1.2
 
 ## 權責與適用範圍
 
@@ -28,6 +28,15 @@
 | VP5 施工 | Preconstruction、Batch Lock、Renderer、Render Request、適用頁型／字型／標記與 QA；規劃文件未變可沿用 |
 | 教師審核 | Teacher Review View；一次集中審核完整大階段 |
 | 交付 | Quality、Delivery、選定儲存後端的歸檔要求 |
+
+### 選用與延伸模組路由
+
+以下模組依教師需求或特定階段按需啟用，不強制插入每次 `CHINESE_VISUAL_PRESENTATION` 主線：
+
+- `skills/strategy-recommender/SKILL.md`：比較或選擇教學策略候選時呼叫，產出 `AI_SUGGESTION` 供 `teaching-strategy-builder` 與教師確認。
+- `skills/director-designer/SKILL.md`：需要在 Visual Grammar、Slide Architecture 或 Renderer 之前設計觀看路徑、節奏與 `Director Map／Shot Map` 時呼叫。
+- `skills/language-application-builder/SKILL.md`：完整課程需要規劃語文應用套組（短文創作單＋其他語文任務）時呼叫；單獨製作短文單直接使用 `postlesson-short-writing-worksheet`。
+- `skills/teaching-memory-recorder/SKILL.md`：實際授課或公開觀課結束後，記錄教學成效、迷思與下次修改建議以累積 Teaching Memory。
 
 ## 每課唯一狀態來源
 

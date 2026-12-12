@@ -5,11 +5,11 @@ description: 將教材鎖定主檔或已確認的預習題目製成國小國語�
 
 # V-MAX Pre-study Worksheet Skill
 
-版本：1.6.1
+版本：1.6.2
 
 ## 詳細規格與版型參考（按需載入）
 
-執行細部頁型配置、欄位定義或範例核對時，讀取 `references/layout-and-field-spec.md`。
+核對教材來源、選擇預習內容、設計題型或配置版面，或核對欄位與範例前，先讀取 `references/layout-and-field-spec.md`。
 
 ## 目的
 

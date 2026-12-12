@@ -5,7 +5,7 @@ description: 管理單課教材專案的完整工作流、工作模式、狀態�
 
 # V-MAX Course Orchestrator
 
-版本：0.6.1
+版本：0.6.2
 
 ## Canonical Entry Gate
 
@@ -287,9 +287,4 @@ Patch 開始前確認：
 
 ## 選用與延伸模組路由
 
-以下模組依教師需求或特定階段按需啟用，不強制插入每次 `CHINESE_VISUAL_PRESENTATION` 主線：
-
-- `strategy-recommender`：比較或選擇教學策略候選時呼叫，產出 `AI_SUGGESTION` 供 `teaching-strategy-builder` 與教師確認。
-- `director-designer`：需要在 Visual Grammar、Slide Architecture 或 Renderer 之前設計觀看路徑、節奏與 `Director Map／Shot Map` 時呼叫。
-- `language-application-builder`：完整課程需要規劃語文應用套組（短文創作單＋其他語文任務）時呼叫；單獨製作短文單直接使用 `postlesson-short-writing-worksheet`。
-- `teaching-memory-recorder`：實際授課或公開觀課結束後，記錄教學成效、迷思與下次修改建議以累積 Teaching Memory。
+依 `core/governance/portable-runtime-policy.md` 的「選用與延伸模組路由」判斷目前任務應讀的技能。

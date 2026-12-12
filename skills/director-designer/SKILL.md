@@ -5,11 +5,11 @@ description: 將已核准的教材 DNA、Lesson Intent、Learning Profile 與 Te
 
 # Director Designer
 
-版本：2.3.1
+版本：2.3.2
 
 ## 詳細規格與版型參考（按需載入）
 
-執行細部頁型配置、欄位定義或範例核對時，讀取 `references/director-and-shot-map-spec.md`。
+規劃觀看路徑、角色關係、導演圖或分鏡，或核對欄位與範例前，先讀取 `references/director-and-shot-map-spec.md`。
 
 ## 目的
 
