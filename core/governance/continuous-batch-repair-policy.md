@@ -34,6 +34,6 @@
 
 ## 可續作保存與交付
 
-依正式 storage_binding 非破壞性保存：授權事件、母稿版本、已完成／待修／未開始 page_id、錯誤類型、嘗試次數、最新資產引用與 hash、QA 證據、最後完成位置與下一合法動作；讀回驗證。正式後端斷線依 Portable Runtime Policy 保存 pending 副本，不能冒稱同步或以 pending 狀態跨越既有關卡。
+依 `runtime/lesson-state.md` 的 `presentation_confirmation.continuous_run` 欄位與正式 storage_binding 非破壞性保存：授權事件、母稿版本、已完成／待修／未開始 page_id、錯誤類型、嘗試次數、最新資產引用與 hash、QA 證據、最後完成位置與下一合法動作；讀回驗證。正式後端斷線依 Portable Runtime Policy 保存 pending 副本，不能冒稱同步或以 pending 狀態跨越既有關卡。
 
 「繼續」先核對 checkpoint、授權與來源版本，只接未完成工作；保留已驗證頁面。同一失敗的重試次數跨回合保留，不能靠新回合無限重試；教師明確要求重試才記新授權。全課完成需逐頁實際資產、QA、頁序與頁數完整性、指定匯出／歸檔驗證通過；提示詞與部分預覽不算全課交付。

@@ -93,7 +93,7 @@ Render Request 正式區分 `PRE_LAYOUT` 與 `RENDER_READY`。只有 `RENDER_REA
 Front Door 1.9.1 依 Portable Runtime Policy 按階段載入；快照不變且原文仍在時重用。完整包支援 BUNDLED，完整 checkout 支援 REPOSITORY，輕量入口使用 REMOTE／可信 LKG。真正施工才載入適用 Renderer／QA／schema，VP1 不載視覺鏈，VP3 不提前要求 VP4 資產。
 
 ## Downstream Alignment
-Execution Rules 1.9 / Presentation Engine 0.12.1 / Renderer Contract 2.1 / Image Renderer 2.10.2 / Quality Gate 3.5 / Visual Drift 1.2 / Text Layer 1.7 / Classroom Language 1.9 / Paragraph Text Page 1.4 / Render Request 2.3 / Slide Script object-composition-glyph-anchor-idiom-layout-v4-paragraph-placement / Main Workflow 3.2 / Front Door 1.9.1 / ChatGPT Work Launcher 2.2。
+下游模組版本與 schema 契約以本檔 `Current Canonical Files` 為準。
 
 ## Lesson Architecture and Variants
 
@@ -123,7 +123,7 @@ GitHub 保存規格；每課即時 Runtime State 以 Google Drive 為權威。�
 
 ## 國語簡報施工前確認與成語雙軌
 
-共用規則版本 1.6：`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；「逐頁施工稿 → 停等確認 → 代表頁逐類驗證 → 小批次／逐批確認」不可跳過。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
+`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；逐頁稿與代表頁須依原流程核准；小批次依授權採逐批審核或連續執行，詳見 `core/governance/continuous-batch-repair-policy.md`。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
 
 ## STEP 1 完整擷取與階段邊界
 
@@ -131,8 +131,8 @@ Source Anchor Policy 1.10 是完整擷取與集中審核的 canonical：同 stag
 
 ## ChatGPT Launcher 階段載入
 
-Launcher 2.3 / Bootstrap 1.8.2 / ChatGPT Adapter 1.16：先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
+先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
 
 ## 來源續作與核准保留
 
-Executor 3.1.1 / Source Anchor 1.10 / Recognition-only 1.3 / HOLD Interface 2.0 / Continuation State Gate 1.9：同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 2.3 依 main 按需載入本次修正。
+同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 依 main 按需載入本次修正。

@@ -20,7 +20,7 @@ from verify_portable_bundle import verify
 class PortableBundleTests(unittest.TestCase):
     def test_targets_have_one_entry_and_required_quality_docs(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for target in ("claude", "chatgpt", "antigravity", "codex"):
+            for target in ("claude", "chatgpt", "antigravity", "codex", "gemini"):
                 with self.subTest(target=target):
                     root, archive = build(tmp, target)
                     manifest = verify(root)
@@ -102,7 +102,7 @@ class PortableBundleTests(unittest.TestCase):
     def test_other_targets_keep_all_source_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             names, _, _, _ = source_inventory(ROOT)
-            for target in ("chatgpt", "antigravity", "codex"):
+            for target in ("chatgpt", "antigravity", "codex", "gemini"):
                 root, _ = build(tmp, target)
                 info = verify(root)
                 self.assertEqual(info["relocated_references"], {})

@@ -40,7 +40,7 @@ ChatGPT Work 不應把 `skills/` 下的所有模組逐一保存為個人技能�
 
 ## 可攜安裝包（Plugin 0.5.0）
 
-可使用 `scripts/build_portable_bundle.py --output <repo外的新資料夾>` 產生 Claude、ChatGPT、Antigravity 與 Codex 的資料夾及 zip；不自動安裝或改動既有課程。每包根目錄為 `vmax-chinese-teaching`，只有一份 SKILL.md，內部技能改名 MODULE.md 並重寫本機引用。既有 GitHub 輕量 Launcher 路徑保留；輸出的入口資料夾與 name 一致。
+可使用 `scripts/build_portable_bundle.py --output <repo外的新資料夾>` 產生 Claude、ChatGPT、Antigravity、Codex 與 Gemini 的資料夾及 zip；不自動安裝或改動既有課程。每包根目錄為 `vmax-chinese-teaching`，只有一份 SKILL.md，內部技能改名 MODULE.md 並重寫本機引用。既有 GitHub 輕量 Launcher 路徑保留；輸出的入口資料夾與 name 一致。
 
 完整包從內附 VERSION／Manifest 執行，不依賴即時 GitHub。`bundle-manifest.json` 記錄來源 commit、修改狀態與每檔 hash；用 `scripts/verify_portable_bundle.py <包根目錄>` 檢查。保留被引用的 docs、schemas、scripts、資源與回歸案例，不一律排除 docs。不要在同一環境同時安裝完整包與舊同用途入口。
 
@@ -105,7 +105,7 @@ Repository 不保存：
 
 ### Claude.ai 檔案數限制
 
-Claude 完整包依實測上傳拒絕訊息採 200 檔上限，建包預算為 190 檔（含 bundle-manifest.json），超過即失敗；ZIP 不加入目錄 entry。各平台設定集中在 scripts/verify_portable_bundle.py 的 TARGET_PROFILES，其他三平台不精簡內容。
+Claude 完整包依實測上傳拒絕訊息採 200 檔上限，建包預算為 190 檔（含 bundle-manifest.json），超過即失敗；ZIP 不加入目錄 entry。各平台設定集中在 scripts/verify_portable_bundle.py 的 TARGET_PROFILES，其餘平台不合併 Markdown 參考文件。
 
 Claude 僅省略 agents/openai.yaml，將 schemas 及 core/governance、visual、director、pedagogy、presentation 的純 Markdown 合併為各目錄 BUNDLE_REFERENCE.md。全部原文保留，只重寫本機路徑為章節引用，逐節 hash 與原路徑對照寫入 manifest；JSON schema 與腳本原路徑不動。沒有停用四學、平板、決策或教學記憶。其他平台 adapter 與 launcher 保留作交接參考，不作 Claude 入口。品質 docs 和引用的 tests 文件保留。此為檔案及引用驗證，尚未證明 claude.ai 實際上傳或執行成功。
 
@@ -122,3 +122,5 @@ Claude 僅省略 agents/openai.yaml，將 schemas 及 core/governance、visual�
 | Claude／Claude Code | launchers/vmax-teaching-skills-claude/SKILL.md |
 
 既有厚入口需一次性替換；資料夾安裝時使用與 frontmatter name 相同的名稱，ChatGPT 歷史來源路徑保留。Codex 原 Plugin／同步模式仍可選用，不能再重複啟用 REMOTE 入口。Gemini App 需實際確認 GitHub 原文可讀；沒有讀取能力時改用明確更新的快照包。完整離線包不會自動更新。平台工具與模型輸出仍需分別驗收。
+
+Gemini 離線包可用 python scripts/build_portable_bundle.py --target gemini --output <新資料夾> 建立。包內省略 Codex 專用 PowerShell 同步腳本；更新時重新建包與匯入。此目標驗證包結構，實際匯入及工具能力仍以 Gemini 當次環境為準。

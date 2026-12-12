@@ -182,4 +182,8 @@ Drive 暫時不可讀時依可攜政策保存 pending branch，不換正式後�
 
 依 `core/governance/presentation-preconstruction-policy.md`，在該課 State 保存 `presentation_confirmation`：`source_master_ref`、`page_ledger_ref`、`style_matrix_ref`、`role_lock_ref`、`canvas_lock_ref`、`page_rules_ref`、`vocabulary_idiom_coverage_ref`、`page_detail_ref`／revision／status、`representative_family_approvals`、`current_batch`（id、page_ids、limit、batch_type、reason、status、approval_ref）、`previous_revision_ref`。引用須帶版本／hash；不存在的核准不得填 true。
 
-`next_allowed_stage` 只控制跨階段，每次最多一個值；尚未允許跨階段時為空。空值不禁止目前 stage 的已授權工作：STEP1_INCOMPLETE 且來源可讀時繼續擷取。只有實際缺來源、未決裁定或工具失敗阻擋剩餘工作時才停，不能從空值推導停工。逐頁稿 pending、代表頁待逐類確認或批次待確認時，不得執行下游。每個 stage／HOLD 的候選與核准記錄分開保存，更新 State 與 Index 後回讀驗證；未驗證不可宣稱完成同步。
+連續模式在 `presentation_confirmation.continuous_run` 保存 `teacher_event_ref`、`page_detail_revision`、`page_detail_sha256`、`authorized_page_ids` 與 `status`（`ACTIVE`／`REVOKED`／`COMPLETE`）。以 `pages` 按 page_id 記錄 `status`（`NOT_STARTED`／`NEEDS_REPAIR`／`QA_VERIFIED`）、`asset_ref`、`asset_sha256`、`qa_ref` 及各問題的 `repair_attempts`，並保存 `next_action`。欄位按實際進度填寫。每次修復嘗試與每頁驗證完成後，依 storage_binding 保存及回讀；跨工作階段續作以此紀錄為準。
+
+`current_batch.status` 的 `QA_VERIFIED` 表示本批已通過 QA，`WAITING_TEACHER` 表示本批仍需教師審核。確認 ACTIVE 授權事件、鎖定母稿 revision／hash 及下一批頁面範圍後，`QA_VERIFIED` 可於同一階段直接接下一批；`approval_ref` 僅填實際教師確認。原有課程未記錄連續授權時沿用逐批審核；若有可追溯的既有授權事件，可依其原範圍補記。
+
+`next_allowed_stage` 只控制跨階段，每次最多一個值；尚未允許跨階段時為空。空值不禁止目前 stage 的已授權工作：STEP1_INCOMPLETE 且來源可讀時繼續擷取。只有實際缺來源、未決裁定或工具失敗阻擋剩餘工作時才停，不能從空值推導停工。逐頁稿 pending、代表頁待逐類確認或批次屬 `WAITING_TEACHER` 時，不得執行下游。每個 stage／HOLD 的候選與核准記錄分開保存，更新 State 與 Index 後回讀驗證；未驗證不可宣稱完成同步。
