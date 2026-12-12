@@ -126,12 +126,12 @@ GitHub 保存規格；每課即時 Runtime State 以 Google Drive 為權威。�
 
 ## STEP 1 完整擷取與階段邊界
 
-Source Anchor Policy 1.10 是完整擷取與集中審核的 canonical：同 stage 的搜尋、逐頁／旁欄查核和存檔連續完成；必要缺口未解不得請求全文核准。Continuation State Gate 1.7 依目前階段套用前置條件，明確指定課次不被別課 active index 阻擋。教材多音字補充在 STEP 1 擷取，延伸選教與視覺鎖定依後段流程處理。
+Source Anchor Policy 1.10 是完整擷取與集中審核的 canonical：同 stage 的搜尋、逐頁／旁欄查核和存檔連續完成；必要缺口未解不得請求全文核准。Continuation State Gate 1.9 依目前階段套用前置條件，明確指定課次不被別課 active index 阻擋。教材多音字補充在 STEP 1 擷取，延伸選教與視覺鎖定依後段流程處理。
 
 ## ChatGPT Launcher 階段載入
 
-Launcher 1.9 / Bootstrap 1.7.0 / ChatGPT Adapter 1.12：先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
+Launcher 2.3 / Bootstrap 1.8.2 / ChatGPT Adapter 1.16：先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
 
 ## 來源續作與核准保留
 
-Executor 3.0 / Source Anchor 1.10 / Recognition-only 1.3 / HOLD Interface 2.0 / Continuation State Gate 1.7：同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 2.1 依 main 按需載入本次修正。
+Executor 3.1.1 / Source Anchor 1.10 / Recognition-only 1.3 / HOLD Interface 2.0 / Continuation State Gate 1.9：同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 2.3 依 main 按需載入本次修正。

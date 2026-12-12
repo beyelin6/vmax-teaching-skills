@@ -1,6 +1,6 @@
 ---
 name: vmax-chinese-teaching
-description: 製作、分析或續作臺灣國小國語教材時使用 V-MAX：教材轉錄與語文閱讀分析、整課視覺簡報、課前預習單及課後短文單。適用「國語簡報」「繼續這一課」「V-MAX」。獨立學習單直接路由專門模組，已有教育文件的純美編使用 education-document-design，不啟動整課流程。
+description: 製作、分析或續作臺灣國小國語教材時使用 V-MAX：教材轉錄與語文閱讀分析、整課視覺簡報、課前預習單及課後短文單。適用「國語簡報」「繼續這一課」「V-MAX」。獨立學習單直接路由專門模組，已有教育文件的純美編使用 vmax-education-document-design，不啟動整課流程。
 ---
 
 # V-MAX 國語教材可攜入口
