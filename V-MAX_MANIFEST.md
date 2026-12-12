@@ -1,11 +1,11 @@
-# V-MAX Manifest 3.10.9
+# V-MAX Manifest 3.10.10
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.9
+vmax_manifest_version: 3.10.10
 bootstrap: V-MAX_BOOTSTRAP.md
-continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0" }
+continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0.1" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.0" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
@@ -30,7 +30,7 @@ role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.1" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.1" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.1" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -69,8 +69,8 @@ render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
 presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.2" }
 image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.10.4" }
-quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8" }
-visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: 1.2 }
+quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.1" }
+visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.1" }
 ```
 
 ## Object Composition

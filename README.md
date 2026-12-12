@@ -54,7 +54,7 @@ Drive 仍為既有課程預設；LOCAL／HANDOFF 與待同步分支依 `core/gov
 | Antigravity | 優先安裝 `launchers/vmax-teaching-skills-antigravity/SKILL.md`，只註冊此入口；見 adapters/antigravity.md | 依當次可用圖片工具，無工具不宣稱成品 |
 | Codex | 將 repository clone 為 Codex 可發現的 plugin／skills 目錄；本 repo 含 `.codex-plugin/plugin.json` | 當工作階段有圖片工具時直接渲染；否則 handoff |
 | ChatGPT Work | 只安裝 `chatgpt-work/vmax-teaching-skills/SKILL.md`；輕量 Launcher 從 GitHub 載入；完整 ChatGPT 可攜包從包內載入 | 只有目前 ChatGPT 工作階段提供圖片工具時直接渲染 |
-| Gemini / Gemini CLI | 將 `skills/` 暴露給 Gemini 的 skills／檔案工作區，並把 Bootstrap 設為入口；如用 API，另行配置圖片模型與憑證 | 有 image tool/API 才直接渲染，文字模型只有 prompt 不算完成 |
+| Gemini / Gemini CLI | 選擇 Gemini 專用遠端入口或 `--target gemini` 離線包，安裝方式見下方入口清單；如用 API，另行配置圖片模型與憑證 | 有 image tool/API 才直接渲染，文字模型只有 prompt 不算完成 |
 | Canva | 以 `adapters/canva.md` 與 Render Request 作為橋接 | 需有實際建立／編輯、匯出與重檢能力 |
 
 不同產品版本的安裝 UI 可能不同，但平台不得改寫 Core。啟動後先讀：
