@@ -19,9 +19,15 @@ def fail(message: str) -> None:
 
 def validate_versions() -> None:
     version = (ROOT / "VERSION").read_text(encoding="utf-8").strip()
-    plugin = json.loads((ROOT / ".codex-plugin/plugin.json").read_text(encoding="utf-8"))
+    codex_manifest = ROOT / ".codex-plugin/plugin.json"
+    plugin = json.loads(codex_manifest.read_text(encoding="utf-8"))
     if plugin.get("version") != version:
         fail(f"VERSION {version!r} != plugin version {plugin.get('version')!r}")
+    root_manifest = ROOT / "plugin.json"
+    if root_manifest.is_file():
+        root_plugin = json.loads(root_manifest.read_text(encoding="utf-8"))
+        if root_plugin.get("version") != version:
+            fail(f"VERSION {version!r} != plugin.json version {root_plugin.get('version')!r}")
 
 
 def validate_vmax_schemas() -> None:
@@ -104,6 +110,8 @@ def validate_skills() -> None:
             fail(f"missing name/description: {skill_file.relative_to(ROOT)}")
             continue
         name = match.group(1).strip().strip('"\'')
+        if skill_file.parent.parent == skills_root and name != skill_file.parent.name:
+            fail(f"skill name {name!r} != directory {skill_file.parent.name!r}: {skill_file.relative_to(ROOT)}")
         if name in names:
             fail(f"duplicate skill name {name}: {names[name].relative_to(ROOT)} and {skill_file.relative_to(ROOT)}")
         names[name] = skill_file

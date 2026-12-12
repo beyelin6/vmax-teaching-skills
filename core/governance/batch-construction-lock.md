@@ -59,10 +59,10 @@ page_detail_page_sha256: "..."
 
 ## 3. 批次前驗證
 
-正式批次前，使用 Renderer 目錄中的 `scripts/validate_batch_lock.py`：
+正式批次前，使用 Renderer 目錄中的 `skills/vmax-image-renderer/scripts/validate_batch_lock.py`：
 
 ```sh
-python "<Renderer 技能絕對路徑>/scripts/validate_batch_lock.py" \
+python "skills/vmax-image-renderer/scripts/validate_batch_lock.py" \
   --slide-script "<Slide Script 絕對路徑>" \
   --page-detail "<PAGE_DETAIL_CONFIRMATION 絕對路徑>" \
   --style-selection "<Style Selection Profile 絕對路徑>" \
