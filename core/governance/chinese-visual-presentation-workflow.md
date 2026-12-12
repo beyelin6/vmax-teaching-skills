@@ -1,6 +1,6 @@
 # 國語視覺簡報：整合審核工作流
 
-版本：1.6
+版本：1.7
 
 儲存後端依 `core/governance/portable-runtime-policy.md`；本文 Drive 位置為預設，LOCAL／HANDOFF 使用同樣資料分類與核准引用，不要求假的雲端 ID。
 
@@ -155,3 +155,7 @@ VP1 課程已核准且教師已要求該產物後，可依 `skills/prestudy-work
 ## 文體分析與理解插圖
 
 VP1 文體分析、VP3 課文頁規劃及 VP5 插圖 QA 時，必讀 `core/pedagogy/genre-comprehension-illustration-policy.md` 的適用段落。寫景依原文建立觀看路徑與遠近鏡頭，逐頁保留理解插圖計畫；按本階段工作執行，不提前生圖或增加確認關卡。
+
+## 連續執行與自動修復
+
+批次續做、錯誤分類、重試上限與 checkpoint 依 `core/governance/continuous-batch-repair-policy.md`。全課授權後不因換批或可修復錯誤重問；修復不得改核准母稿或偽造驗證結果。實際工具／決策阻塞如實保存續作點。
