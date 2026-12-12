@@ -18,4 +18,5 @@ jobs:
       - name: Validate contracts and workflow gates
         run: python -m unittest discover -s tests -p "test_*.py"
       - name: Validate repository structure
+        if: ${{ !cancelled() }}
         run: python scripts/validate_repository.py
