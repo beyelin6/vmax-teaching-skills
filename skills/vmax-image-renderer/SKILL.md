@@ -5,7 +5,7 @@ description: 將核准的 Render Request 實際渲染為教學圖片或成品：
 
 # V-MAX Image Renderer
 
-版本：2.10.2
+版本：2.10.3
 
 ## Request Contract Gate
 
@@ -152,3 +152,7 @@ python "<Renderer 技能絕對路徑>/scripts/validate_representative_selection.
 每次代表頁、批次或修圖呼叫前，執行 `core/governance/presentation-preconstruction-policy.md` 第 8 節。實際讀回已核准完整 PAGE_DETAIL 的該頁，將文字、插圖、角色、版面與頁碼帶入工具輸入；Runtime 衝突未解或只取得核准摘要時不得施工。圖像完成後對照原頁規格，不一致先修；不得把相同 hash 或工具成功當作視覺符合證據。所有學生投影片皆有可辨識頁碼；课文頁另逐項完成 `core/presentation/paragraph-text-page-policy.md` 的送審清單。
 
 非課文頁的整頁圖文生成與局部修字依 Text Layer Construction Policy 2.1；不可僅因輸出是單張圖片就判定 MONOLITHIC_BACKGROUND_REGRESSION。
+
+## 文體分析與理解插圖
+
+渲染或修改課文插圖時，必讀 `core/pedagogy/genre-comprehension-illustration-policy.md` 的適用段落。寫景依原文建立觀看路徑與遠近鏡頭，逐頁保留理解插圖計畫；按本階段工作執行，不提前生圖或增加確認關卡。
