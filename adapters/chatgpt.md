@@ -1,4 +1,4 @@
-# V-MAX Adapter｜ChatGPT 1.16
+# V-MAX Adapter｜ChatGPT 1.17
 
 共用載入與更新依 `core/governance/shared-platform-loading-policy.md`。本 Adapter 的流程重述僅供工具轉譯參考；階段、核准、standalone 路由與續作以同一快照的 Bootstrap／Core 為準，不另設平台 Gate。
 
@@ -120,3 +120,7 @@ WORK 模式的簡報預設交付為高畫質圖片化投影片（PNG）與 PDF�
 實際呼叫圖像生成／編輯前，必讀並執行 `core/governance/presentation-preconstruction-policy.md` 第 7 節，區分角色／風格候選探索、逐頁稿、代表頁與批次的授權。內容骨架或一般「繼續」不能替代當課風格、引導角色、課文角色及畫布的核准證據。完整代表頁須有核准文字與完整版面；背景素材不能算代表頁通過。直接使用原生圖像工具也受同一檢查，不因未經 Renderer CLI 而豁免。缺證據時保持候選、回到最早未完成的適用確認點，不重跑未受影響來源。
 
 圖片式簡報施工按 `core/presentation/text-layer-construction-policy.md` 第 2.0a 節自動組裝核准輸入；來源可編輯與成品呈現分開判斷，不因「分層可移動」退回普通 PPT 排版，不讓教師反覆重述已確認要求。
+
+## 連續執行與自動修復
+
+批次續做、錯誤分類、重試上限與 checkpoint 依 `core/governance/continuous-batch-repair-policy.md`。全課授權後不因換批或可修復錯誤重問；修復不得改核准母稿或偽造驗證結果。實際工具／決策阻塞如實保存續作點。

@@ -1,10 +1,11 @@
-# V-MAX Manifest 3.10.8
+# V-MAX Manifest 3.10.9
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.8
+vmax_manifest_version: 3.10.9
 bootstrap: V-MAX_BOOTSTRAP.md
+continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.0" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
@@ -29,7 +30,7 @@ role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.1" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.1" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.6" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -44,9 +45,9 @@ hold_teacher_interface_policy: { path: core/governance/hold-teacher-interface-po
 recognition_only_character_policy: { path: core/governance/recognition-only-character-policy.md, current_version: 1.3 }
 step1_source_anchor_policy: { path: core/governance/step1-source-anchor-policy.md, current_version: "1.10" }
 chinese_textbook_transcriber: { path: skills/chinese-textbook-transcriber/SKILL.md, current_version: "0.4.6" }
-presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.6" }
+presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.7" }
 idiom_expression_policy: { path: core/director/idiom-expression-visualization-policy.md, current_version: "1.2" }
-chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.16" }
+chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.17" }
 front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
 chatgpt_work_launcher: { path: chatgpt-work/vmax-teaching-skills/SKILL.md, current_version: "2.3" }
 main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.2" }
@@ -59,7 +60,7 @@ text_layer_construction_policy: { path: core/presentation/text-layer-constructio
 classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: 1.9 }
 lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
 page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.5" }
-batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.5" }
+batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.6" }
 paragraph_text_page_policy: { path: core/presentation/paragraph-text-page-policy.md, current_version: "1.5" }
 character_library_writeback_policy: { path: core/character/character-library-writeback-policy.md, current_version: "1.1" }
 slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contract_version: object-composition-glyph-anchor-idiom-layout-v4-paragraph-placement }
@@ -67,7 +68,7 @@ render_request_schema: { path: skills/vmax-image-renderer/references/render-requ
 render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json, contract_version: 1 }
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
 presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.2" }
-image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.10.3" }
+image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.10.4" }
 quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8" }
 visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: 1.2 }
 ```
@@ -92,7 +93,7 @@ Render Request 正式區分 `PRE_LAYOUT` 與 `RENDER_READY`。只有 `RENDER_REA
 Front Door 1.9.1 依 Portable Runtime Policy 按階段載入；快照不變且原文仍在時重用。完整包支援 BUNDLED，完整 checkout 支援 REPOSITORY，輕量入口使用 REMOTE／可信 LKG。真正施工才載入適用 Renderer／QA／schema，VP1 不載視覺鏈，VP3 不提前要求 VP4 資產。
 
 ## Downstream Alignment
-Execution Rules 1.9 / Presentation Engine 0.12.1 / Renderer Contract 2.1 / Image Renderer 2.10.2 / Quality Gate 3.5 / Visual Drift 1.2 / Text Layer 1.7 / Classroom Language 1.9 / Paragraph Text Page 1.4 / Render Request 2.3 / Slide Script object-composition-glyph-anchor-idiom-layout-v4-paragraph-placement / Main Workflow 3.2 / Front Door 1.9.1 / ChatGPT Work Launcher 2.2。
+下游模組版本與 schema 契約以本檔 `Current Canonical Files` 為準。
 
 ## Lesson Architecture and Variants
 
@@ -122,7 +123,7 @@ GitHub 保存規格；每課即時 Runtime State 以 Google Drive 為權威。�
 
 ## 國語簡報施工前確認與成語雙軌
 
-共用規則版本 1.6：`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；「逐頁施工稿 → 停等確認 → 代表頁逐類驗證 → 小批次／逐批確認」不可跳過。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
+`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；逐頁稿與代表頁須依原流程核准；小批次依授權採逐批審核或連續執行，詳見 `core/governance/continuous-batch-repair-policy.md`。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
 
 ## STEP 1 完整擷取與階段邊界
 
@@ -130,8 +131,8 @@ Source Anchor Policy 1.10 是完整擷取與集中審核的 canonical：同 stag
 
 ## ChatGPT Launcher 階段載入
 
-Launcher 2.3 / Bootstrap 1.8.2 / ChatGPT Adapter 1.16：先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
+先按同一 GitHub commit 讀取規格並同步當課 Runtime，再顯示 LOAD 回條及開始分析。SOURCE 0／STEP 1 不預載視覺施工規則；空的 next_allowed_stage 不阻擋階段內擷取。平台能力留在 adapter，施工流程由共用政策提供。Plugin 版本取自 VERSION，不以 Launcher 版本代填。
 
 ## 來源續作與核准保留
 
-Executor 3.1.1 / Source Anchor 1.10 / Recognition-only 1.3 / HOLD Interface 2.0 / Continuation State Gate 1.9：同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 2.3 依 main 按需載入本次修正。
+同步不另設 HOLD；正式認讀字與比較／多音字活動先分類再比對；續作沿用已核准來源、決定與頁面，只因教師要求或新證據修補受影響項目，不反覆重跑未變內容。ChatGPT Work Launcher 依 main 按需載入本次修正。

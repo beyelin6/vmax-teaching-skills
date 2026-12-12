@@ -11,6 +11,7 @@ TARGET_PROFILES = {
     "claude": {"max_files": 200, "build_budget": 190, "compact_markdown": True},
     "chatgpt": {"max_files": None, "build_budget": None, "compact_markdown": False},
     "antigravity": {"max_files": None, "build_budget": None, "compact_markdown": False},
+    "gemini": {"max_files": None, "build_budget": None, "compact_markdown": False},
     "codex": {"max_files": None, "build_budget": None, "compact_markdown": False},
 }
 

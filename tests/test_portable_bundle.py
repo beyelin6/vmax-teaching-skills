@@ -20,7 +20,7 @@ from verify_portable_bundle import verify
 class PortableBundleTests(unittest.TestCase):
     def test_targets_have_one_entry_and_required_quality_docs(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for target in ("claude", "chatgpt", "antigravity", "codex"):
+            for target in ("claude", "chatgpt", "antigravity", "codex", "gemini"):
                 with self.subTest(target=target):
                     root, archive = build(tmp, target)
                     manifest = verify(root)
@@ -99,15 +99,18 @@ class PortableBundleTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "file budget exceeded"):
                 verify(root)
 
-    def test_other_targets_keep_all_source_files(self):
+    def test_non_compact_targets_keep_supported_source_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             names, _, _, _ = source_inventory(ROOT)
-            for target in ("chatgpt", "antigravity", "codex"):
+            for target in ("chatgpt", "antigravity", "codex", "gemini"):
                 root, _ = build(tmp, target)
                 info = verify(root)
                 self.assertEqual(info["relocated_references"], {})
-                self.assertEqual(info["excluded_files"], [])
-                expected = {n[:-8] + "MODULE.md" if n.endswith("/SKILL.md") else n for n in names}
+                excluded = {"scripts/enable_codex_skill_auto_sync.ps1", "scripts/sync_codex_skills.ps1"} if target == "gemini" else set()
+                self.assertEqual(set(info["excluded_files"]), excluded)
+                expected = {n[:-8] + "MODULE.md" if n.endswith("/SKILL.md") else n for n in names if n not in excluded}
+                if target == "gemini":
+                    self.assertIn("adapters/gemini.md", (root / "SKILL.md").read_text(encoding="utf-8"))
                 self.assertEqual(set(info["files"]), expected | {"SKILL.md"})
 
     def test_tampered_source_is_detected(self):

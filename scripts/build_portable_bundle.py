@@ -10,7 +10,7 @@ from pathlib import Path
 from verify_portable_bundle import verify, TARGET_PROFILES
 
 ROOT = Path(__file__).resolve().parents[1]
-TARGETS = ("claude", "chatgpt", "antigravity", "codex")
+TARGETS = tuple(TARGET_PROFILES)
 TEXT_EXT = {".md", ".py", ".json", ".yaml", ".yml", ".txt", ".ps1"}
 
 
@@ -72,7 +72,11 @@ def build(output, target, source=ROOT):
         raise ValueError("Build outside the source repository")
     names, commit, dirty, kind = source_inventory(source)
     profile = TARGET_PROFILES[target]
-    excluded = [n for n in names if profile["compact_markdown"] and n.endswith("/agents/openai.yaml")]
+    excluded = [
+        n for n in names
+        if (profile["compact_markdown"] and n.endswith("/agents/openai.yaml"))
+        or (target == "gemini" and Path(n).suffix == ".ps1")
+    ]
     names = [n for n in names if n not in excluded]
     groups = {}
     if profile["compact_markdown"]:

@@ -32,6 +32,13 @@ function Read-SkillVersion([string]$SkillFile) {
     return $null
 }
 
+function Invoke-SyncGit {
+    & git @args
+    if ($LASTEXITCODE -ne 0) {
+        throw "Git $($args -join ' ') failed with exit code $LASTEXITCODE. Skill sync stopped."
+    }
+}
+
 Ensure-Git
 
 $cacheParent = Split-Path -Parent $CacheDir
@@ -42,20 +49,23 @@ if (-not (Test-Path $cacheParent)) {
 if (-not (Test-Path (Join-Path $CacheDir ".git"))) {
     Write-Step "Local cache not found; cloning repository."
     if (-not $DryRun) {
-        git clone --depth 1 --branch $Branch $RepoUrl $CacheDir | Out-Host
+        Invoke-SyncGit clone --depth 1 --branch $Branch $RepoUrl $CacheDir | Out-Host
     } else {
         $temporaryDryRunCache = Join-Path ([System.IO.Path]::GetTempPath()) ("vmax-dryrun-" + [guid]::NewGuid().ToString("N"))
-        git clone --depth 1 --branch $Branch $RepoUrl $temporaryDryRunCache | Out-Host
+        Invoke-SyncGit clone --depth 1 --branch $Branch $RepoUrl $temporaryDryRunCache | Out-Host
         $CacheDir = $temporaryDryRunCache
     }
 } else {
     Write-Step "Refreshing repository cache from GitHub."
     if (-not $DryRun) {
-        git -C $CacheDir fetch origin $Branch --depth 1 | Out-Host
-        git -C $CacheDir reset --hard "origin/$Branch" | Out-Host
-        git -C $CacheDir clean -fd | Out-Host
+        Invoke-SyncGit -C $CacheDir fetch origin $Branch --depth 1 | Out-Host
+        Invoke-SyncGit -C $CacheDir reset --hard "origin/$Branch" | Out-Host
+        Invoke-SyncGit -C $CacheDir clean -fd | Out-Host
     }
 }
+
+$sourceCommit = (Invoke-SyncGit -C $CacheDir rev-parse --verify HEAD).Trim()
+if ($sourceCommit -notmatch '^[0-9a-f]{40}$') { throw 'Could not verify the source commit.' }
 
 $sourceSkills = Join-Path $CacheDir "skills"
 if (-not (Test-Path $sourceSkills)) {
@@ -121,6 +131,7 @@ $report = [ordered]@{
     schema = "vmax-codex-skill-sync/1.0"
     repository = $RepoUrl
     branch = $Branch
+    source_commit = $sourceCommit
     synced_at = (Get-Date).ToString("o")
     cache_dir = $CacheDir
     codex_skills_dir = $CodexSkillsDir
