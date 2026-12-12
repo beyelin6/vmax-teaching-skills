@@ -38,7 +38,7 @@ ChatGPT Work 不應把 `skills/` 下的所有模組逐一保存為個人技能�
 
 這個 Launcher 在新任務、跨大階段或教師要求更新時檢查 GitHub `main`，同階段固定使用同一 commit，按需載入 Manifest、Golden Path 與當前 stage 規則，可避免跨資料夾引用在個人技能轉存時失效，也避免批次保存造成 HTTP 422。
 
-## 可攜安裝包（Plugin 0.5.0）
+## 可攜安裝包
 
 可使用 `scripts/build_portable_bundle.py --output <repo外的新資料夾>` 產生 Claude、ChatGPT、Antigravity、Codex 與 Gemini 的資料夾及 zip；不自動安裝或改動既有課程。每包根目錄為 `vmax-chinese-teaching`，只有一份 SKILL.md，內部技能改名 MODULE.md 並重寫本機引用。既有 GitHub 輕量 Launcher 路徑保留；輸出的入口資料夾與 name 一致。
 
