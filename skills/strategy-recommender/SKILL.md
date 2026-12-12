@@ -5,6 +5,8 @@ description: 依教材內容、學習目標、學生條件與教師意圖，推�
 
 # V-MAX Strategy Recommender
 
+版本：0.1.0
+
 ## Purpose
 
 依課文內容、學習目標、班級學習樣貌、教師意圖與 Director Intent，推薦適合的教學策略。此 Skill 不直接決定唯一做法，也不以新奇活動為優先。

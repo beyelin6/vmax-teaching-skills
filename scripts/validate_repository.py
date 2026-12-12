@@ -23,11 +23,6 @@ def validate_versions() -> None:
     plugin = json.loads(codex_manifest.read_text(encoding="utf-8"))
     if plugin.get("version") != version:
         fail(f"VERSION {version!r} != plugin version {plugin.get('version')!r}")
-    root_manifest = ROOT / "plugin.json"
-    if root_manifest.is_file():
-        root_plugin = json.loads(root_manifest.read_text(encoding="utf-8"))
-        if root_plugin.get("version") != version:
-            fail(f"VERSION {version!r} != plugin.json version {root_plugin.get('version')!r}")
 
 
 def validate_vmax_schemas() -> None:

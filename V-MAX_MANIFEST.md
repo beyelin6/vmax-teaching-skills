@@ -26,6 +26,11 @@ knowledge_lab_ordering: { path: core/director/knowledge-lab-ordering-policy.md, 
 lesson_knowledge_builder: { path: skills/chinese-lesson-knowledge-builder/SKILL.md, current_version: "0.3.6" }
 learning_module_builder: { path: skills/learning-module-builder/SKILL.md, current_version: "0.2.1" }
 teaching_strategy_builder: { path: skills/teaching-strategy-builder/SKILL.md, current_version: "0.2.1" }
+strategy_recommender: { path: skills/strategy-recommender/SKILL.md, current_version: "0.1.0" }
+director_designer: { path: skills/director-designer/SKILL.md, current_version: "2.3.1" }
+language_application_builder: { path: skills/language-application-builder/SKILL.md, current_version: "0.1.1" }
+teaching_memory_recorder: { path: skills/teaching-memory-recorder/SKILL.md, current_version: "0.1.1" }
+education_document_design: { path: skills/vmax-education-document-design/SKILL.md, current_version: "1.0.0" }
 role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.2.1" }
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.1" }

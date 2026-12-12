@@ -5,6 +5,8 @@ description: Design, redesign, beautify, review, and produce elementary-school e
 
 # V-MAX Education Document Design
 
+版本：1.0.0
+
 Use this skill as the workflow controller for elementary-school educational document design. It is not a fixed template system.
 
 ## Standalone capability and delegation boundary
