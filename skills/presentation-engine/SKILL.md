@@ -5,7 +5,7 @@ description: 將核准教材與教學策略轉成 Slide Script 與 Render Reques
 
 # Presentation Engine
 
-版本：0.13.1
+版本：0.13.2
 
 `SLIDE_SCRIPT` 是逐頁簡報唯一內容主檔。教材、教學策略、角色與視覺只使用已核准來源。
 
@@ -111,3 +111,7 @@ Render Request 有語詞標記時必須帶入六項 Vocabulary checks；成語�
 國語簡報的階段與集中審核依 `core/governance/chinese-visual-presentation-workflow.md`；施工授權、成語雙軌、既有核准沿用、批次與局部修正依 `core/governance/presentation-preconstruction-policy.md`。按當前工作載入適用章節，不複製另一套流程。
 
 非課文頁的整頁圖文生成與局部修字依 Text Layer Construction Policy 2.1；不可僅因輸出是單張圖片就判定 MONOLITHIC_BACKGROUND_REGRESSION。
+
+## 文體分析與理解插圖
+
+規劃課文頁與寫景鏡頭時，必讀 `core/pedagogy/genre-comprehension-illustration-policy.md` 的適用段落。寫景依原文建立觀看路徑與遠近鏡頭，逐頁保留理解插圖計畫；按本階段工作執行，不提前生圖或增加確認關卡。

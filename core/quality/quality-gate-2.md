@@ -1,4 +1,4 @@
-# V-MAX Quality Gate 3.7
+# V-MAX Quality Gate 3.8
 
 ## 定位
 正式簡報交付前檢查教材真值、Object Composition、文字／注音、語詞標記、成語應用情境、角色與教師後製負擔。
@@ -113,3 +113,7 @@ Idiom：先核對成語語意 → 修正自然例句 → 定義人物／動作 �
 
 PRE_LAYOUT 只驗證草稿結構；RENDER_READY 驗證核准文字、成語例句審閱與排版 anchors，尚未產生成品的視覺 checks 可為 null。任何已知 false 先修復，不得施工。
 成品 Gate 必須以 Renderer launcher 的 --result 驗證回條；通用七項及適用成語／語詞六項 checks 全數通過，並綁定 request_sha256、asset_sha256 與 review_ref。Schema／hash 通過僅證明資料與證據一致，不取代實際語意、文字與成品審閱。
+
+## 文體分析與理解插圖
+
+檢查課文插圖與寫景頁成品時，必讀 `core/pedagogy/genre-comprehension-illustration-policy.md` 的適用段落。寫景依原文建立觀看路徑與遠近鏡頭，逐頁保留理解插圖計畫；按本階段工作執行，不提前生圖或增加確認關卡。

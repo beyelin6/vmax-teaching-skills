@@ -5,7 +5,7 @@ description: 將來源教材與來源索引去重、建立知識節點及關聯�
 
 # Chinese Lesson Knowledge Builder
 
-版本：0.3.5
+版本：0.3.6
 
 ## 核心定位
 
@@ -184,3 +184,7 @@ lkb/
 - Gemini 建立的可重用母檔含可驗證的 `source_fingerprint`
 
 完成後必須停止等待教師確認。
+
+## 文體分析與理解插圖
+
+建立文體、結構與寫作特色分析時，必讀 `core/pedagogy/genre-comprehension-illustration-policy.md` 的適用段落。寫景依原文建立觀看路徑與遠近鏡頭，逐頁保留理解插圖計畫；按本階段工作執行，不提前生圖或增加確認關卡。
