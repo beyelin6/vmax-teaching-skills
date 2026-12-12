@@ -1,4 +1,4 @@
-# V-MAX Quality Gate 3.8
+# V-MAX Quality Gate 3.8.1
 
 ## 定位
 正式簡報交付前檢查教材真值、Object Composition、文字／注音、語詞標記、成語應用情境、角色與教師後製負擔。

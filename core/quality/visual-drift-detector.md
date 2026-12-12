@@ -1,4 +1,4 @@
-# V-MAX Visual Drift Detector 1.2
+# V-MAX Visual Drift Detector 1.2.1
 
 ## 定位
 
