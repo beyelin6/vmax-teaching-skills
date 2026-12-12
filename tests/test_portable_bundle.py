@@ -24,6 +24,15 @@ class PortableBundleTests(unittest.TestCase):
                 with self.subTest(target=target):
                     root, archive = build(tmp, target)
                     manifest = verify(root)
+                    for skill, filename in (
+                        ("director-designer", "director-and-shot-map-spec.md"),
+                        ("character-group-visual-comparison", "page-type-and-layout-rules.md"),
+                        ("prestudy-worksheet", "layout-and-field-spec.md"),
+                    ):
+                        module = root / "skills" / skill / "MODULE.md"
+                        ref = f"references/{filename}"
+                        self.assertIn(f"`{ref}`", module.read_text(encoding="utf-8"))
+                        self.assertTrue((module.parent / ref).is_file(), ref)
                     self.assertEqual(manifest["target"], target)
                     self.assertTrue(archive.is_file())
                     self.assertTrue((root / "docs/V-MAX_Quality_Standard.md").is_file())

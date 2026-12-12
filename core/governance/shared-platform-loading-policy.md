@@ -1,6 +1,6 @@
 # 共用平台入口與重新載入契約
 
-版本：1.0
+版本：1.1
 
 ## 單一維護來源
 
@@ -9,7 +9,7 @@
 ## REMOTE 啟動與更新
 
 1. 以實際 GitHub connector、HTTP／瀏覽讀取或 git 取得 `https://api.github.com/repos/beyelin6/vmax-teaching-skills/commits/main` 的完整 SHA。
-2. 以 `https://raw.githubusercontent.com/beyelin6/vmax-teaching-skills/<SHA>/<path>` 讀本契約、VERSION、V-MAX_MANIFEST.md、V-MAX_BOOTSTRAP.md、core/governance/portable-runtime-policy.md 及對應 adapters/<platform>.md。所有後續文件固定使用同一 SHA；引用路徑以 repository 根目錄解析。
+2. 以 `https://raw.githubusercontent.com/beyelin6/vmax-teaching-skills/<SHA>/<path>` 讀本契約、VERSION、V-MAX_MANIFEST.md、V-MAX_BOOTSTRAP.md、core/governance/portable-runtime-policy.md 及對應 adapters/<platform>.md。所有後續文件固定使用同一 SHA；預設以 repository 根目錄解析完整路徑（如 `core/…`、`skills/…`）。技能內以 `references/` 起頭的引用，以該技能檔所在目錄解析，不能以入口或 repository 根目錄直接拼接。例如 `director-designer` 的 `references/director-and-shot-map-spec.md` 在 REMOTE 使用同一 SHA 的 `skills/director-designer/references/director-and-shot-map-spec.md`。LOCAL 以該技能的 SKILL.md、BUNDLED 以該模組的 MODULE.md 所在目錄套用同一規則。
 3. 按 Bootstrap／Portable Runtime Policy 判定 standalone 或課程任務，再按目前 stage 載入；不在入口複製階段表。已完成 Slides／PPTX 的圖片式轉譯依 `core/governance/visual-teaching-presentation-workflow.md`；國語整課簡報依 `core/governance/chinese-visual-presentation-workflow.md`。
 4. 新任務、跨大階段、使用者要求「重新讀取 V-MAX／更新技能／載入最新版」時，重新查 main SHA。SHA 未變可重用已讀原文；變更時按可攜政策整體切換快照，保存有效核准與原課進度。不得由更新規格推定重做課程。
 5. 更新失敗但有可信完整必要原文與已知 commit 時，標記 GITHUB_REFRESH_PENDING 並顯示實際舊 commit。沒有必要規則原文則 BOOTSTRAP_BLOCKED；不得以搜尋摘要、提示詞中的網址或模型記憶冒稱已載入。

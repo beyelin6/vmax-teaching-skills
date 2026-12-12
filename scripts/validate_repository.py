@@ -96,6 +96,10 @@ def validate_skills() -> None:
     names: dict[str, Path] = {}
     for skill_file in sorted(ROOT.rglob("SKILL.md")):
         text = skill_file.read_text(encoding="utf-8")
+        for ref in re.findall(r"`(references/[^`#\s]+\.md)(?:#[^`]*)?`", text):
+            target = (skill_file.parent / ref).resolve()
+            if not target.is_relative_to(skill_file.parent.resolve()) or not target.is_file():
+                fail(f"invalid local reference in {skill_file.relative_to(ROOT)}: {ref}")
         if not text.startswith("---\n"):
             fail(f"missing YAML front matter: {skill_file.relative_to(ROOT)}")
             continue

@@ -7,7 +7,7 @@ description: 由 V-MAX 總入口委派，執行整課備課、國語簡報與續
 
 The executor must create or resume the lesson's `00_施工中_接續區` at task start. After every stage or HOLD, save the stage record in its designated subfolder and update `00_CURRENT_目前進度.md` before continuing. Follow `core/governance/working-handoff-area-policy.md`; no stage may exist only in chat.
 
-版本：3.1.1
+版本：3.1.2
 
 ## 目的
 
@@ -57,7 +57,7 @@ VP1_COURSE_REVIEW｜完整課程內容（來源＋語文＋四層次閱讀，集
 → VP3_PAGE_PLAN_REVIEW｜完整逐頁文字與配置（存 Drive，集中審核）
 → VP4_CHARACTER_REVIEW｜角色視覺定稿／沿用與資產綁定
 → VP5_REPRESENTATIVE_REVIEW｜代表頁組審核，逐類記錄
-→ VP5_BATCH_REVIEW｜一次一批製作與審核，核准後才下一批
+→ VP5_BATCH_REVIEW｜每批 QA 通過後，有效連續授權範圍內續做，否則等教師核准下一批
 → VP_COMPLETE｜品質、交付與歸檔
 ```
 

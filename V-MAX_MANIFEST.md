@@ -1,39 +1,39 @@
-# V-MAX Manifest 3.10.10
+# V-MAX Manifest 3.10.11
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.10
+vmax_manifest_version: 3.10.11
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0.1" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.0" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
-shared_platform_loading: { path: core/governance/shared-platform-loading-policy.md, current_version: "1.0" }
+shared_platform_loading: { path: core/governance/shared-platform-loading-policy.md, current_version: "1.1" }
 gemini_launcher: { path: launchers/vmax-teaching-skills-gemini/SKILL.md, current_version: "1.0" }
 codex_launcher: { path: launchers/vmax-teaching-skills-codex/SKILL.md, current_version: "1.0" }
 classroom_image_slide_policy: { path: core/presentation/classroom-image-slide-policy.md, current_version: "1.6" }
 claude_launcher: { path: launchers/vmax-teaching-skills-claude/SKILL.md, current_version: "1.1" }
 antigravity_launcher: { path: launchers/vmax-teaching-skills-antigravity/SKILL.md, current_version: "1.1" }
 antigravity_adapter: { path: adapters/antigravity.md, current_version: "1.3" }
-course_orchestrator: { path: skills/vmax-course-orchestrator/SKILL.md, current_version: "0.6.1" }
-character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.5.1" }
+course_orchestrator: { path: skills/vmax-course-orchestrator/SKILL.md, current_version: "0.6.2" }
+character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.5.2" }
 font_safety: { path: skills/traditional-chinese-font-safety/SKILL.md, current_version: "1.2.3" }
 lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_version: "1.6.1" }
-portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.1" }
+portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.2" }
 claude_adapter: { path: adapters/claude.md, current_version: "1.2" }
 knowledge_lab_ordering: { path: core/director/knowledge-lab-ordering-policy.md, current_version: "1.10" }
 lesson_knowledge_builder: { path: skills/chinese-lesson-knowledge-builder/SKILL.md, current_version: "0.3.6" }
 learning_module_builder: { path: skills/learning-module-builder/SKILL.md, current_version: "0.2.1" }
 teaching_strategy_builder: { path: skills/teaching-strategy-builder/SKILL.md, current_version: "0.2.1" }
 strategy_recommender: { path: skills/strategy-recommender/SKILL.md, current_version: "0.1.0" }
-director_designer: { path: skills/director-designer/SKILL.md, current_version: "2.3.1" }
+director_designer: { path: skills/director-designer/SKILL.md, current_version: "2.3.2" }
 language_application_builder: { path: skills/language-application-builder/SKILL.md, current_version: "0.1.1" }
 teaching_memory_recorder: { path: skills/teaching-memory-recorder/SKILL.md, current_version: "0.1.1" }
 education_document_design: { path: skills/vmax-education-document-design/SKILL.md, current_version: "1.0.0" }
 role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.2.1" }
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
-prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.1" }
+prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.2" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.1" }
 chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.1" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
@@ -55,9 +55,9 @@ idiom_expression_policy: { path: core/director/idiom-expression-visualization-po
 chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.17" }
 front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
 chatgpt_work_launcher: { path: chatgpt-work/vmax-teaching-skills/SKILL.md, current_version: "2.3" }
-main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.2" }
+main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.3" }
 cloud_checkpoint_policy: { path: core/governance/cloud-checkpoint-policy.md, current_version: 1.2 }
-executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3.1.1" }
+executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3.1.2" }
 continuation_state_gate: { path: core/governance/continuation-state-gate.md, current_version: "1.9" }
 google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.1 }
 lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.9" }
@@ -114,7 +114,7 @@ VP1_COURSE_REVIEW｜完整課程內容（來源＋語文＋四層次閱讀，集
 → VP3_PAGE_PLAN_REVIEW｜完整逐頁文字與配置（存 Drive，集中審核）
 → VP4_CHARACTER_REVIEW｜角色視覺定稿／沿用與資產綁定
 → VP5_REPRESENTATIVE_REVIEW｜代表頁組審核，逐類記錄
-→ VP5_BATCH_REVIEW｜一次一批製作與審核，核准後才下一批
+→ VP5_BATCH_REVIEW｜每批 QA 通過後，有效連續授權範圍內續做，否則等教師核准下一批
 → VP_COMPLETE｜品質、交付與歸檔
 ```
 
