@@ -5,7 +5,7 @@ description: 將核准的 Render Request 實際渲染為教學圖片或成品：
 
 # V-MAX Image Renderer
 
-版本：2.10.4
+版本：2.11.0
 
 ## Request Contract Gate
 
@@ -160,3 +160,5 @@ python "<Renderer 技能絕對路徑>/scripts/validate_representative_selection.
 ## 連續執行與自動修復
 
 批次續做、錯誤分類、重試上限與 checkpoint 依 `core/governance/continuous-batch-repair-policy.md`。全課授權後不因換批或可修復錯誤重問；修復不得改核准母稿或偽造驗證結果。實際工具／決策阻塞如實保存續作點。
+
+連續製圖時執行上述契約的「全課圖片清單與恢復」與「清單檢查工具」。先核對待找回操作，再處理合法待修與未開始頁；不得以最後頁碼推算全部進度。

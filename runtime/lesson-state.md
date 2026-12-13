@@ -182,7 +182,7 @@ Drive 暫時不可讀時依可攜政策保存 pending branch，不換正式後�
 
 依 `core/governance/presentation-preconstruction-policy.md`，在該課 State 保存 `presentation_confirmation`：`source_master_ref`、`page_ledger_ref`、`style_matrix_ref`、`role_lock_ref`、`canvas_lock_ref`、`page_rules_ref`、`vocabulary_idiom_coverage_ref`、`page_detail_ref`／revision／status、`representative_family_approvals`、`current_batch`（id、page_ids、limit、batch_type、reason、status、approval_ref）、`previous_revision_ref`。引用須帶版本／hash；不存在的核准不得填 true。
 
-連續模式在 `presentation_confirmation.continuous_run` 保存 `teacher_event_ref`、`page_detail_revision`、`page_detail_sha256`、`authorized_page_ids` 與 `status`（`ACTIVE`／`REVOKED`／`COMPLETE`）。以 `pages` 按 page_id 記錄 `status`（`NOT_STARTED`／`NEEDS_REPAIR`／`QA_VERIFIED`）、`asset_ref`、`asset_sha256`、`qa_ref` 及各問題的 `repair_attempts`，並保存 `next_action`。欄位按實際進度填寫。每次修復嘗試與每頁驗證完成後，依 storage_binding 保存及回讀；跨工作階段續作以此紀錄為準。
+連續模式在 `presentation_confirmation.continuous_run` 保存 `teacher_event_ref`、`page_detail_revision`、`page_detail_sha256`、`authorized_page_ids` 與 `status`（`ACTIVE`／`REVOKED`／`COMPLETE`）。以 `pages` 按 page_id 記錄 `status`（`NOT_STARTED`／`NEEDS_REPAIR`／`QA_VERIFIED`）、`asset_ref`、`asset_sha256`、`qa_ref` 及各問題的 `repair_attempts`，並保存 `next_action`。欄位按實際進度填寫。操作中斷、失敗隔離與預覽回條依 `core/governance/continuous-batch-repair-policy.md` 的「全課圖片清單與恢復」，擴充資料可綁定同版伴隨紀錄，不改舊狀態列舉。每次修復嘗試與每頁驗證完成後，依 storage_binding 保存及回讀；跨工作階段續作以此紀錄為準。
 
 `current_batch.status` 的 `QA_VERIFIED` 表示本批已通過 QA，`WAITING_TEACHER` 表示本批仍需教師審核。確認 ACTIVE 授權事件、鎖定母稿 revision／hash 及下一批頁面範圍後，`QA_VERIFIED` 可於同一階段直接接下一批；`approval_ref` 僅填實際教師確認。原有課程未記錄連續授權時沿用逐批審核；若有可追溯的既有授權事件，可依其原範圍補記。
 

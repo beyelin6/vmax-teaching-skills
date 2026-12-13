@@ -5,7 +5,7 @@ description: 組裝、檢查並交付單課 Lesson Package（來源主檔、Rend
 
 # V-MAX Lesson Package Delivery
 
-版本：1.6.1
+版本：1.6.2
 
 ## 儲存後端
 
@@ -264,3 +264,5 @@ Google Drive 已指定為固定交付位置時，`google_drive_archive` 必須 P
 > Lesson Package 管「要交哪些成果」；Google Drive Archive Skill 管「成果放哪裡、怎麼分版」。兩者不得各自維護一套資料夾規格。
 
 > 學習單寧可少放內容，也不能靠縮字塞滿 A4；學生真正印出來看到的字，至少要有 12 pt。
+
+連續製圖交付前，依 `core/governance/continuous-batch-repair-policy.md` 的「全課圖片清單與恢復」核對實際交付順序與每頁證據。部分交付須附缺頁及阻塞清單，不得標為全課完成。

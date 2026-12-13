@@ -1,11 +1,11 @@
-# V-MAX Manifest 3.10.12
+# V-MAX Manifest 3.10.13
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.12
+vmax_manifest_version: 3.10.13
 bootstrap: V-MAX_BOOTSTRAP.md
-continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0.1" }
+continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.0" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
@@ -19,7 +19,7 @@ antigravity_adapter: { path: adapters/antigravity.md, current_version: "1.3" }
 course_orchestrator: { path: skills/vmax-course-orchestrator/SKILL.md, current_version: "0.6.2" }
 character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.5.2" }
 font_safety: { path: skills/traditional-chinese-font-safety/SKILL.md, current_version: "1.2.3" }
-lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_version: "1.6.1" }
+lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_version: "1.6.2" }
 portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.2" }
 claude_adapter: { path: adapters/claude.md, current_version: "1.2" }
 knowledge_lab_ordering: { path: core/director/knowledge-lab-ordering-policy.md, current_version: "1.10" }
@@ -76,7 +76,7 @@ render_request_schema: { path: skills/vmax-image-renderer/references/render-requ
 render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json, contract_version: 1 }
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
 presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.3" }
-image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.10.4" }
+image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.11.0" }
 quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.1" }
 visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.1" }
 ```
