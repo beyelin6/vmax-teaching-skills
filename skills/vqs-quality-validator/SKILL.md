@@ -5,9 +5,9 @@ description: 依 V-MAX Quality Standard（VQS）檢查 Baseline Lesson Package�
 
 # VQS Quality Validator
 
-版本：0.2.3
+版本：0.2.4
 
-形近字、多音字及生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
+形近字、多音字強制直式注音，生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
 
 檢查童詩／新詩相關產物時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「詩歌品質檢查」執行。
 

@@ -1,4 +1,4 @@
-# V-MAX Language Knowledge Placement Policy 1.2
+# V-MAX Language Knowledge Placement Policy 1.3
 
 ## 定位
 
@@ -140,7 +140,7 @@ Visual Grammar 可依內容選用 Figurative Transformation、Contrast、Sequent
 
 ### 形近字
 
-教材補充中列出的形近字字群與辨析內容，全部納入本課教學規劃；不得只挑部分字群或以「不是正式生字」為由省略。先忠實記錄教材字群與比較關係，再依字群數量、字數與投影可讀性分組整合或分頁。每頁容量依 `skills/character-group-visual-comparison/SKILL.md` 控制，不要求每組各占一頁。
+教材補充中列出的形近字字群與辨析內容，全部納入本課教學規劃；不得只挑部分字群或以「不是正式生字」為由省略。先忠實記錄教材字群與比較關係，再依字群數量、字數與投影可讀性分組整合或分頁。每頁容量依 `skills/character-group-visual-comparison/SKILL.md` 控制，每頁 1–2 組，達 5 字的原組須完整獨占一頁。
 
 同一比較關係盡量同場呈現，建立 Comparison Field。
 

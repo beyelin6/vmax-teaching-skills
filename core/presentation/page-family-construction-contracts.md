@@ -1,10 +1,10 @@
 # Page Family Construction Contracts
 
-版本：1.1
+版本：1.2
 
 每一頁正式施工前都必須選定一個 `page_family_contract_id`。版型可以由 Style Matrix 提供多種視覺變體，但不能省略頁型契約或用通用模板代替。`PAGE_DETAIL_CONFIRMATION` 必須保存契約 ID、頁型專屬計畫與對應來源。
 
-形近字、多音字及生字教學頁的目標字優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節，不新增頁型 ID。
+形近字、多音字強制直式注音，生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節，不新增頁型 ID。
 
 ## Contract registry
 
@@ -17,7 +17,7 @@
 | `COMPREHENSION` | `COMPREHENSION`、`MEANING_COMPREHENSION` | 課文證據、1 個主問題、最多 1 個追問 | 證據靠近問題；保留學生思考空間 | 學生頁直接放答案或密集考卷題 |
 | `RHETORIC` | `RHETORIC`、`RHETORIC_DISCOVERY` | 完整原句、關鍵詞、效果推測、修辭名稱、短練習 | 一頁一種主要修辭；先看見效果再命名 | 名稱／定義／例句三欄表、先給術語答案 |
 | `SENTENCE_PATTERN` | `SENTENCE_PATTERN` | 課文例句、句意、結構骨架、新情境、分層仿說 | 例句先於公式，結構用視覺關係呈現 | 只放抽象公式、一次塞多個句型 |
-| `SHAPE_NEAR` | `CHARACTER_COMPARISON_PAGE`、`SHAPE_NEAR` | 1–2 組形近字；每字大字、注音、部件、例詞、字義情境 | 預設一組，最多兩組；部件差異是主視覺焦點 | 第三組、滿版字表、未核對的生成字形 |
+| `SHAPE_NEAR` | `CHARACTER_COMPARISON_PAGE`、`SHAPE_NEAR` | 1–2 組形近字；每字大字、注音、部件、例詞、字義情境 | 預設一組，最多兩組；單組達 5 字須完整獨占一頁；突出部件差異 | 第三組、滿版字表、未核對的生成字形 |
 | `POLYPHONIC` | `POLYPHONIC`、`POLYPHONIC_PAGE` | 同字不同音、各自語意、例詞／例句、情境、回到課文問題 | 每頁一個多音字，兩個讀音清楚對照 | 把不同字誤當多音字、只背注音不連語境 |
 | `IDIOM` | `IDIOM`、`IDIOM_APPLICATION` | 成語、學生友善釋義、自然例句、引申義、例句情境圖 | 一頁一成語為預設；圖配合例句實際用法 | 畫成語字面、為配圖硬改例句、密集三欄卡片 |
 | `LANGUAGE_ACTIVITY` | `LANGUAGE_ACTIVITY`、`TEXTBOOK_ACTIVITY`、`ACTIVITY` | 教材活動原題／任務、操作步驟、學生產出格式 | 任務動線清楚，答案放教師層 | 自行改寫官方題目、把答案放學生頁 |

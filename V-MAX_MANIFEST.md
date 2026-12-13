@@ -1,9 +1,9 @@
-# V-MAX Manifest 3.10.14
+# V-MAX Manifest 3.10.15
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.14
+vmax_manifest_version: 3.10.15
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.0" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
@@ -17,9 +17,9 @@ claude_launcher: { path: launchers/vmax-teaching-skills-claude/SKILL.md, current
 antigravity_launcher: { path: launchers/vmax-teaching-skills-antigravity/SKILL.md, current_version: "1.1" }
 antigravity_adapter: { path: adapters/antigravity.md, current_version: "1.3" }
 course_orchestrator: { path: skills/vmax-course-orchestrator/SKILL.md, current_version: "0.6.2" }
-zhuyin_ui: { path: core/ui/text-ui-system-2.md, current_version: "2.2" }
-character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.6.0" }
-font_safety: { path: skills/traditional-chinese-font-safety/SKILL.md, current_version: "1.2.4" }
+zhuyin_ui: { path: core/ui/text-ui-system-2.md, current_version: "2.3" }
+character_group_comparison: { path: skills/character-group-visual-comparison/SKILL.md, current_version: "1.6.1" }
+font_safety: { path: skills/traditional-chinese-font-safety/SKILL.md, current_version: "1.2.5" }
 lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_version: "1.6.2" }
 portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.2" }
 claude_adapter: { path: adapters/claude.md, current_version: "1.2" }
@@ -36,10 +36,10 @@ role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.2" }
 director_engine: { path: core/director/director-engine.md, current_version: "2.1" }
-vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.3" }
+vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.4" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.2" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.2" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.3" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.4" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -66,9 +66,9 @@ continuation_state_gate: { path: core/governance/continuation-state-gate.md, cur
 google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.2 }
 lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.10" }
 text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.7 }
-classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: 1.9 }
+classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: "1.10" }
 lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
-page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.5" }
+page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.6" }
 batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.7" }
 paragraph_text_page_policy: { path: core/presentation/paragraph-text-page-policy.md, current_version: "1.5" }
 character_library_writeback_policy: { path: core/character/character-library-writeback-policy.md, current_version: "1.1" }
@@ -76,9 +76,9 @@ slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contrac
 render_request_schema: { path: skills/vmax-image-renderer/references/render-request-schema.md, current_version: 2.3 }
 render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json, contract_version: 1 }
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
-presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.4" }
-image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.11.1" }
-quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.2" }
+presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.5" }
+image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.11.2" }
+quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.3" }
 visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.2" }
 ```
 

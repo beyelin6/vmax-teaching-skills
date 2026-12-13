@@ -56,14 +56,14 @@ class PortableBundleTests(unittest.TestCase):
         policy = "core/ui/text-ui-system-2.md"
         text = (root / policy).read_text(encoding="utf-8")
         self.assertNotIn("直接生成課文、注音、生字", text)
-        for rule in ("形近字比較頁", "多音字教學頁", "生字教學頁", "直式注音優先",
+        for rule in ("形近字比較頁", "多音字教學頁", "生字教學頁", "形近字、多音字強制直式注音",
                      "最後一個符號的右上方", "整組正上方", "不標整段"):
             self.assertIn(rule, text)
         for name in ("character-group-visual-comparison", "presentation-engine",
                      "traditional-chinese-font-safety", "vmax-image-renderer", "vqs-quality-validator"):
             module = (root / "skills" / name / "MODULE.md").read_text(encoding="utf-8")
             self.assertIn(policy, module)
-            self.assertIn("優先直式注音", module)
+            self.assertIn("形近字、多音字強制直式注音，生字教學頁優先直式注音", module)
 
     def check_poetry_routes(self, root, manifest):
         policy = "core/pedagogy/genre-comprehension-illustration-policy.md"

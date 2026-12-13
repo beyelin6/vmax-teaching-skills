@@ -1,6 +1,6 @@
 # 國語圖片式語文頁規則
 
-版本：1.9
+版本：1.10
 
 本參考文件供 `presentation-engine` 與 `vmax-image-renderer` 製作國語圖片式簡報時使用。形近字與多音字的專門規則仍以 `skills/character-group-visual-comparison/SKILL.md` 為準。
 
@@ -142,13 +142,13 @@ idiom_application_plan:
 
 ## 11. 形近字頁分流
 
-沿用 `skills/character-group-visual-comparison/SKILL.md`；大字、注音、部件、詞語與情境必須形成可讀關係，核准國字可依 Text Layer Construction Policy 由圖片引擎繪製，字形必須逐字核對，不可靠時局部替換。
+形近字、多音字的 `page_specific_plan.zhuyin_layout` 必須為 `VERTICAL`。沿用 `skills/character-group-visual-comparison/SKILL.md`；大字、注音、部件、詞語與情境必須形成可讀關係，核准國字可依 Text Layer Construction Policy 由圖片引擎繪製，字形必須逐字核對，不可靠時局部替換。
 
 ### 11.1 形近字頁容量與版型契約
 
-- 每頁只放 1–2 組形近字，預設一組、最多兩組；超過兩組必須拆成連續頁。
+- 每頁只放 1–2 組形近字，預設一組、最多兩組，單組達 5 字須完整獨占一頁；超過兩組必須拆成連續頁。
 - 每組保留共同部件／差異部件、例詞、字義情境與比較提示；不可把所有生字清單塞成滿版字表。
-- `PAGE_DETAIL_CONFIRMATION` 必須記錄 `character_comparison_plan.group_count`、`group_refs` 與本頁比較焦點；缺欄或超過兩組即 `SHAPE_NEAR_GROUP_OVERFLOW`。
+- `PAGE_DETAIL_CONFIRMATION` 必須記錄 `character_comparison_plan.group_count`、`group_refs`、`group_members` 與本頁比較焦點；缺欄或超過兩組即 `SHAPE_NEAR_GROUP_OVERFLOW`。
 
 ## 12. 代表頁與批次
 

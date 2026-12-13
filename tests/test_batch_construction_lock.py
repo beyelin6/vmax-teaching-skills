@@ -14,6 +14,44 @@ assert SPEC and SPEC.loader
 SPEC.loader.exec_module(MODULE)
 
 
+class CharacterLayoutTests(unittest.TestCase):
+    def page(self, *groups):
+        members = {f"G{i}": list(chars) for i, chars in enumerate(groups)}
+        return {
+            "page_family": "SHAPE_NEAR",
+            "page_specific_plan": {"zhuyin_layout": "VERTICAL"},
+            "character_comparison_plan": {
+                "group_count": len(groups), "group_refs": list(members), "group_members": members,
+            },
+        }
+
+    def test_four_per_group_or_one_large_group(self):
+        for groups in [("晴睛情清", "泡跑抱炮"), ("晴睛情清請",), ("晴睛情清請蜻",)]:
+            MODULE.validate_character_layout(self.page(*groups), "P1")
+
+    def test_large_group_cannot_share_either_position(self):
+        for groups in [("晴睛情清請", "泡跑"), ("泡跑", "晴睛情清請蜻")]:
+            with self.assertRaisesRegex(ValueError, "SHAPE_NEAR_SINGLE_GROUP_REQUIRED"):
+                MODULE.validate_character_layout(self.page(*groups), "P1")
+
+    def test_incomplete_or_ambiguous_groups_block_rendering(self):
+        for groups in [(), ("晴睛", "泡跑", "河何"), ("晴",), ("晴晴",)]:
+            with self.assertRaisesRegex(ValueError, "SHAPE_NEAR_"):
+                MODULE.validate_character_layout(self.page(*groups), "P1")
+        page = self.page("晴睛", "泡跑")
+        del page["character_comparison_plan"]["group_members"]["G1"]
+        with self.assertRaisesRegex(ValueError, "SHAPE_NEAR_MEMBERS_INVALID"):
+            MODULE.validate_character_layout(page, "P1")
+
+    def test_vertical_required_for_all_comparison_aliases(self):
+        for family in ("CHARACTER_COMPARISON_PAGE", "SHAPE_NEAR", "POLYPHONIC", "POLYPHONIC_PAGE"):
+            page = dict(self.page("晴睛"), page_family=family)
+            MODULE.validate_character_layout(page, "P1")
+            for plan in ({}, {"zhuyin_layout": "HORIZONTAL"}):
+                with self.assertRaisesRegex(ValueError, "VERTICAL_ZHUYIN_REQUIRED"):
+                    MODULE.validate_character_layout(dict(page, page_specific_plan=plan), "P1")
+
+
 class BatchConstructionLockTests(unittest.TestCase):
     def make_fixture(self, root: Path) -> tuple[Path, Path, Path, Path]:
         layout_contract = {
