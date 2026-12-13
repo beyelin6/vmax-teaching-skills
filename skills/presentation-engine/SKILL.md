@@ -5,7 +5,9 @@ description: 將核准教材與教學策略轉成 Slide Script 與 Render Reques
 
 # Presentation Engine
 
-版本：0.13.2
+版本：0.13.3
+
+規劃童詩／新詩課文頁時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「詩意插圖」執行。
 
 `SLIDE_SCRIPT` 是逐頁簡報唯一內容主檔。教材、教學策略、角色與視覺只使用已核准來源。
 

@@ -1,11 +1,13 @@
 ---
 name: postlesson-short-writing-presentation
-description: 將已核准的課後短文單轉成逐頁解說簡報，依短文單實際編號順序教學生取材、組織與開始寫作。當教師要短文單教學簡報、短文單說明投影片或寫作單導讀時使用。
+description: 將已核准的課後短文單轉成逐頁解說簡報，依短文單實際編號順序教學生取材、組織與開始寫作。當教師要童詩或新詩仿作單導讀、短文單教學簡報、短文單說明投影片或寫作單導讀時使用。
 ---
 
 # V-MAX 課後短文單解說簡報 Skill
 
-版本：1.0.1
+版本：1.0.2
+
+解說童詩／新詩仿作單時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「年級校準與寫作支持」執行。
 
 ## 目的
 

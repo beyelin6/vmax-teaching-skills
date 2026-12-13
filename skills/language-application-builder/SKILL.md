@@ -5,7 +5,9 @@ description: 依核准的 LKB、Learning Modules 與語文應用設定，規劃�
 
 # Language Application Builder
 
-版本：0.1.1
+版本：0.1.2
+
+規劃詩歌仿作任務時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「仿作層次與多主題遷移」及「年級校準與寫作支持」執行。
 
 ## 核心定位
 

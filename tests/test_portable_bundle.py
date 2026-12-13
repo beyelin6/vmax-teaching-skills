@@ -34,6 +34,7 @@ class PortableBundleTests(unittest.TestCase):
                         self.assertIn(f"`{ref}`", module.read_text(encoding="utf-8"))
                         self.assertTrue((module.parent / ref).is_file(), ref)
                     self.assertEqual(manifest["target"], target)
+                    self.check_poetry_routes(root, manifest)
                     self.assertTrue(archive.is_file())
                     self.assertTrue((root / "docs/V-MAX_Quality_Standard.md").is_file())
                     self.assertTrue((root / "docs/TEACHING_DNA.md").is_file())
@@ -49,6 +50,24 @@ class PortableBundleTests(unittest.TestCase):
                     subprocess.run([sys.executable, str(extracted / "scripts/verify_portable_bundle.py"), str(extracted)], cwd=unpack, check=True, capture_output=True)
                     with self.assertRaises(FileExistsError):
                         build(tmp, target)
+
+    def check_poetry_routes(self, root, manifest):
+        policy = "core/pedagogy/genre-comprehension-illustration-policy.md"
+        relocated = manifest["relocated_references"]
+        ref = relocated.get(policy, {}).get("destination", policy)
+        contents = (root / ref.split("#")[0]).read_text(encoding="utf-8")
+        for name, heading in (
+            ("chinese-lesson-knowledge-builder", "讀詩與提取骨架"),
+            ("teaching-strategy-builder", "仿作層次與多主題遷移"),
+            ("language-application-builder", "仿作層次與多主題遷移"),
+            ("postlesson-short-writing-worksheet", "年級校準與寫作支持"),
+            ("postlesson-short-writing-presentation", "年級校準與寫作支持"),
+            ("presentation-engine", "詩意插圖"),
+            ("vqs-quality-validator", "詩歌品質檢查"),
+        ):
+            module = (root / "skills" / name / "MODULE.md").read_text(encoding="utf-8")
+            self.assertIn("### " + heading, contents)
+            self.assertTrue(any(ref in line and heading in line for line in module.splitlines()), name)
 
     def test_archive_without_git_matches_checkout_payload(self):
         with tempfile.TemporaryDirectory() as tmp:

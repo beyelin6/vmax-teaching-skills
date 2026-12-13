@@ -1,11 +1,13 @@
 ---
 name: postlesson-short-writing-worksheet
-description: 將已核准的課文知識、核心詞語、句型、修辭與學習目標，轉成課後短文、微寫作或童詩仿作學習單。當教師要課後寫作任務、短文學習單或可列印的寫作單時使用。
+description: 將已核准的課文知識、核心詞語、句型、修辭與學習目標，轉成課後短文、微寫作或童詩／新詩仿作學習單。當教師要課後寫作任務、短文學習單或可列印的寫作單時使用。
 ---
 
 # V-MAX Post-lesson Short Writing Worksheet Skill
 
-版本：1.4.1
+版本：1.4.2
+
+製作童詩／新詩仿作單時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「仿作層次與多主題遷移」及「年級校準與寫作支持」執行。
 
 ## 目的
 
