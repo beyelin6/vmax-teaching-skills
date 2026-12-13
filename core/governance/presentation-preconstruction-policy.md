@@ -1,6 +1,6 @@
 # 國語簡報施工前確認流程
 
-版本：1.7
+版本：1.8
 規則範圍：`GLOBAL_SKILL_RULE`
 
 適用於 V-MAX 國語整課簡報的語文規劃、逐頁施工稿、代表頁、批次製作及續作修正。這是既有來源忠實、教師選教、State Sync、版型與文字層契約的增補，不取代它們；不強制 standalone 文件啟動整課流程。
@@ -58,7 +58,10 @@ STEP 2.5 的教材確認表與後續 PAGE_DETAIL_CONFIRMATION 必須分列兩份
 
 ## 5. 小批次製作與局部修正
 
-代表頁各類均核准後，才依 BATCH_CONSTRUCTION_LOCK 小批次施工。每批最多 8 頁；通常 4–8 頁，尾批、修正批或教師指定批次可少於 4 頁。少於 4 頁時在 Runtime 記錄 `batch_type` 與原因。未取得連續執行授權時，每批完成後停等教師確認；已取得全課連續授權時，依 `core/governance/continuous-batch-repair-policy.md` 完成修復、QA 與保存後自動續做下一批，不重問。Renderer 開始每批前須執行 `skills/vmax-image-renderer/scripts/validate_batch_size.py`；批次大小規則與例外只以本節為準。
+代表頁各類均核准後才依 BATCH_CONSTRUCTION_LOCK 施工。明確要求全課做完預設選全課模式，指定逐批或逐頁審核優先。開始前執行 `skills/vmax-image-renderer/scripts/validate_batch_size.py`，另驗證原有批次鎖。
+
+- 全課模式用 `--full-course snapshot.json`，格式見 `core/governance/continuous-batch-repair-policy.md`。以核准全課帳本為單一施工範圍，至少一頁，無固定上限。current_batch 記 batch_type=full-course、limit 為帳本總數、page_ids 為原序全頁。工具分次不新增審核關卡，按原授權連續施工，略過已驗證頁。舊批次先按原鎖完成，不覆寫核准紀錄。
+- 逐批審核或限定範圍沿用 --count N，通常 4–8 頁、每批最多 8 頁。尾批、修正批或教師指定少於 4 頁時使用 --batch-type tail、correction 或 teacher-request，記錄 --reason。無連續授權每批等教師確認。
 
 沿用已核准插圖、角色、風格、尺寸與版面規則。只修文字、字級、斷行、位置、筆刷或版面時，只調文字層／排版／標記，不得無故重新生成插圖或角色；更新文字 revision 及受影響 anchors。修回核准規格的施工錯誤依連續修復契約自動處理、保留核准舊版與修復證據；變更母稿或教師決定才建立候選 patch 並重新確認。
 

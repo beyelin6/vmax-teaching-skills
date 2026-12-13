@@ -5,7 +5,7 @@ description: 將核准的 Render Request 實際渲染為教學圖片或成品：
 
 # V-MAX Image Renderer
 
-版本：2.10.4
+版本：2.11.0
 
 ## Request Contract Gate
 
@@ -125,7 +125,7 @@ python "<Renderer 技能絕對路徑>/scripts/validate_representative_selection.
 
 代表頁只能使用選擇檔中的 `page_detail_page_id`，並回指相同的 PAGE_DETAIL 檔案 hash 與 `page_spec_sha256`。不得在代表頁 prompt、Render Request 或圖片中自行補寫 PAGE_DETAIL 沒有的學生文字、角色、物件、動作或版面規則；需變更時先回寫母檔並重新確認。驗證非零退出碼時標記 `REPRESENTATIVE_PAGE_SELECTION_FAIL`，不得啟動代表頁 Renderer。
 
-批次大小依 `core/governance/presentation-preconstruction-policy.md` 第 5 節；每批最多 8 頁，通常 4–8 頁，尾批／修正批／教師指定可少於 4 頁。每批開始前執行 `scripts/validate_batch_size.py --count N --batch-type standard`（例外類型須同時提供 `--reason`）與 `validate_batch_lock.py`，每批結束後回讀 page_id、sequence、文字層、Object Composition、角色、來源、風格與產物 hash。發現 `PAGE_DETAIL_HASH_MISMATCH`、`PAGE_SPEC_HASH_MISMATCH`、`PAGE_ORDER_DRIFT`、`PAGE_FAMILY_DRIFT`、`STYLE_DRIFT`、`LAYOUT_SPEC_DRIFT`、`RENDER_REQUEST_UNBOUND` 或角色／風格漂移，立即暫停受影響頁／批，依 `core/governance/continuous-batch-repair-policy.md` 修復並重驗通過才續做，不得帶錯量產或繞過 hash 檢查。
+批次大小依 `core/governance/presentation-preconstruction-policy.md` 第 5 節；依授權選用全課或逐批模式。開始前執行 `scripts/validate_batch_size.py`（全課用 --full-course，逐批用 --count）與 `validate_batch_lock.py`，每頁完成後回讀 page_id、sequence、文字層、Object Composition、角色、來源、風格與產物 hash。發現 `PAGE_DETAIL_HASH_MISMATCH`、`PAGE_SPEC_HASH_MISMATCH`、`PAGE_ORDER_DRIFT`、`PAGE_FAMILY_DRIFT`、`STYLE_DRIFT`、`LAYOUT_SPEC_DRIFT`、`RENDER_REQUEST_UNBOUND` 或角色／風格漂移，立即暫停受影響頁／批，依 `core/governance/continuous-batch-repair-policy.md` 修復並重驗通過才續做，不得帶錯量產或繞過 hash 檢查。
 
 有語詞標記時，代表頁必須實測至少一次 reflow（例如字級／欄寬變動）後 anchor 自動失效並重新計算。代表頁通過不代表其他頁通過；每頁仍需依自己的 locked page detail 與產物 QA 驗證。
 
@@ -160,3 +160,5 @@ python "<Renderer 技能絕對路徑>/scripts/validate_representative_selection.
 ## 連續執行與自動修復
 
 批次續做、錯誤分類、重試上限與 checkpoint 依 `core/governance/continuous-batch-repair-policy.md`。全課授權後不因換批或可修復錯誤重問；修復不得改核准母稿或偽造驗證結果。實際工具／決策阻塞如實保存續作點。
+
+連續製圖時執行上述契約的「全課圖片清單與恢復」與「清單檢查工具」。先核對待找回操作，再處理合法待修與未開始頁；不得以最後頁碼推算全部進度。

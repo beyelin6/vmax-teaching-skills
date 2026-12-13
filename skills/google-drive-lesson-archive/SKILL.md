@@ -1,11 +1,11 @@
 ---
 name: google-drive-lesson-archive
-description: 將已完成並核准的單課教材包，依六類正式結構歸檔到教師指定的 Google Drive，處理版本資料夾、同名檔案與上傳後搜尋驗證。僅在有 Drive 工具，且使用者要求歸檔、上傳、取代或驗證教材包時使用。
+description: 將已核准的單課教材包或明確預授權且通過全課自檢的簡報，依六類正式結構歸檔到教師指定的 Google Drive，處理版本資料夾、同名檔案與上傳後搜尋驗證。僅在有 Drive 工具，且使用者要求歸檔、上傳、取代或驗證教材包時使用。
 ---
 
 # V-MAX Google Drive Lesson Archive Skill
 
-版本：1.1.1
+版本：1.1.2
 
 ## 目的
 
@@ -176,6 +176,8 @@ lesson_folder_versioning:
 ### F0. 中途確認快照
 
 教師每次確認、代表頁核准／退回、批次產生檢查頁或批次停止後，先依 `core/governance/cloud-checkpoint-policy.md` 把當下確認檔、頁面、hash、原生圖像回條與 Runtime 狀態上傳至同一課版本的既有六類資料夾。審核中的圖片放在 `05_簡報成品/00_審核快照/`，正式成品才放在 `05_簡報成品/` 根層。這是可接續快照，不是另建一套資料夾；每次上傳後都要 list/search 回讀驗證並保存 `checkpoint_manifest.json`。未驗證成功時標記 `CLOUD_CHECKPOINT_UNVERIFIED`，不得宣告可接續。
+
+全課圖片預授權自動歸檔須先依 `core/governance/continuous-batch-repair-policy.md`「全課製作與自動歸檔」驗證。續傳沿用已綁定版本和資料夾，跳過下列已完成的建置步驟。
 
 正式歸檔時執行：
 

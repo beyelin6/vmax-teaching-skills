@@ -1,6 +1,6 @@
 # Lesson Presentation Execution Rules
 
-版本：1.9
+版本：1.10
 
 本檔是每課簡報製作期間，教師追加並確認的具體視覺、版面、角色、素材再利用與違規處理決策主檔。教材真值仍以官方 Source Master／LKB 為準。
 
@@ -12,7 +12,7 @@
 
 本檔的執行期必要欄位不得因下游舊版清單較短而省略。核准的場景交疊不得因相切自動判錯。
 
-逐頁規劃的完整順序為：`Visual Grammar / Slide Architecture → 頁型與教學功能草案 → 風格候選與教師選擇 HOLD → 已確認 Style Selection Profile／Style Matrix、角色與畫布 → 頁數帳本確認 → 正式 PAGE_DETAIL_CONFIRMATION → 教師確認 HOLD → 代表頁逐類確認 HOLD → 小批次 Renderer／逐批確認 HOLD`。本檔下方的 Object Composition 與 PAGE_PLAN 是執行細節，不得省略上游的風格鎖、版型契約或正式逐頁母檔。未啟用的 Baseline 章節可依教材需求或教師確認省略，但已啟用章節不得重排。
+逐頁規劃的完整順序為：`Visual Grammar / Slide Architecture → 頁型與教學功能草案 → 風格候選與教師選擇 HOLD → 已確認 Style Selection Profile／Style Matrix、角色與畫布 → 頁數帳本確認 → 正式 PAGE_DETAIL_CONFIRMATION → 教師確認 HOLD → 代表頁逐類確認 HOLD → Renderer／依授權全課續做或逐批確認 HOLD`。本檔下方的 Object Composition 與 PAGE_PLAN 是執行細節，不得省略上游的風格鎖、版型契約或正式逐頁母檔。未啟用的 Baseline 章節可依教材需求或教師確認省略，但已啟用章節不得重排。
 
 ## Object-based Scene Composition
 
