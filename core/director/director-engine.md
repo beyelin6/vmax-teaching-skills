@@ -1,4 +1,4 @@
-# V-MAX Director Engine 2.0
+# V-MAX Director Engine 2.1
 
 ## 定位
 
@@ -269,7 +269,9 @@ Director Engine 生成一課前依序執行：
 
 ## 文體導演提示
 
-### 童詩
+### 童詩／新詩
+依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「詩意插圖」將朗讀與意象轉換對應到詩節，保留原詩停頓與留白。
+
 優先保留節奏、意象與留白。常見導演弧線：感官進場 → 意象變形 → 重複節奏 → 內在情緒／想法 → 語言工具 → 仿作。不得把童詩處理成逐段摘要流程。
 
 ### 故事／記敘文

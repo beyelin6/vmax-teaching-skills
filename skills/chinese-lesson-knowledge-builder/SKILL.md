@@ -5,7 +5,9 @@ description: 將來源教材與來源索引去重、建立知識節點及關聯�
 
 # Chinese Lesson Knowledge Builder
 
-版本：0.3.6
+版本：0.3.7
+
+分析童詩／新詩時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「讀詩與提取骨架」執行。
 
 ## 核心定位
 

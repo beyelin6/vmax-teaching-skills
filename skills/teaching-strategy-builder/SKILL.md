@@ -5,7 +5,9 @@ description: 依已核准 LKB 與 Learning Module Profile，安排教學目標�
 
 # Teaching Strategy Builder
 
-版本：0.2.1
+版本：0.2.2
+
+選擇童詩／新詩寫作目標時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「仿作層次與多主題遷移」執行。
 
 ## 使命
 

@@ -5,7 +5,9 @@ description: 依 V-MAX Quality Standard（VQS）檢查 Baseline Lesson Package�
 
 # VQS Quality Validator
 
-版本：0.2.1
+版本：0.2.2
+
+檢查童詩／新詩相關產物時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「詩歌品質檢查」執行。
 
 ## 使命
 

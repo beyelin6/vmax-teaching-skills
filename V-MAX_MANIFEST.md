@@ -1,12 +1,12 @@
-# V-MAX Manifest 3.10.11
+# V-MAX Manifest 3.10.12
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.11
+vmax_manifest_version: 3.10.12
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.0.1" }
-genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.0" }
+genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
 shared_platform_loading: { path: core/governance/shared-platform-loading-policy.md, current_version: "1.1" }
@@ -23,18 +23,21 @@ lesson_delivery: { path: skills/lesson-package-delivery/SKILL.md, current_versio
 portable_runtime_policy: { path: core/governance/portable-runtime-policy.md, current_version: "1.2" }
 claude_adapter: { path: adapters/claude.md, current_version: "1.2" }
 knowledge_lab_ordering: { path: core/director/knowledge-lab-ordering-policy.md, current_version: "1.10" }
-lesson_knowledge_builder: { path: skills/chinese-lesson-knowledge-builder/SKILL.md, current_version: "0.3.6" }
+lesson_knowledge_builder: { path: skills/chinese-lesson-knowledge-builder/SKILL.md, current_version: "0.3.7" }
 learning_module_builder: { path: skills/learning-module-builder/SKILL.md, current_version: "0.2.1" }
-teaching_strategy_builder: { path: skills/teaching-strategy-builder/SKILL.md, current_version: "0.2.1" }
+teaching_strategy_builder: { path: skills/teaching-strategy-builder/SKILL.md, current_version: "0.2.2" }
 strategy_recommender: { path: skills/strategy-recommender/SKILL.md, current_version: "0.1.0" }
 director_designer: { path: skills/director-designer/SKILL.md, current_version: "2.3.2" }
-language_application_builder: { path: skills/language-application-builder/SKILL.md, current_version: "0.1.1" }
+language_application_builder: { path: skills/language-application-builder/SKILL.md, current_version: "0.1.2" }
 teaching_memory_recorder: { path: skills/teaching-memory-recorder/SKILL.md, current_version: "0.1.1" }
 education_document_design: { path: skills/vmax-education-document-design/SKILL.md, current_version: "1.0.0" }
 role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.2.1" }
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.2" }
-short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.1" }
+director_engine: { path: core/director/director-engine.md, current_version: "2.1" }
+vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.2" }
+short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.2" }
+short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.2" }
 chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.1" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
@@ -72,7 +75,7 @@ slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contrac
 render_request_schema: { path: skills/vmax-image-renderer/references/render-request-schema.md, current_version: 2.3 }
 render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json, contract_version: 1 }
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
-presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.2" }
+presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.3" }
 image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.10.4" }
 quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.1" }
 visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.1" }
