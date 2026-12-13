@@ -57,6 +57,38 @@ def fail(message: str) -> None:
     raise ValueError(message)
 
 
+def validate_character_layout(page: dict[str, Any], slide_id: str) -> None:
+    contract = PAGE_FAMILY_CONTRACTS.get(page.get("page_family"))
+    if contract not in {"SHAPE_NEAR", "POLYPHONIC"}:
+        return
+    plan = page.get("page_specific_plan")
+    if not isinstance(plan, dict) or plan.get("zhuyin_layout") != "VERTICAL":
+        fail(f"VERTICAL_ZHUYIN_REQUIRED at {slide_id}")
+    if contract != "SHAPE_NEAR":
+        return
+
+    comparison = page.get("character_comparison_plan")
+    if not isinstance(comparison, dict):
+        fail(f"SHAPE_NEAR_GROUP_OVERFLOW at {slide_id}")
+    count = comparison.get("group_count")
+    refs = comparison.get("group_refs")
+    if (type(count) is not int or count not in (1, 2) or not isinstance(refs, list)
+            or len(refs) != count or not all(isinstance(k, str) and k.strip() for k in refs)
+            or len(set(refs)) != count):
+        fail(f"SHAPE_NEAR_GROUP_OVERFLOW at {slide_id}")
+    members = comparison.get("group_members")
+    if not isinstance(members, dict) or set(members) != set(refs):
+        fail(f"SHAPE_NEAR_MEMBERS_INVALID at {slide_id}")
+    for ref in refs:
+        chars = members[ref]
+        if (not isinstance(chars, list) or len(chars) < 2
+                or not all(isinstance(c, str) and len(c) == 1 and c.strip() for c in chars)
+                or len(set(chars)) != len(chars)):
+            fail(f"SHAPE_NEAR_MEMBERS_INVALID at {slide_id}: {ref}")
+        if len(chars) > 4 and count != 1:
+            fail(f"SHAPE_NEAR_SINGLE_GROUP_REQUIRED at {slide_id}: {ref}")
+
+
 def load_json(path: Path) -> dict[str, Any]:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
@@ -225,12 +257,7 @@ def validate(slide_script_path: Path, page_detail_path: Path, style_selection_pa
         missing_plan_fields = sorted(required_plan_fields - set(page["page_specific_plan"]))
         if missing_plan_fields:
             fail(f"PAGE_FAMILY_CONTRACT_MISSING at {slide_id}: {','.join(missing_plan_fields)}")
-        if page_family in {"CHARACTER_COMPARISON_PAGE", "SHAPE_NEAR"}:
-            comparison = page.get("character_comparison_plan")
-            count = comparison.get("group_count") if isinstance(comparison, dict) else None
-            refs = comparison.get("group_refs") if isinstance(comparison, dict) else None
-            if not isinstance(count, int) or count < 1 or count > 2 or not isinstance(refs, list) or len(refs) != count:
-                fail(f"SHAPE_NEAR_GROUP_OVERFLOW at {slide_id}")
+        validate_character_layout(page, slide_id)
         if page_family in {"IDIOM", "IDIOM_APPLICATION"}:
             idiom = page.get("idiom_application_plan")
             if not isinstance(idiom, dict):

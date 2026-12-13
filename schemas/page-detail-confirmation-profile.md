@@ -1,6 +1,6 @@
 # Page Detail Confirmation Profile
 
-版本：1.5
+版本：1.6
 
 這是正式製作前的逐頁確認母檔。它把已鎖定的教學架構轉成可批次施工的頁面規格；教師確認後，Renderer 只能依此製作，不得自行補內容或改排版意圖。
 
@@ -129,6 +129,7 @@ page_detail_confirmation:
       character_comparison_plan:
         group_count: null
         group_refs: []
+        group_members: {}
         comparison_focus: ""
       idiom_application_plan:
         visual_semantic_mode: EXTENDED_MEANING_EXAMPLE
@@ -179,6 +180,8 @@ page_detail_confirmation:
 每頁都必須有 `page_family_contract_id`、學生可見文字、來源、圖片細節與排版說明。文字要逐項列出，圖片要說明畫面目的、人物／物件／動作與禁止誤畫，排版要說明閱讀順序、文字區、圖像區、留白與 protected zones。每個出場角色都必須引用已確認的 `base_character_id`、`core_dna_ref`、`approved_asset_id` 與 `asset_version`；沒有角色時明確記錄 `character_refs: []`。
 
 若 `page_family` 為形近字、成語或其他有專屬契約的頁型，`page_specific_plan` 必須完整帶入該頁型規定的容量、文字、圖像與驗收欄位；不能只在代表頁或 Render Request 階段補寫。
+
+形近字與多音字（含別名）均須設定 `page_specific_plan.zhuyin_layout: VERTICAL`。形近字的 `character_comparison_plan.group_members` 以每個唯一 group_ref 為鍵，值為核准教材原組完整、逐字、不重複的陣列，例如 `{"G1":["晴","睛","情","清","請"]}`。逐組比對教材，不得任意拆組或刪字。單組達 5 字須完整獨占一頁。舊稿缺欄時從已核准來源建立受影響頁的新 revision，核對、依原流程確認並更新鎖定，不得修改舊 hash 或虛構資料。
 
 `page_family` 為 `CHARACTER_COMPARISON_PAGE`／`SHAPE_NEAR` 時，`character_comparison_plan.group_count` 必須為 1 或 2，且 `group_refs` 數量相同；為 `IDIOM` 時，`idiom_application_plan` 必須以 `visual_semantic_mode: EXTENDED_MEANING_EXAMPLE` 或 `CONTEXTUAL_APPLICATION` 指向例句情境，並固定 `literal_image_prohibited: true`。這些是頁面施工契約，不是事後補充欄位。
 

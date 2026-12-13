@@ -1,4 +1,4 @@
-# V-MAX Quality Gate 3.8.2
+# V-MAX Quality Gate 3.8.3
 
 ## 定位
 正式簡報交付前檢查教材真值、Object Composition、文字／注音、語詞標記、成語應用情境、角色與教師後製負擔。
@@ -27,7 +27,7 @@
 8. 角色若參與例句，融入情境，不作無功能角落裝飾。
 9. 一頁兩成語只有在故事線、前後事件、對照或共享場景有可見關係時成立；否則拆頁。
 
-形近字頁逐頁檢查：每頁 `character_comparison_plan.group_count` 必須為 1–2；超過兩組或沒有比較焦點時標記 `SHAPE_NEAR_GROUP_OVERFLOW`，不得用縮字或密集卡片補救。
+形近字、多音字施工前核對 `page_specific_plan.zhuyin_layout: VERTICAL`，成圖依 `core/ui/text-ui-system-2.md` 第 F 節 實檢，橫式或漏標不得通過。形近字比對教材完整原組，單組達 5 字須完整獨占一頁。形近字頁逐頁檢查：每頁 `character_comparison_plan.group_count` 必須為 1–2；超過兩組或沒有比較焦點時標記 `SHAPE_NEAR_GROUP_OVERFLOW`，不得用縮字或密集卡片補救。
 
 必須通過：
 - `IDIOM_TEXT_PASS`

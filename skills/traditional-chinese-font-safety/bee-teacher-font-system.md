@@ -1,6 +1,6 @@
 # Bee 老師教材字型系統｜V-MAX
 
-版本：1.2.2
+版本：1.2.3
 
 ## 目的
 
@@ -95,7 +95,7 @@ Fallback：Source Han Sans TW
 Fallback：jf open 粉圓 → Source Han Sans TW
 
 用途：
-- 教學大字＋右側直式注音優先，依 `core/ui/text-ui-system-2.md` 第 F 節
+- 形近字、多音字強制右側直式注音，生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節
 - 注音練習
 - 語詞注音
 
