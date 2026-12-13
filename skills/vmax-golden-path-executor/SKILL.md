@@ -7,7 +7,7 @@ description: 由 V-MAX 總入口委派，執行整課備課、國語簡報與續
 
 The executor must create or resume the lesson's `00_施工中_接續區` at task start. After every stage or HOLD, save the stage record in its designated subfolder and update `00_CURRENT_目前進度.md` before continuing. Follow `core/governance/working-handoff-area-policy.md`; no stage may exist only in chat.
 
-版本：3.1.2
+版本：3.1.3
 
 ## 目的
 
@@ -69,7 +69,7 @@ VP1_COURSE_REVIEW｜完整課程內容（來源＋語文＋四層次閱讀，集
 
 CHINESE_VISUAL_PRESENTATION 必讀 `core/governance/chinese-visual-presentation-workflow.md` 的 VP3／VP4：先確認內容與配置，狀態 content_approved；角色資產綁定並驗證後才 approved。以下要求資產先於逐頁稿的順序只適用 DETAILED_LESSON；正式生圖所需欄位與品質檢查兩模式相同。
 
-`Slide Architecture`、教師選定的 `Style Selection Profile`／`Style Matrix`、角色、畫布與頁數帳本鎖定後，Executor 才能把前一步的版面配置初稿轉成正式 `PAGE_DETAIL_CONFIRMATION`（依 `schemas/page-detail-confirmation-profile.md`）。正式母檔先建立並核准全課唯一的 `page_number_system` 與 `section_marker_system` 設計及其 hash；首次代表頁用來驗證成品效果，不要求尚未生成的實測結果先存在。若實測需改設計則局部修訂並更新 hash，後續頁面沿用確認結果。母檔另必須列出學生可見文字、source refs、圖片細節、角色／物件／動作、禁止誤畫、閱讀順序、文字與圖片區、留白、protected zones、字體角色與互動，並逐頁帶入核准的 `style_variant_id`、`layout_id`、`layout_contract` 與 hash。每個出場角色必須帶入 `base_character_id`、`core_dna_ref`、`approved_asset_id`、`asset_version`、`allowed_variations` 與 `prohibited_drift`；角色未出場也要明確記錄。教師確認前標記 `PAGE_DETAIL_CONFIRMATION_PENDING`，不得建立正式 Slide Script、代表頁或 Renderer；確認後才可挑選代表頁；各實際啟用頁型均經教師確認後，才可小批次製作。任何頁面變更都必須更新該頁 revision，不得只修改 prompt 或 Render Request。
+`Slide Architecture`、教師選定的 `Style Selection Profile`／`Style Matrix`、角色、畫布與頁數帳本鎖定後，Executor 才能把前一步的版面配置初稿轉成正式 `PAGE_DETAIL_CONFIRMATION`（依 `schemas/page-detail-confirmation-profile.md`）。正式母檔先建立並核准全課唯一的 `page_number_system` 與 `section_marker_system` 設計及其 hash；首次代表頁用來驗證成品效果，不要求尚未生成的實測結果先存在。若實測需改設計則局部修訂並更新 hash，後續頁面沿用確認結果。母檔另必須列出學生可見文字、source refs、圖片細節、角色／物件／動作、禁止誤畫、閱讀順序、文字與圖片區、留白、protected zones、字體角色與互動，並逐頁帶入核准的 `style_variant_id`、`layout_id`、`layout_contract` 與 hash。每個出場角色必須帶入 `base_character_id`、`core_dna_ref`、`approved_asset_id`、`asset_version`、`allowed_variations` 與 `prohibited_drift`；角色未出場也要明確記錄。教師確認前標記 `PAGE_DETAIL_CONFIRMATION_PENDING`，不得建立正式 Slide Script、代表頁或 Renderer；確認後才可挑選代表頁；各實際啟用頁型均經教師確認後，才可依授權全課或逐批製作。任何頁面變更都必須更新該頁 revision，不得只修改 prompt 或 Render Request。
 
 風格 HOLD 必須先完成：依課文提出 3–5 組風格庫候選／混搭方案，顯示主風格、頁型變體與限制，等待教師選擇。`selected_style_id` 未被教師確認前保持空值；不得由 Executor、Presentation Engine、Renderer 或平台預設直接選風格。風格選定後，建立風格 hash 與 `BATCH_CONSTRUCTION_LOCK`，後續頁面只能沿用該主風格及已核准頁型變體。
 
@@ -257,7 +257,7 @@ STEP 2.5 不得把「教材成語清單」當成唯一語文候選來源。執�
 
 Full Renderer 的前置條件不是「看過一張樣張」，而是跨頁型代表頁組均已核准：課文閱讀頁、一般圖片合成頁、高風險語文頁，以及本課啟用時的 Lesson Visual Map。教師的「可以」只核准本次實際展示的頁型；未展示頁型不得自動通過。
 
-簡報畫布必須先詢問教師選擇 `4:3` 或 `16:9`，再建立並鎖定 `canvas_lock`；不得由 Renderer、平台預設或舊對話自行選邊。除課文閱讀頁外，學生可見頁預設為整頁圖片式合成，正式文字採 `VERIFIED_RASTER_TEXT_LAYERS`。禁止背景圖＋文字框、卡片牆、大量半透明框或純文字骨架。Full Renderer 前必須完成代表頁組：課文欣賞、難詞、句型／修辭、文意理解、形近字、多音字、成語／四字詞語、總結遷移等實際啟用頁型；每類均需教師確認，且每頁先載入當課角色定錨。批次大小與例外依 `core/governance/presentation-preconstruction-policy.md`；每批最多 8 頁，通常 4–8 頁，尾批／修正批／教師指定可少於 4 頁。每批逐一檢查；任一批發生 `COMPOSITION_REGRESSION`、`TYPED_TEXT_LAYOUT_FAIL`、`TEXT_OBJECT_DETACHED` 或角色／風格漂移即停止，不得做完整套後才回頭驗收。
+簡報畫布必須先詢問教師選擇 `4:3` 或 `16:9`，再建立並鎖定 `canvas_lock`；不得由 Renderer、平台預設或舊對話自行選邊。除課文閱讀頁外，學生可見頁預設為整頁圖片式合成，正式文字採 `VERIFIED_RASTER_TEXT_LAYERS`。禁止背景圖＋文字框、卡片牆、大量半透明框或純文字骨架。Full Renderer 前必須完成代表頁組：課文欣賞、難詞、句型／修辭、文意理解、形近字、多音字、成語／四字詞語、總結遷移等實際啟用頁型；每類均需教師確認，且每頁先載入當課角色定錨。批次大小與例外依 `core/governance/presentation-preconstruction-policy.md`；依授權選用全課或逐批模式。逐頁檢查；發生 `COMPOSITION_REGRESSION`、`TYPED_TEXT_LAYOUT_FAIL`、`TEXT_OBJECT_DETACHED` 或角色／風格漂移即暫停受影響頁與相關依賴，不得做完整套後才回頭驗收。
 
 對每個必要圖片建立 Render Request，探測當前平台實際工具並執行。prompt、Renderer Script、Visual YAML 或 `IMAGE_HANDOFF_READY` 不等於圖片完成；只有實際資產通過重檢並標記 `RENDER_VERIFIED` 才能進入 Quality Gate。工具不可用時保留 handoff 並回報阻塞，不得跳過圖片需求。
 

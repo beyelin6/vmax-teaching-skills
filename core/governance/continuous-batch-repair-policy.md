@@ -6,7 +6,7 @@
 
 適用於已核准逐頁母稿、風格、角色、畫布及全部實際頁型代表頁的製作階段。教師明確指定「全課做完／全部圖片完成／無間斷做到最後」或同義要求時，可建立全課連續執行授權；單獨要求「錯誤自行修正」只適用於已授權頁面，不擴大製作範圍。建立全課連續執行授權時，記錄教師原話、事件引用、母稿 revision、頁面範圍與尚未完成頁。既有授權可讀且未撤回時持續有效；續作、內部換批、局部修錯與更新 checkpoint 不要求重問。一般「好／繼續」僅按原核准範圍，不擴張成全課授權。
 
-小批次大小依 Preconstruction 第 5 節保留，通常 4–8 頁、最多 8 頁；全課授權不是把全課送成一次工具呼叫。每批鎖定、逐頁 QA、回讀與存檔照常執行。連續模式下已授權頁面可按順序製作下一批，最後整包交付；中途提供進度不等待教師回覆。未授權連續模式時維持逐批審核。
+全課授權依施工前政策第 5 節鎖定全部核准頁，不按固定張數停等；全課授權不是把全課送成一次工具呼叫。每批鎖定、逐頁 QA、回讀與存檔照常執行。連續模式下已授權頁面可按順序製作下一批，最後整包交付；中途提供進度不等待教師回覆。未授權連續模式時維持逐批審核。
 
 執行授權不代表尚未展示產物已經教師核准。分開保存 QA 通過、已交付與教師核准狀態；連續產出的完成頁可保存為 QA_VERIFIED／待最終審閱的產物，不偽造 approval_ref。若既有狀態欄位不接受此名稱，使用既有對應狀態並以伴隨紀錄說明，不繞過 schema。
 
@@ -50,8 +50,18 @@
 
 ### 清單檢查工具
 
-可執行時在啟動、續作、每批結束及交付前執行 `python skills/vmax-image-renderer/scripts/validate_batch_size.py --audit-run snapshot.json`。這是唯讀檢查，不取代每批 --count、批次鎖、實圖 QA 或人工核准。無執行環境時依同一清單逐項核對並標明手動檢查。
+可執行時在啟動、續作、每批結束及交付前執行 `python skills/vmax-image-renderer/scripts/validate_batch_size.py --audit-run snapshot.json`。這是唯讀檢查，不取代施工範圍驗證、批次鎖、實圖 QA 或人工核准。無執行環境時依同一清單逐項核對並標明手動檢查。
 
 snapshot.json 是暫時比對資料，不是第二份 State。根層 page_ids 取核准全課帳本有序陣列，teacher_event_ref、page_detail_revision、page_detail_sha256 分別讀自有效授權與當前正式母稿，不能從待檢進度複製充數。continuous_run 取正式 State 原欄位，pages 為以 page_id 為鍵的物件，只列授權頁；操作引用、問題與阻塞原因可從同版伴隨紀錄合併。export_page_ids 是實際匯出順序，未匯出可省略。
 
 回傳碼 1 表示資料或授權無效，先對帳。2 表示尚未完成或有疑點，依 recover、repair、pending、blocked、outside_scope 與 duplicate_assets 處理，清單本身不授權下一批。0 只代表帳面完整，工具不讀取實圖或驗證外部授權真偽。完成後不再用 ACTIVE 模式重啟。
+
+## 全課製作與自動歸檔
+
+全課開始或續作以 --full-course snapshot.json 代替 --count，核對有效授權覆蓋整份帳本。回傳 0 只表示全課範圍一致；先對帳，逐頁 QA、修復、顯示及保存進度。交付前仍用 --audit-run 確認完整性。失敗頁不得列為完成，獨立頁可繼續；全域阻塞或停止要求優先。
+
+「全課完成、自檢通過後自動上傳 Google Drive」可一次提供兩項授權。單獨要求全課製作、一般確認、可用 Drive 或已存快照均不授權正式上傳。授權可分開撤回。保存上傳原話與事件、課次、母稿版本與 hash、全課頁序、成果種類及已確認的目的資料夾 ID。若目的地不唯一，先完成已授權製作，只在歸檔前釐清。
+
+正式歸檔前以同一工具執行 --archive-check snapshot.json。快照另附 archive_authorization（status=ACTIVE、event_ref、lesson_id、page_detail_revision、page_detail_sha256、page_ids、folder_id、outputs）及 delivery（由當前有效事件、實際交付計畫與最後一版 QA 獨立讀取相同欄位，另含 qa_ref、manifest_sha256、qa_manifest_sha256、qa_status=PASS、qa_page_hashes）。outputs 為非空的授權成果種類陣列。qa_page_hashes 取最終 QA 紀錄中 page_id 對應的成品 SHA256。manifest_sha256 由現有成品清單重新計算，qa_manifest_sha256 讀自核准 QA 紀錄。只在回傳 0 並實際核實教師事件、目的地寫入權限、成品與逐頁 QA 證據後，依 `skills/google-drive-lesson-archive/SKILL.md` 自動正式上傳。無執行環境則逐欄人工核對留證。工具只比對資料，不發出網路請求。授權或 QA 缺失、內容變更、頁面未完成時不可正式上傳。
+
+沿用審核快照與正式歸檔區隔。正式上傳前及中斷後核對同一課次、版本、目的地及檔案清單，已驗證相同檔案直接沿用，僅補缺檔；同名異內容不自動覆寫，不擴大分享權限。依原政策回讀檔案 ID、資料夾、名稱、數量與內容雜湊（無可比雜湊時下載比對），逐檔保存回條。回讀失敗只重查或補傳，不重生圖片。全部通過才標 COMPLETE 並提供連結；否則列出已完成與待同步清單。自檢通過及已歸檔均不代填教師核准。

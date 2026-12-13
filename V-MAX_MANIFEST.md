@@ -38,7 +38,7 @@ director_engine: { path: core/director/director-engine.md, current_version: "2.1
 vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.2" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.2" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.2" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.1" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.2" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -53,22 +53,22 @@ hold_teacher_interface_policy: { path: core/governance/hold-teacher-interface-po
 recognition_only_character_policy: { path: core/governance/recognition-only-character-policy.md, current_version: 1.3 }
 step1_source_anchor_policy: { path: core/governance/step1-source-anchor-policy.md, current_version: "1.10" }
 chinese_textbook_transcriber: { path: skills/chinese-textbook-transcriber/SKILL.md, current_version: "0.4.6" }
-presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.7" }
+presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.8" }
 idiom_expression_policy: { path: core/director/idiom-expression-visualization-policy.md, current_version: "1.2" }
 chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.17" }
 front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
 chatgpt_work_launcher: { path: chatgpt-work/vmax-teaching-skills/SKILL.md, current_version: "2.3" }
-main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.3" }
+main_workflow: { path: core/governance/vmax-main-workflow.md, current_version: "3.4" }
 cloud_checkpoint_policy: { path: core/governance/cloud-checkpoint-policy.md, current_version: 1.2 }
-executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3.1.2" }
+executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3.1.3" }
 continuation_state_gate: { path: core/governance/continuation-state-gate.md, current_version: "1.9" }
-google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.1 }
-lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.9" }
+google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.2 }
+lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.10" }
 text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.7 }
 classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: 1.9 }
 lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
 page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.5" }
-batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.6" }
+batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.7" }
 paragraph_text_page_policy: { path: core/presentation/paragraph-text-page-policy.md, current_version: "1.5" }
 character_library_writeback_policy: { path: core/character/character-library-writeback-policy.md, current_version: "1.1" }
 slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contract_version: object-composition-glyph-anchor-idiom-layout-v4-paragraph-placement }
@@ -77,8 +77,8 @@ render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
 presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.3" }
 image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.11.0" }
-quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.1" }
-visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.1" }
+quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.2" }
+visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.2" }
 ```
 
 ## Object Composition
@@ -131,7 +131,7 @@ GitHub 保存規格；每課即時 Runtime State 以 Google Drive 為權威。�
 
 ## 國語簡報施工前確認與成語雙軌
 
-`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；逐頁稿與代表頁須依原流程核准；小批次依授權採逐批審核或連續執行，詳見 `core/governance/continuous-batch-repair-policy.md`。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
+`core/governance/presentation-preconstruction-policy.md` 是施工前確認、續作、已核准項目保留、批次大小及局部修正的詳細規則唯一來源。語文規劃與每次施工續作強制載入；逐頁稿與代表頁須依原流程核准；依授權採全課自動製作或逐批審核，詳見 `core/governance/continuous-batch-repair-policy.md`。每個正式生字的延伸成語判讀未完成即 `VOCABULARY_IDIOM_COVERAGE_INCOMPLETE`，不得施工。課文既有成語與生字補充成語為兩份必查清單；單課結果只存 Drive。
 
 ## STEP 1 完整擷取與階段邊界
 

@@ -71,6 +71,34 @@ class ContinuousRunTests(unittest.TestCase):
         self.assertEqual(result["duplicate_assets"], [["P1", "P40"]])
         self.assertFalse(result["ledger_complete"])
 
+    def test_full_course_unlimited_only_with_complete_scope(self):
+        self.pages["P1"] = dict(status="NOT_STARTED")
+        self.assertEqual(MODULE.check_full_course(self.data)["pending"], ["P1"])
+        self.run["authorized_page_ids"].pop()
+        del self.pages["P40"]
+        with self.assertRaisesRegex(ValueError, "FULL_COURSE_SCOPE_REQUIRED"):
+            MODULE.check_full_course(self.data)
+
+    def test_archive_requires_separate_authorization_and_current_qa(self):
+        auth = dict(status="ACTIVE", event_ref="upload1", lesson_id="L1", folder_id="folder",
+                    outputs=["PNG"], page_ids=self.data["page_ids"].copy(),
+                    page_detail_revision="r1", page_detail_sha256="a"*64)
+        delivery = dict(auth, qa_status="PASS", qa_ref="final", manifest_sha256="b"*64,
+                        qa_manifest_sha256="b"*64,
+                        qa_page_hashes={k: v["asset_sha256"] for k, v in self.pages.items()})
+        data = dict(self.data, archive_authorization=auth, delivery=delivery)
+        self.assertEqual(MODULE.check_full_course(data, archive=True)["archive_preflight"], "PASS")
+        for change in (dict(folder_id="other"), dict(status="REVOKED"), dict(event_ref="other"),
+                       dict(lesson_id="other"), dict(outputs=["PDF"]), dict(qa_status="PENDING"),
+                       dict(manifest_sha256="c"*64), dict(qa_page_hashes={})):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                MODULE.check_full_course(dict(data, delivery=dict(delivery, **change)), archive=True)
+        with self.assertRaises(KeyError):
+            MODULE.check_full_course(self.data, archive=True)
+        self.pages["P40"]["status"] = "NOT_STARTED"
+        with self.assertRaisesRegex(ValueError, "INCOMPLETE_COURSE"):
+            MODULE.check_full_course(data, archive=True)
+
     def test_revoked_or_stale_cannot_resume(self):
         for change in (dict(status="REVOKED"), dict(status="COMPLETE"), dict(teacher_event_ref="other"),
                        dict(page_detail_revision="r2"), dict(page_detail_sha256="b"*64)):

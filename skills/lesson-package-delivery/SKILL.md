@@ -265,4 +265,4 @@ Google Drive 已指定為固定交付位置時，`google_drive_archive` 必須 P
 
 > 學習單寧可少放內容，也不能靠縮字塞滿 A4；學生真正印出來看到的字，至少要有 12 pt。
 
-連續製圖交付前，依 `core/governance/continuous-batch-repair-policy.md` 的「全課圖片清單與恢復」核對實際交付順序與每頁證據。部分交付須附缺頁及阻塞清單，不得標為全課完成。
+連續製圖交付前，依 `core/governance/continuous-batch-repair-policy.md` 的「全課圖片清單與恢復」核對實際交付順序與每頁證據。若已授權自動上傳，依同一契約「全課製作與自動歸檔」完成正式歸檔與回讀。部分交付須附缺頁及阻塞清單，不得標為全課完成。

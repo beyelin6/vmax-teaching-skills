@@ -94,23 +94,60 @@ def audit_run(snapshot):
                 ledger_complete=order_ok and not duplicates and queues["verified"] == ledger)
 
 
+def check_full_course(snapshot, *, archive=False):
+    report = audit_run(snapshot)
+    if snapshot["continuous_run"]["authorized_page_ids"] != snapshot["page_ids"]:
+        raise ValueError("FULL_COURSE_SCOPE_REQUIRED")
+    if not archive:
+        return report
+    if not report["ledger_complete"]:
+        raise ValueError("INCOMPLETE_COURSE")
+    auth = snapshot["archive_authorization"]
+    delivery = snapshot["delivery"]
+    if auth["status"] != "ACTIVE" or delivery["status"] != "ACTIVE":
+        raise ValueError("ARCHIVE_AUTHORIZATION_REQUIRED")
+    for key in ("event_ref", "lesson_id", "folder_id"):
+        if not isinstance(auth[key], str) or not auth[key].strip() or delivery[key] != auth[key]:
+            raise ValueError(f"ARCHIVE_SCOPE_MISMATCH: {key}")
+    for key in ("page_detail_revision", "page_detail_sha256", "page_ids"):
+        if auth[key] != snapshot[key] or delivery[key] != snapshot[key]:
+            raise ValueError(f"ARCHIVE_SCOPE_MISMATCH: {key}")
+    outputs = auth["outputs"]
+    if (not isinstance(outputs, list) or not outputs or outputs != delivery["outputs"]
+            or not all(isinstance(item, str) and item.strip() for item in outputs)):
+        raise ValueError("ARCHIVE_OUTPUT_MISMATCH")
+    pages = snapshot["continuous_run"]["pages"]
+    if (delivery["qa_status"] != "PASS" or not isinstance(delivery["qa_ref"], str)
+            or not delivery["qa_ref"].strip()
+            or not re.fullmatch(r"[0-9a-fA-F]{64}", delivery["manifest_sha256"])
+            or delivery["manifest_sha256"] != delivery["qa_manifest_sha256"]
+            or delivery["qa_page_hashes"] != {k: v["asset_sha256"] for k, v in pages.items()}):
+        raise ValueError("FINAL_QA_MISMATCH")
+    report["archive_preflight"] = "PASS"
+    return report
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--full-course", type=Path, help="check full authorized ledger without batch cap")
+    mode.add_argument("--archive-check", type=Path, help="check final QA and upload scope, without uploading")
     mode.add_argument("--audit-run", type=Path, help="read-only continuous run snapshot JSON")
     mode.add_argument("--count", type=int, help="number of pages in this batch")
     parser.add_argument("--batch-type", choices=("standard", "tail", "correction", "teacher-request"), default="standard")
     parser.add_argument("--reason", default="", help="required for non-standard batches and saved with Runtime")
     args = parser.parse_args()
-    if args.audit_run:
+    source = args.audit_run or args.full_course or args.archive_check
+    if source:
         try:
-            data = json.loads(args.audit_run.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
-            report = audit_run(data)
+            data = json.loads(source.read_text(encoding="utf-8-sig"), object_pairs_hook=unique_keys)
+            report = (audit_run(data) if args.audit_run else
+                      check_full_course(data, archive=bool(args.archive_check)))
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
             print(f"RUN_INVALID: {exc}", file=sys.stderr)
             return 1
         print(json.dumps(report, ensure_ascii=False))
-        return 0 if report["ledger_complete"] else 2
+        return 0 if args.full_course or report["ledger_complete"] else 2
     try:
         validate_batch_size(args.count, args.batch_type, args.reason)
     except ValueError as exc:
