@@ -5,7 +5,9 @@ description: 將核准教材與教學策略轉成 Slide Script 與 Render Reques
 
 # Presentation Engine
 
-版本：0.13.3
+版本：0.13.4
+
+形近字、多音字及生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
 
 規劃童詩／新詩課文頁時，依 `core/pedagogy/genre-comprehension-illustration-policy.md` 的「詩意插圖」執行。
 

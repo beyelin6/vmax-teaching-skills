@@ -35,6 +35,7 @@ class PortableBundleTests(unittest.TestCase):
                         self.assertTrue((module.parent / ref).is_file(), ref)
                     self.assertEqual(manifest["target"], target)
                     self.check_poetry_routes(root, manifest)
+                    self.check_zhuyin_routes(root)
                     self.assertTrue(archive.is_file())
                     self.assertTrue((root / "docs/V-MAX_Quality_Standard.md").is_file())
                     self.assertTrue((root / "docs/TEACHING_DNA.md").is_file())
@@ -50,6 +51,19 @@ class PortableBundleTests(unittest.TestCase):
                     subprocess.run([sys.executable, str(extracted / "scripts/verify_portable_bundle.py"), str(extracted)], cwd=unpack, check=True, capture_output=True)
                     with self.assertRaises(FileExistsError):
                         build(tmp, target)
+
+    def check_zhuyin_routes(self, root):
+        policy = "core/ui/text-ui-system-2.md"
+        text = (root / policy).read_text(encoding="utf-8")
+        self.assertNotIn("直接生成課文、注音、生字", text)
+        for rule in ("形近字比較頁", "多音字教學頁", "生字教學頁", "直式注音優先",
+                     "最後一個符號的右上方", "整組正上方", "不標整段"):
+            self.assertIn(rule, text)
+        for name in ("character-group-visual-comparison", "presentation-engine",
+                     "traditional-chinese-font-safety", "vmax-image-renderer", "vqs-quality-validator"):
+            module = (root / "skills" / name / "MODULE.md").read_text(encoding="utf-8")
+            self.assertIn(policy, module)
+            self.assertIn("優先直式注音", module)
 
     def check_poetry_routes(self, root, manifest):
         policy = "core/pedagogy/genre-comprehension-illustration-policy.md"

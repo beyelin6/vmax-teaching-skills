@@ -5,7 +5,9 @@ description: 為繁體中文教材、PNG、PDF、PPTX、學習單與手冊提供
 
 # Traditional Chinese Font Safety｜繁中文字型安全
 
-版本：1.2.3
+版本：1.2.4
+
+形近字、多音字及生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
 
 ## 使命
 

@@ -1,4 +1,4 @@
-# V-MAX Visual Grammar 2.1
+# V-MAX Visual Grammar 2.2
 
 ## 定位
 
@@ -114,7 +114,7 @@ Renderer
 視覺要求：
 - 比較對象必須能在同一視野快速來回對照。
 - 共同點與差異點要有一致視覺位置。
-- 字形、注音、詞義等正式資訊使用真實文字層，不交給圖片模型生成。
+- 正式字形、注音及詞義依 `core/presentation/text-layer-construction-policy.md` 分流。教學目標字與核准注音的原生繪製依 `core/ui/text-ui-system-2.md` 第 F 節。
 - 不採「一個字一頁」造成工作記憶中斷。
 
 核心原則：
