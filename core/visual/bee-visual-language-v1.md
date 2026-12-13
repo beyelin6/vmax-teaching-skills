@@ -94,7 +94,7 @@
 
 保留：
 - 學生可見文字繁體中文
-- 正式國字、注音、聲調由文字層生成，不交給影像模型
+- 正式字形、注音及詞義依 `core/presentation/text-layer-construction-policy.md` 分流。教學目標字與核准注音的原生繪製依 `core/ui/text-ui-system-2.md` 第 F 節。
 - Speaker Notes 與學生畫面分離
 - 評量答案不可露出
 

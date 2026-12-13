@@ -82,6 +82,16 @@ class WorkflowContracts(unittest.TestCase):
                 self.assertIn("有效連續授權", batch)
                 self.assertIn("否則等教師核准", batch)
 
+    def test_zhuyin_layout_does_not_force_horizontal(self):
+        for path in ("core/governance/chinese-visual-presentation-workflow.md",
+                     "skills/character-group-visual-comparison/SKILL.md",
+                     "skills/character-group-visual-comparison/references/page-type-and-layout-rules.md",
+                     "skills/traditional-chinese-font-safety/bee-teacher-font-system.md"):
+            with self.subTest(path=path):
+                text = read(path)
+                self.assertIn("直式注音", text)
+                self.assertNotRegex(text, r"一律採橫式|注音格式採橫式|不得使用直排注音|大字下方保留正確注音")
+
     def test_no_idiom_runtime_keeps_confirmation_gate(self):
         text = read("runtime/lesson-state.md")
         branch = text.split("→ STEP_2_6 = N/A_NO_IDIOM", 1)[1].split("```", 1)[0]
