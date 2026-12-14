@@ -163,14 +163,17 @@ prestudy_worksheet:
 ---
 ## Fixed A4 Layout Contract v1.0
 
-The default worksheet uses a locked A4 landscape layout: 3508 x 2480 px at 300 dpi, with a 4.5 mm safe margin. The page is divided into four locked zones: header 12%, main task area 48%, writing/reflection area 28%, and footer 12%.
+預設為 A4 橫式單面，300 dpi 時 3508 × 2480 px，四邊至少保留 4.5 mm 安全白邊。以教師提供的四下國語課前預習單為版型參考，優先採左右雙欄：左欄安排語文與句型短任務，右欄安排課文理解區及其下方 Bonus。欄寬及區塊高度依題量和實際書寫空間彈性調整，不固定五五等分，也不固定各區百分比。
 
-- The main task area contains at most three cards; each card has only a title, task, and response area.
+- 頁首呈現課次、課名、「課前探險單」、班級、座號與姓名，並可搭配課文主題小幅插圖。
+- 左欄依序安排形近字偵探、第二語文任務、課文身分證與句型小高手；短區塊可並排，內容較多時上下排列。第二語文任務依教材選用多音字、詞意等，不為湊數加入多音字。
+- 右欄以「課文偵探｜從課文找答案」為主要區域，依課文選用問答、比較表、歷程表或混合形式，Bonus 位於理解區下方；題目和作答空間清楚對應。
+- 題區以標題、題幹和對應作答空間建立清楚層次，不設三張卡片的上限。
 - Reserve writing space before placing illustrations or decoration.
 - Illustrations stay inside declared slots and never cross text, phonetic notation, writing lines, or safe margins.
 - A layout manifest is required before rendering and must include zone coordinates, dimensions, font sizes, and line limits.
 - Overflow, collision, zone drift, or writing-space compression is a hard failure. Never shrink student-visible text below 12 pt.
-- Alternative layouts require explicit teacher approval and the same A4 100% print validation.
+- 依課文需求調整區塊配置；若單面無法同時符合字級與書寫空間，先調整區塊、重排內容或精簡題幹，仍無法容納時與教師確認是否增加頁數。所有版型均須通過 A4 100% 列印檢查。
 
 ### Character-Group Layout Contract
 
@@ -209,3 +212,12 @@ The worksheet locks instructional order and minimum usability, not a single rigi
 - Section frames may use different heights and widths, but each frame must have a stable internal hierarchy: section label → prompt/content → student response area.
 - Adaptive reflow may move a whole section, but may not split a character group, separate a prompt from its response lines, or place an illustration inside a protected writing zone.
 - Record the selected composition in a layout manifest with `composition_mode: ADAPTIVE`, section bounding boxes, reading order, and the reason for major reflows.
+
+
+## 書寫空間與視覺檢查｜教師確認版
+
+- 先配置題幹、作答線、表格與空白欄位，再安排裝飾。題目最後一行文字與第一條作答線之間保留足夠書寫高度；作答線間距適合國小學生書寫，避免筆跡壓到題幹或相鄰格線。題目換行後重新檢查最後一行與作答線距離。
+- 表格儲存格依預期答案長度保留足夠寬度及高度；造詞線可寫二至三個國字。題目與對應的作答空間不得分離。
+- 以清新水彩、白色或米白色書寫底、淡色手繪邊框和清楚編號呈現；各題區可用不同柔和色系，整體保持一致。角色和插圖依課文主題及教師已確認設定選用，置於頁首或安全留白，不遮擋或壓縮學生資訊、題幹、注音、造詞及作答空間。
+- 學生版不放題目答案，教師解答另行整理。確有示範填寫需要時，先提出示例供教師確認，不自行將課文核心答案填入學生版。
+- 輸出前按 A4 100% 實際尺寸逐題檢查題幹與首條作答線的距離、行距、表格書寫空間、造詞線、文字大小及文字／格線／插圖碰撞，並確認題目與作答位置對應。學生需要閱讀的文字不得小於 12 pt；教師既有較大字級偏好優先沿用，並按實際版面檢查。
