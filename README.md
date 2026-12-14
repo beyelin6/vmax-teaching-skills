@@ -40,7 +40,7 @@ ChatGPT Work 不應把 `skills/` 下的所有模組逐一保存為個人技能�
 
 ## 可攜安裝包
 
-可使用 `scripts/build_portable_bundle.py --output <repo外的新資料夾>` 產生 Claude、ChatGPT、Antigravity、Codex 與 Gemini 的資料夾及 zip；不自動安裝或改動既有課程。每包根目錄為 `vmax-chinese-teaching`，只有一份 SKILL.md，內部技能改名 MODULE.md 並重寫本機引用。既有 GitHub 輕量 Launcher 路徑保留；輸出的入口資料夾與 name 一致。
+可使用 `scripts/build_portable_bundle.py --output <repo外的新資料夾>` 產生 Claude、ChatGPT、Antigravity、Codex 與 Gemini 的資料夾及 zip；不自動安裝或改動既有課程。各平台建置資料夾名稱為 `vmax-chinese-teaching`（Gemini ZIP 直接以該資料夾內容為根目錄），只有一份 SKILL.md，內部技能改名 MODULE.md 並重寫本機引用。既有 GitHub 輕量 Launcher 路徑保留；輸出的入口資料夾與 name 一致。
 
 完整包從內附 VERSION／Manifest 執行，不依賴即時 GitHub。`bundle-manifest.json` 記錄來源 commit、修改狀態與每檔 hash；用 `scripts/verify_portable_bundle.py <包根目錄>` 檢查。保留被引用的 docs、schemas、scripts、資源與回歸案例，不一律排除 docs。不要在同一環境同時安裝完整包與舊同用途入口。
 
@@ -123,4 +123,10 @@ Claude 僅省略 agents/openai.yaml，將 schemas 及 core/governance、visual�
 
 既有厚入口需一次性替換；資料夾安裝時使用與 frontmatter name 相同的名稱，ChatGPT 歷史來源路徑保留。Codex 原 Plugin／同步模式仍可選用，不能再重複啟用 REMOTE 入口。Gemini App 需實際確認 GitHub 原文可讀；沒有讀取能力時改用明確更新的快照包。完整離線包不會自動更新。平台工具與模型輸出仍需分別驗收。
 
-Gemini 離線包可用 python scripts/build_portable_bundle.py --target gemini --output <新資料夾> 建立。包內省略 Codex 專用 PowerShell 同步腳本；更新時重新建包與匯入。此目標驗證包結構，實際匯入及工具能力仍以 Gemini 當次環境為準。
+### Gemini 網頁版技能安裝
+
+1. 使用 `python scripts/build_portable_bundle.py --target gemini --output <新資料夾>` 建立離線包。
+2. 在 Gemini 網頁版「技能 → 建立 → 上傳」直接選取輸出目錄 gemini 下的 ZIP。不要上傳 GitHub 整份原始碼或再次包一層資料夾。ZIP 最外層只有一個 SKILL.md 入口。
+3. 匯入後請 Gemini 讀取 VERSION.txt、V-MAX_MANIFEST.md 和本機模組，回報版本。更新時重新建包匯入。不要同時啟用遠端入口。
+
+依 [Google 匯入規範](https://support.google.com/gemini/answer/18977944)，每技能最多 100 檔，本專案建置上限 90 檔。合併參考文件並保留原路徑對照與逐節雜湊，保留教學模組及離線驗證腳本。排除 OpenAI 入口設定、PowerShell 同步、建包與儲存庫檢查、連網下載字型腳本。腳本需平台支援及本機依賴，無法透過技能腳本連網；實際匯入、繪圖及 Drive 能力須另驗。

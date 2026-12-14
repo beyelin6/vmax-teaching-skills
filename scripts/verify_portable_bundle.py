@@ -6,14 +6,33 @@ import re
 from pathlib import Path
 
 
-# Claude limits follow the reported upload rejection; other targets have no verified limit.
+# Gemini Apps: https://support.google.com/gemini/answer/18977944
 TARGET_PROFILES = {
     "claude": {"max_files": 200, "build_budget": 190, "compact_markdown": True},
     "chatgpt": {"max_files": None, "build_budget": None, "compact_markdown": False},
     "antigravity": {"max_files": None, "build_budget": None, "compact_markdown": False},
-    "gemini": {"max_files": None, "build_budget": None, "compact_markdown": False},
+    "gemini": {"max_files": 100, "build_budget": 90, "compact_markdown": True},
     "codex": {"max_files": None, "build_budget": None, "compact_markdown": False},
 }
+
+
+def verify_gemini(root, files, version):
+    # Conservative subset of the supported plain-text formats used by this project.
+    if any(Path(n).suffix not in {".md", ".py", ".txt", ".json", ".yaml", ".yml"} for n in files):
+        raise ValueError("Unsupported Gemini file type")
+    if sum(p.stat().st_size for p in root.rglob("*") if p.is_file()) >= 100_000_000:
+        raise ValueError("Gemini upload exceeds size budget")
+    entry = root / "SKILL.md"
+    if entry.stat().st_size >= 10_000_000:
+        raise ValueError("Gemini SKILL.md exceeds size budget")
+    header = re.fullmatch(
+        r"---\nname: ([a-z0-9]+(?:-[a-z0-9]+)*)\ndescription: ([^\n]+)\n---\n(.+)",
+        entry.read_text(encoding="utf-8"), re.S)
+    if (not header or len(header[1]) > 64 or not header[2].strip() or len(header[2]) > 1024
+            or not header[3].strip() or ": " in header[2]):
+        raise ValueError("Invalid Gemini entry or frontmatter")
+    if (root / "VERSION.txt").read_text().strip() != version:
+        raise ValueError("Gemini version mismatch")
 
 
 def verify(root):
@@ -34,6 +53,8 @@ def verify(root):
               and "__pycache__" not in p.parts and p.name != "bundle-manifest.json"}
     if actual != set(files):
         raise ValueError("Unlisted bundle files")
+    if manifest["target"] == "gemini":
+        verify_gemini(root, files, manifest["version"])
     for original, info in manifest.get("relocated_references", {}).items():
         filename, anchor = info["destination"].split("#", 1)
         path = (root / filename).resolve()
@@ -51,7 +72,8 @@ def verify(root):
         raise ValueError("Bundle must expose exactly one SKILL.md")
     entry = (root / "SKILL.md").read_text(encoding="utf-8")
     name = re.search(r"^name: (.+)$", entry, re.M).group(1)
-    if root.name != name:
+    expected_name = "vmax-chinese-teaching" if manifest["target"] == "gemini" else root.name
+    if expected_name != name:
         raise ValueError("Skill folder/name mismatch")
     for path in root.rglob("*.md"):
         text = path.read_text(encoding="utf-8")

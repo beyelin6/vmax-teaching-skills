@@ -1,4 +1,4 @@
-# V-MAX Adapter｜Gemini 2.6
+# V-MAX Adapter｜Gemini 2.7
 
 共用載入與更新依 `core/governance/shared-platform-loading-policy.md`。本 Adapter 的流程重述僅供工具轉譯參考；階段、核准、standalone 路由與續作以同一快照的 Bootstrap／Core 為準，不另設平台 Gate。
 
@@ -8,7 +8,7 @@
 
 ## 啟動與來源分析
 
-優先使用 `launchers/vmax-teaching-skills-gemini/SKILL.md`，按共用載入契約讀同一 commit 的 Core；Gemini App 與 CLI 的工具能力分別確認。新教材來源完整性、LKB 重用／增補、階段與教師審核均依共用 Bootstrap、Source Anchor Policy、Lesson Master Preflight 與目前 workflow。
+BUNDLED 離線包直接讀本包入口和本機規則，不啟動遠端更新或依賴外部 API。僅 REMOTE 模式優先使用 `launchers/vmax-teaching-skills-gemini/SKILL.md`，按共用載入契約讀同一 commit 的 Core；Gemini App 與 CLI 的工具能力分別確認。新教材來源完整性、LKB 重用／增補、階段與教師審核均依共用 Bootstrap、Source Anchor Policy、Lesson Master Preflight 與目前 workflow。
 
 分析時可讀 `adapters/gemini/source-analysis-contract.md` 與 `schemas/gemini-source-analysis-report.md` 保留來源頁碼、覆蓋範圍與分析證據。歷史 GEMINI_SOURCE_ANALYSIS_GATE／GEMINI_KNOWLEDGE_GATE_APPROVED 是舊報告欄位，不是額外 Runtime stage 或核准條件；國語簡報候選集中於 VP1 審核。Machine Payload 保存完整分析，教師畫面依共用 Teacher Review View。
 

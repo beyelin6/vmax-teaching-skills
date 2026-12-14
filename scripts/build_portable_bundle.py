@@ -64,6 +64,41 @@ def source_inventory(source):
     return sorted(n for n in names if n and included(n)), commit, dirty, kind
 
 
+GEMINI_KEEP = {"core/schemas/vmax/README.md", "core/schemas/vmax/migrations/README.md",
+               "V-MAX_MANIFEST.md", "V-MAX_BOOTSTRAP.md", "adapters/gemini.md",
+               "docs/V-MAX_Quality_Standard.md", "docs/TEACHING_DNA.md",
+               "core/ui/text-ui-system-2.md", "runtime/lesson-state.md"}
+GEMINI_SKIP = {"scripts/build_portable_bundle.py", "scripts/validate_repository.py",
+               "skills/traditional-chinese-font-safety/scripts/bootstrap_fonts.py"}
+
+
+def gemini_groups(names):
+    groups = {}
+    for name in names:
+        if not name.endswith(".md") or name in GEMINI_KEEP:
+            continue
+        if name.startswith("skills/") and name.endswith("/SKILL.md"):
+            continue
+        top, *parts = name.split("/")
+        if top == "core" and parts[0] == "governance":
+            top += "/" + parts[0]
+        elif top not in {"core", "skills", "schemas", "libraries", "tests"}:
+            top = "guides"
+        groups.setdefault(top + "/BUNDLE_REFERENCE.md", []).append(name)
+    return groups
+
+
+def gemini_rewrite(text, name, paths):
+    # Replace each original reference once, including module-local links.
+    mapping = dict(paths)
+    if name.startswith("skills/"):
+        folder = "/".join(name.split("/")[:2]) + "/"
+        mapping.update({key[len(folder):]: val for key, val in paths.items()
+                        if key.startswith(folder) and not key.endswith("/SKILL.md")})
+    pattern = r"https?://[^\s<>`\")']+|(?<![\w/{.-])(?:" + "|".join(map(re.escape, mapping)) + r")(?![\w./-])"
+    return re.sub(pattern, lambda match: mapping.get(match[0], match[0]), text)
+
+
 def build(output, target, source=ROOT):
     source, output = Path(source).resolve(), Path(output).resolve()
     if target not in TARGETS:
@@ -75,31 +110,45 @@ def build(output, target, source=ROOT):
     excluded = [
         n for n in names
         if (profile["compact_markdown"] and n.endswith("/agents/openai.yaml"))
-        or (target == "gemini" and Path(n).suffix == ".ps1")
+        or (target == "gemini" and (Path(n).suffix == ".ps1" or n in GEMINI_SKIP))
     ]
     names = [n for n in names if n not in excluded]
-    groups = {}
-    if profile["compact_markdown"]:
+    groups = gemini_groups(names) if target == "gemini" else {}
+    if target == "claude":
         for folder in ("schemas", "core/governance", "core/visual", "core/director", "core/pedagogy", "core/presentation"):
             members = [n for n in names if str(Path(n).parent).replace("\\", "/") == folder and n.endswith(".md")]
             if members:
                 groups[folder + "/BUNDLE_REFERENCE.md"] = members
-    relocated = {n: dest + "#ref-" + Path(n).stem for dest, members in groups.items() for n in members}
+    def anchor(name):
+        if target == "gemini":
+            return "ref-" + hashlib.sha256(name.encode()).hexdigest()[:16]
+        return "ref-" + Path(name).stem
+
+    relocated = {n: dest + "#" + anchor(n) for dest, members in groups.items() for n in members}
     root = output / target / "vmax-chinese-teaching"
     root.mkdir(parents=True, exist_ok=False)
     modules = {n: n[:-8] + "MODULE.md" for n in names if n.endswith("/SKILL.md")}
+    destinations = dict(modules)
+    if target == "gemini":
+        destinations["VERSION"] = "VERSION.txt"
     sections = {}
     for name in names:
         path = source / name
         if path.is_symlink() or not path.resolve().is_relative_to(source):
             raise ValueError(f"Unsafe source: {name}")
-        dest = root / modules.get(name, name)
+        dest = root / destinations.get(name, name)
         dest.parent.mkdir(parents=True, exist_ok=True)
         content = path.read_bytes()
         if path.suffix in TEXT_EXT:
             text = content.decode("utf-8")
-            text = rewrite(text, modules)
-            if path.suffix == ".md":
+            if target == "gemini" and path.suffix == ".md":
+                text = gemini_rewrite(text, name, {**destinations, **relocated})
+                if name == "skills/traditional-chinese-font-safety/SKILL.md":
+                    text = text.replace("先執行 `scripts/bootstrap_fonts.py`，只從官方白名單來源取得。",
+                                        "本離線包不含連網下載腳本，請使用已提供的合規字型；缺少字型時依下列備援與阻擋規則處理。")
+            else:
+                text = rewrite(text, modules)
+            if target == "claude" and path.suffix == ".md":
                 text = rewrite(text, relocated)
             content = text.replace("\r\n", "\n").encode("utf-8")
         if name in relocated:
@@ -107,21 +156,23 @@ def build(output, target, source=ROOT):
         else:
             dest.write_bytes(content)
     for destination, members in groups.items():
-        parts = ["# Claude bundle reference\n\n只按目前任務讀取指定章節；不要整份預載。#ref-… 是章節定位，不是檔名的一部分。\n"]
-        parts += [f"- [{Path(n).stem}](#ref-{Path(n).stem})" for n in members]
+        parts = [f"# {target.title()} bundle reference\n\n只按目前任務讀取指定章節；不要整份預載。#ref-… 是章節定位，不是檔名的一部分。\n"]
+        parts += [f"- [{Path(n).stem}](#{anchor(n)})" for n in members]
         for n in members:
-            parts.append(f'\n<a id="ref-{Path(n).stem}"></a>\n<!-- BEGIN {n} -->\n' + sections[n] + f'\n<!-- END {n} -->\n')
+            parts.append(f'\n<a id="{anchor(n)}"></a>\n<!-- BEGIN {n} -->\n' + sections[n] + f'\n<!-- END {n} -->\n')
         dest = root / destination
         dest.parent.mkdir(parents=True, exist_ok=True)
         dest.write_bytes("\n".join(parts).encode("utf-8"))
     entry = (source / "packaging/portable-entry.md").read_text(encoding="utf-8").replace("{target}", target)
-    for old, new in modules.items():
-        entry = entry.replace(old, new)
-    entry = rewrite(entry, relocated)
-    if profile["compact_markdown"]:
+    if target == "gemini":
+        entry = gemini_rewrite(entry, "", {**destinations, **relocated})
+        entry += "\n## Gemini Skills 離線快照\n\n使用本包 VERSION.txt 與本機模組，忽略其他平台及遠端入口的安裝說明。BUNDLE_REFERENCE.md 後的 #ref-… 是章節定位，開啟檔案後搜尋對應錨點，按需讀取。原始路徑或相對連結無法直接開啟時，查 bundle-manifest.json 的 relocated_references；技能內相對路徑先補 skills/技能名稱/。不執行建包、同步或連網下載字型腳本。工具不可用時依能力限制交接，不假稱已驗證。\n"
+    else:
+        entry = rewrite(rewrite(entry, modules), relocated)
+    if target == "claude":
         entry += "\n## Claude 上傳包範圍\n\n本包保留全部教學模組，包含四學、平板、決策與教學記憶；未停用任何教學功能。只移除 OpenAI 專用 agents/openai.yaml（不在 Claude 註冊 OpenAI 入口）。schemas 與部分 core 純 Markdown 文件合併至各目錄 BUNDLE_REFERENCE.md；引用中的 #ref-… 指章節，讀取檔名時先去掉 # 後段，再搜尋對應錨點／標記，只讀該節。原始路徑對照與逐節 hash 見 bundle-manifest.json 的 relocated_references。JSON schema 與執行脚本不搬移。\n\n其他平台 adapter、launcher 僅作共用規則引用／交接參考，不是本包安裝入口，不切換本包 BUNDLED 快照。保留品質文件及被引用的回歸案例。Windows 同步工具不在 Claude.ai 執行；需要外部平台能力時依實際工具交接，不假稱已執行。\n"
     (root / "SKILL.md").write_bytes(entry.encode("utf-8"))
-    version = (root / "VERSION").read_text().strip()
+    version = (root / destinations.get("VERSION", "VERSION")).read_text().strip()
     info = {
         "target_profile": profile,
         "excluded_files": excluded,
@@ -140,7 +191,7 @@ def build(output, target, source=ROOT):
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
         for p in sorted(root.rglob("*")):
             if p.is_file():
-                bundle.write(p, p.relative_to(root.parent).as_posix())
+                bundle.write(p, p.relative_to(root if target == "gemini" else root.parent).as_posix())
     return root, archive
 
 
