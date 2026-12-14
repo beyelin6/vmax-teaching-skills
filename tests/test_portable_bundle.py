@@ -31,8 +31,12 @@ class PortableBundleTests(unittest.TestCase):
                     ):
                         module = root / "skills" / skill / "MODULE.md"
                         ref = f"references/{filename}"
+                        if target == "gemini":
+                            key = f"skills/{skill}/{ref}"
+                            ref = manifest["relocated_references"][key]["destination"]
+                        else:
+                            self.assertTrue((module.parent / ref).is_file(), ref)
                         self.assertIn(f"`{ref}`", module.read_text(encoding="utf-8"))
-                        self.assertTrue((module.parent / ref).is_file(), ref)
                     self.assertEqual(manifest["target"], target)
                     self.check_poetry_routes(root, manifest)
                     self.check_zhuyin_routes(root)
@@ -47,7 +51,7 @@ class PortableBundleTests(unittest.TestCase):
                     unpack = Path(tmp) / "unpacked" / target
                     with zipfile.ZipFile(archive) as bundle:
                         bundle.extractall(unpack)
-                    extracted = unpack / "vmax-chinese-teaching"
+                    extracted = unpack if target == "gemini" else unpack / "vmax-chinese-teaching"
                     subprocess.run([sys.executable, str(extracted / "scripts/verify_portable_bundle.py"), str(extracted)], cwd=unpack, check=True, capture_output=True)
                     with self.assertRaises(FileExistsError):
                         build(tmp, target)
@@ -144,16 +148,38 @@ class PortableBundleTests(unittest.TestCase):
     def test_non_compact_targets_keep_supported_source_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             names, _, _, _ = source_inventory(ROOT)
-            for target in ("chatgpt", "antigravity", "codex", "gemini"):
+            for target in ("chatgpt", "antigravity", "codex"):
                 root, _ = build(tmp, target)
                 info = verify(root)
                 self.assertEqual(info["relocated_references"], {})
-                excluded = {"scripts/enable_codex_skill_auto_sync.ps1", "scripts/sync_codex_skills.ps1"} if target == "gemini" else set()
-                self.assertEqual(set(info["excluded_files"]), excluded)
-                expected = {n[:-8] + "MODULE.md" if n.endswith("/SKILL.md") else n for n in names if n not in excluded}
-                if target == "gemini":
-                    self.assertIn("adapters/gemini.md", (root / "SKILL.md").read_text(encoding="utf-8"))
+                self.assertEqual(info["excluded_files"], [])
+                expected = {n[:-8] + "MODULE.md" if n.endswith("/SKILL.md") else n for n in names}
                 self.assertEqual(set(info["files"]), expected | {"SKILL.md"})
+
+    def test_gemini_upload_and_module_inventory(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root, archive = build(tmp, "gemini")
+            manifest = verify(root)
+            with zipfile.ZipFile(archive) as z:
+                self.assertLessEqual(len(z.infolist()), 90)
+                self.assertEqual([n for n in z.namelist() if n.endswith("SKILL.md")], ["SKILL.md"])
+                self.assertEqual(set(z.namelist()), set(manifest["files"]) | {"bundle-manifest.json"})
+                self.assertIsNone(z.testzip())
+            self.assertIn("adapters/gemini.md", (root / "SKILL.md").read_text(encoding="utf-8"))
+            self.assertFalse(list(root.rglob("bootstrap_fonts.py")))
+            self.assertIn("{VERSION}", (root / "V-MAX_BOOTSTRAP.md").read_text(encoding="utf-8"))
+            refs = manifest["relocated_references"]
+            for name in source_inventory(ROOT)[0]:
+                if name.startswith("skills/") and name.endswith("/SKILL.md"):
+                    self.assertTrue((root / (name[:-8] + "MODULE.md")).is_file(), name)
+                elif name.endswith(".md"):
+                    self.assertTrue(name in refs or (root / name).is_file(), name)
+            for name in ("README.md", "migrations/README.md"):
+                self.assertTrue((root / "core/schemas/vmax" / name).is_file())
+            for i in range(91 - len(z.infolist())):
+                (root / f"extra-{i}.txt").write_text("extra")
+            with self.assertRaisesRegex(ValueError, "file budget exceeded"):
+                verify(root)
 
     def test_tampered_source_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:

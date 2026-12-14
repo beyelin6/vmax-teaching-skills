@@ -1,13 +1,13 @@
-# V-MAX Manifest 3.10.15
+# V-MAX Manifest 3.10.16
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.15
+vmax_manifest_version: 3.10.16
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.0" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
-gemini_adapter: { path: adapters/gemini.md, current_version: "2.6" }
+gemini_adapter: { path: adapters/gemini.md, current_version: "2.7" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
 shared_platform_loading: { path: core/governance/shared-platform-loading-policy.md, current_version: "1.1" }
 gemini_launcher: { path: launchers/vmax-teaching-skills-gemini/SKILL.md, current_version: "1.0" }
