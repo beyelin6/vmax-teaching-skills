@@ -1,11 +1,11 @@
-# V-MAX Manifest 3.10.18
+# V-MAX Manifest 3.10.19
 
 ## Current Canonical Files
 
 ```yaml
 vmax_manifest_version: 3.10.16
 bootstrap: V-MAX_BOOTSTRAP.md
-continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.1" }
+continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.2" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.7" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
@@ -36,7 +36,7 @@ role_recommender: { path: skills/role-recommender/SKILL.md, current_version: "0.
 style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "0.2.1" }
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.2" }
 director_engine: { path: core/director/director-engine.md, current_version: "2.1" }
-vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.4" }
+vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.5" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.2" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.3" }
 chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.4" }
