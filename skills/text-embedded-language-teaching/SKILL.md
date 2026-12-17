@@ -5,7 +5,7 @@ description: 執行課文脈絡內的語文教學政策：語詞隨段落、句�
 
 # V-MAX Text-Embedded Language Teaching Skill
 
-版本：1.1.1
+版本：1.1.2
 
 ## 目的
 
@@ -88,8 +88,8 @@ This skill consumes only locked source text and teacher-confirmed `APPROVED_TEAC
 
 1. 先完成每個本課啟用頁型的一頁代表頁。
 2. 教師確認原文、教學焦點、證據層、構圖、角色與文字層。
-3. 代表頁通過後，才可批次製作同類頁面。
-4. 批次仍須逐頁檢查；若發生原文錯誤、文字跑位、構圖退化或角色漂移，立即停批。
+3. 全部啟用頁型的代表頁逐類核准後，才可依 `core/governance/presentation-preconstruction-policy.md` 第 5 節及既有授權範圍批次製作。
+4. 批次仍須逐頁檢查；若發生原文錯誤、文字跑位、構圖退化或角色漂移，立即暫停受影響頁與依賴該問題的頁面，依 `core/governance/continuous-batch-repair-policy.md` 修復、重驗並續作。共同缺陷影響全批時暫停全批，不得帶錯量產。
 
 這不等於每一頁都要在生成前停等；未通過的代表頁不得推導出全批次通過。
 
