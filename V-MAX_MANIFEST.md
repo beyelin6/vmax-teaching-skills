@@ -1,4 +1,4 @@
-# V-MAX Manifest 3.10.17
+# V-MAX Manifest 3.10.18
 
 ## Current Canonical Files
 
@@ -66,7 +66,7 @@ continuation_state_gate: { path: core/governance/continuation-state-gate.md, cur
 google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.2 }
 lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.10" }
 text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.7 }
-classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: "1.10" }
+classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: "1.11" }
 lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
 page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.6" }
 batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.7" }
@@ -76,7 +76,7 @@ slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contrac
 render_request_schema: { path: skills/vmax-image-renderer/references/render-request-schema.md, current_version: 2.3 }
 render_request_json_schema: { path: core/schemas/vmax/render-request.schema.json, contract_version: 1 }
 renderer_contract: { path: core/renderer/image-first-hybrid-renderer.md, current_version: 2.1 }
-presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.5" }
+presentation_engine: { path: skills/presentation-engine/SKILL.md, current_version: "0.13.6" }
 image_renderer: { path: skills/vmax-image-renderer/SKILL.md, current_version: "2.11.2" }
 quality_gate: { path: core/quality/quality-gate-2.md, current_version: "3.8.3" }
 visual_drift_detector: { path: core/quality/visual-drift-detector.md, current_version: "1.2.2" }
