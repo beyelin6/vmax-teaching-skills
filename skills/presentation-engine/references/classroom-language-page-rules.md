@@ -1,6 +1,6 @@
 # 國語圖片式語文頁規則
 
-版本：1.10
+版本：1.11
 
 本參考文件供 `presentation-engine` 與 `vmax-image-renderer` 製作國語圖片式簡報時使用。形近字與多音字的專門規則仍以 `skills/character-group-visual-comparison/SKILL.md` 為準。
 
@@ -152,7 +152,7 @@ idiom_application_plan:
 
 ## 12. 代表頁與批次
 
-每個實際啟用頁型先做代表頁。教師確認原文、焦點、證據、構圖、角色、文字與投影可讀性後才小批次生成。有課文語詞標記時，代表頁至少實測一次 reflow 後 anchor 重算；有成語頁時，代表頁至少驗證一次「例句 ↔ 情境圖 ↔ 成語引申義」三者一致。
+每個實際啟用頁型先做代表頁。教師確認原文、焦點、證據、構圖、角色、文字與投影可讀性後才依 `core/governance/presentation-preconstruction-policy.md` 第 5 節及既有授權範圍批次製作。有課文語詞標記時，代表頁至少實測一次 reflow 後 anchor 重算；有成語頁時，代表頁至少驗證一次「例句 ↔ 情境圖 ↔ 成語引申義」三者一致。
 
 教師確認前不得定稿、覆蓋雲端原檔。
 
