@@ -1,4 +1,4 @@
-# V-MAX Manifest 3.10.22
+# V-MAX Manifest 3.10.23
 
 ## Current Canonical Files
 
@@ -65,7 +65,7 @@ executor: { path: skills/vmax-golden-path-executor/SKILL.md, current_version: "3
 continuation_state_gate: { path: core/governance/continuation-state-gate.md, current_version: "1.9" }
 google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md, current_version: 1.1.2 }
 lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.10" }
-text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.7 }
+text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.8 }
 classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: "1.11" }
 lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
 page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.6" }
