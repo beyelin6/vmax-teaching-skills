@@ -73,16 +73,21 @@ def audit_run(snapshot):
             queue = "recover"
         elif state == "QA_VERIFIED":
             digest = page.get("asset_sha256") or ""
-            if (page.get("issue") or not all(isinstance(page.get(k), str) and page[k].strip() for k in ("asset_ref", "qa_ref"))
-                    or not re.fullmatch(r"[0-9a-fA-F]{64}", digest)):
+            qa_digest = page.get("qa_asset_sha256")
+            needs_binding = bool(attempts) or "qa_asset_sha256" in page
+            if (needs_binding and (not isinstance(qa_digest, str) or not isinstance(digest, str)
+                                   or qa_digest.lower() != digest.lower())):
+                queue = "recover"
+            elif (page.get("issue") or not all(isinstance(page.get(k), str) and page[k].strip() for k in ("asset_ref", "qa_ref"))
+                    or not isinstance(digest, str) or not re.fullmatch(r"[0-9a-fA-F]{64}", digest)):
                 queue = "recover"
             else:
                 hashes.setdefault(digest.lower(), []).append(pid)
                 queue = "verified"
         elif state == "NEEDS_REPAIR":
             issue = page.get("issue")
-            queue = "repair" if issue and issue in attempts and attempts[issue] < 3 else "blocked"
-        elif any(page.get(k) for k in ("asset_ref", "asset_sha256", "qa_ref", "repair_attempts", "issue")):
+            queue = "repair" if isinstance(issue, str) and issue.strip() and issue in attempts and attempts[issue] < 3 else "blocked"
+        elif any(page.get(k) for k in ("asset_ref", "asset_sha256", "qa_ref", "qa_asset_sha256", "repair_attempts", "issue")):
             queue = "recover"
         else:
             queue = "pending"
