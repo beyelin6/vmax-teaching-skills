@@ -1,11 +1,11 @@
-# V-MAX Manifest 3.10.16
+# V-MAX Manifest 3.10.17
 
 ## Current Canonical Files
 
 ```yaml
 vmax_manifest_version: 3.10.16
 bootstrap: V-MAX_BOOTSTRAP.md
-continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.0" }
+continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.1" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
 gemini_adapter: { path: adapters/gemini.md, current_version: "2.7" }
 codex_adapter: { path: adapters/codex.md, current_version: "1.4" }
@@ -54,7 +54,7 @@ hold_teacher_interface_policy: { path: core/governance/hold-teacher-interface-po
 recognition_only_character_policy: { path: core/governance/recognition-only-character-policy.md, current_version: 1.3 }
 step1_source_anchor_policy: { path: core/governance/step1-source-anchor-policy.md, current_version: "1.10" }
 chinese_textbook_transcriber: { path: skills/chinese-textbook-transcriber/SKILL.md, current_version: "0.4.6" }
-presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.8" }
+presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.8.1" }
 idiom_expression_policy: { path: core/director/idiom-expression-visualization-policy.md, current_version: "1.2" }
 chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.17" }
 front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
