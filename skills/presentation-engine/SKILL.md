@@ -5,7 +5,7 @@ description: 將核准教材與教學策略轉成 Slide Script 與 Render Reques
 
 # Presentation Engine
 
-版本：0.13.5
+版本：0.13.6
 
 形近字、多音字強制直式注音，生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
 
@@ -102,7 +102,7 @@ Render Request 有語詞標記時必須帶入六項 Vocabulary checks；成語�
 
 ## 代表頁與批次
 
-代表頁選擇檔必須覆蓋實際 page families。教師核准後才進小批次 Renderer；任何 anchor、文字、成語語意／例句／情境不一致、Object Composition blocker 或代表頁與 PAGE_DETAIL 不一致，立即停批。
+代表頁選擇檔必須覆蓋實際 page families。教師核准後才依 `core/governance/presentation-preconstruction-policy.md` 第 5 節及既有授權範圍批次製作；任何 anchor、文字、成語語意／例句／情境不一致、Object Composition blocker 或代表頁與 PAGE_DETAIL 不一致，立即暫停受影響頁與依賴該問題的頁面，依 `core/governance/continuous-batch-repair-policy.md` 修復、重驗並續作。共同缺陷影響全批時暫停全批，不得帶錯量產。
 
 ## 核心金句
 
