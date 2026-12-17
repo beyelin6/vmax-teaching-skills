@@ -1,4 +1,4 @@
-# V-MAX Manifest 3.10.19
+# V-MAX Manifest 3.10.20
 
 ## Current Canonical Files
 
@@ -37,7 +37,7 @@ style_recommender: { path: skills/style-recommender/SKILL.md, current_version: "
 prestudy_worksheet: { path: skills/prestudy-worksheet/SKILL.md, current_version: "1.6.2" }
 director_engine: { path: core/director/director-engine.md, current_version: "2.1" }
 vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.5" }
-short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.2" }
+short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.3" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.3" }
 chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.4" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
