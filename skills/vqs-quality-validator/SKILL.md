@@ -5,7 +5,7 @@ description: 依 V-MAX Quality Standard（VQS）檢查 Baseline Lesson Package�
 
 # VQS Quality Validator
 
-版本：0.2.4
+版本：0.2.5
 
 形近字、多音字強制直式注音，生字教學頁優先直式注音，依 `core/ui/text-ui-system-2.md` 第 F 節 執行本階段的字音核對、排版或成圖檢查。
 
@@ -162,6 +162,10 @@ AI 延伸不得混入 Official Knowledge。
 - 未替換變數、重複節點或嚴重溢出。
 - 必要圖片不存在、未重檢，或把 prompt／handoff 誤列為完成品。
 - 學習單繞過母檔、使用未核准 Patch，或任一正式交付 gate 未通過。
+
+## 驗證後的處理
+
+唯讀健檢只列出證據與待修項目。已授權製作的國語簡報若為 needs_revision，將頁碼、核准依據、實際偏差及受影響範圍交回製作流程，依 `core/governance/continuous-batch-repair-policy.md` 自動修復並重新驗證。成品偏離母稿與母稿本身待裁決須分開處理。新報告須指向最新成品及實際複查證據；未解決的必要項目不得降為選配缺口。
 
 ## 完成規則
 
