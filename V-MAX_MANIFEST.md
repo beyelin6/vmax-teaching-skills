@@ -1,9 +1,9 @@
-# V-MAX Manifest 3.10.23
+# V-MAX Manifest 3.10.24
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.16
+vmax_manifest_version: 3.10.24
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.2" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
