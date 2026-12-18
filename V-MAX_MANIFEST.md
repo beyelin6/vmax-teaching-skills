@@ -39,7 +39,7 @@ director_engine: { path: core/director/director-engine.md, current_version: "2.1
 vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.5" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.4" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.3" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.5" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.6" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -54,7 +54,7 @@ hold_teacher_interface_policy: { path: core/governance/hold-teacher-interface-po
 recognition_only_character_policy: { path: core/governance/recognition-only-character-policy.md, current_version: 1.3 }
 step1_source_anchor_policy: { path: core/governance/step1-source-anchor-policy.md, current_version: "1.10" }
 chinese_textbook_transcriber: { path: skills/chinese-textbook-transcriber/SKILL.md, current_version: "0.4.6" }
-presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.8.1" }
+presentation_preconstruction_policy: { path: core/governance/presentation-preconstruction-policy.md, current_version: "1.8.2" }
 idiom_expression_policy: { path: core/director/idiom-expression-visualization-policy.md, current_version: "1.2" }
 chatgpt_adapter: { path: adapters/chatgpt.md, current_version: "1.17" }
 front_door: { path: skills/vmax-teaching-skills/SKILL.md, current_version: "1.9.2" }
