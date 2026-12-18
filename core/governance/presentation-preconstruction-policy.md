@@ -1,6 +1,6 @@
 # 國語簡報施工前確認流程
 
-版本：1.8.1
+版本：1.8.2
 規則範圍：`GLOBAL_SKILL_RULE`
 
 適用於 V-MAX 國語整課簡報的語文規劃、逐頁施工稿、代表頁、批次製作及續作修正。這是既有來源忠實、教師選教、State Sync、版型與文字層契約的增補，不取代它們；不強制 standalone 文件啟動整課流程。
@@ -46,7 +46,7 @@ STEP 2.5 的教材確認表與後續 PAGE_DETAIL_CONFIRMATION 必須分列兩份
 6. 關鍵詞筆刷／底線標記計畫；沒有標記則明列不使用，實際字框於文字排版後量測。
 7. 頁碼、區段及版面系統；代表頁再實測並鎖定系統 hash。
 
-完成後設 `status: pending`、`PAGE_DETAIL_CONFIRMATION_PENDING`，保存並停等教師確認。不得直接生圖、製作投影片、建立正式 Slide Script、選代表頁或批次輸出。國語簡報核准先設 `content_approved`，依 VP4 資產綁定條件升為 `approved`；DETAILED_LESSON 核准完整資產母稿後設 `approved`。依 Runtime 進下一合法大階段。
+國語視覺簡報依 `chinese-visual-presentation-workflow.md` 的三段式停等，逐頁稿與方案、角色樣稿合併為第二次審核。送審前可先準備候選角色試圖。下文各 VP 核准依同一包內實際展示並獲同意的項目依序登錄，不另增停點。以下生圖限制適用正式頁面。完成後設 `status: pending`、`PAGE_DETAIL_CONFIRMATION_PENDING`，保存並停等教師確認。不得直接生圖、製作投影片、建立正式 Slide Script、選代表頁或批次輸出。國語簡報核准先設 `content_approved`，依 VP4 資產綁定條件升為 `approved`；DETAILED_LESSON 核准完整資產母稿後設 `approved`。依 Runtime 進下一合法大階段。
 
 ## 4. 代表頁逐類確認
 
