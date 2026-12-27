@@ -1,9 +1,9 @@
-# V-MAX Manifest 3.10.24
+# V-MAX Manifest 3.10.25
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.24
+vmax_manifest_version: 3.10.25
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.2" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
@@ -39,7 +39,7 @@ director_engine: { path: core/director/director-engine.md, current_version: "2.1
 vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.5" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.4" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.3" }
-chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.7.8" }
+chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.8.0" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }
 session_director: { path: core/director/session-director.md, current_version: "1.5" }
@@ -67,10 +67,10 @@ google_drive_lesson_archive: { path: skills/google-drive-lesson-archive/SKILL.md
 lesson_presentation_execution_rules: { path: core/governance/lesson-presentation-execution-rules.md, current_version: "1.10" }
 text_layer_construction_policy: { path: core/presentation/text-layer-construction-policy.md, current_version: 1.8 }
 classroom_language_page_rules: { path: skills/presentation-engine/references/classroom-language-page-rules.md, current_version: "1.11" }
-lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: 1.2 }
-page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.6" }
+lesson_architecture_profile: { path: schemas/lesson-architecture-profile.md, current_version: "1.2.1" }
+page_detail_confirmation_profile: { path: schemas/page-detail-confirmation-profile.md, current_version: "1.6.1" }
 batch_construction_lock: { path: core/governance/batch-construction-lock.md, current_version: "1.7" }
-paragraph_text_page_policy: { path: core/presentation/paragraph-text-page-policy.md, current_version: "1.5" }
+paragraph_text_page_policy: { path: core/presentation/paragraph-text-page-policy.md, current_version: "1.5.1" }
 character_library_writeback_policy: { path: core/character/character-library-writeback-policy.md, current_version: "1.1" }
 slide_script_schema: { path: core/schemas/vmax/slide-script.schema.json, contract_version: object-composition-glyph-anchor-idiom-layout-v4-paragraph-placement }
 render_request_schema: { path: skills/vmax-image-renderer/references/render-request-schema.md, current_version: 2.3 }
@@ -122,7 +122,7 @@ VP1_COURSE_REVIEW｜完整課程內容（來源＋語文＋四層次閱讀，集
 → VP_COMPLETE｜品質、交付與歸檔
 ```
 
-完整課程內容包含四層次閱讀策略與提問；預習單／短文單在內容核准後分支製作。SOURCE／STEP 2／2.5／2.6、Lesson Map、Coverage 為大階段內部工作，不另開小步 HOLD。DETAILED_LESSON 保留細分任務規則。
+新課與整課重製採上述工作流的「每課預設精簡整合與分冊」。同一母稿分出主課程和適用的習作，兩冊共用三段式審核。完整課程內容包含四層次閱讀策略與提問；預習單／短文單在內容核准後分支製作。SOURCE／STEP 2／2.5／2.6、Lesson Map、Coverage 為大階段內部工作，不另開小步 HOLD。DETAILED_LESSON 保留細分任務規則。
 
 ## Runtime Authority
 GitHub 保存規格；每課即時 Runtime State 以 Google Drive 為權威。不得以模型記憶或舊對話取代最新 Runtime State。
