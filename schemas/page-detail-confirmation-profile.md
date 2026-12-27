@@ -1,6 +1,6 @@
 # Page Detail Confirmation Profile
 
-版本：1.6
+版本：1.6.1
 
 這是正式製作前的逐頁確認母檔。它把已鎖定的教學架構轉成可批次施工的頁面規格；教師確認後，Renderer 只能依此製作，不得自行補內容或改排版意圖。
 
@@ -203,4 +203,6 @@ page_detail_confirmation:
 
 完整已核准母檔必須可持續讀取，核准摘要或代表頁選擇清單不能代替 pages 內文。每次實作依 `core/governance/presentation-preconstruction-policy.md` 第 8 節讀回該頁，帶入實際工具輸入並對照成品；缺少原頁規格不可自行補構圖。
 
-page_number_system.visibility_policy 固定要求所有學生投影片顯示頁碼，navigation_marker.page_number_token 為該頁實際序號。decorative_symbol 可設計但不能取代數字；來源頁碼另存，不冒充投影片頁碼。既有已核准稿缺頁碼時只建立頁碼局部修訂，保留圖像與其他內容。
+國語視覺簡報依 `core/governance/chinese-visual-presentation-workflow.md` 分冊。VP3 在 `confirmed_page_ledger_ref` 所指帳本中逐頁記錄全課唯一 `page_id`、全課 `sequence_index`、冊別、冊內播放頁碼、對應題答 ID、來源及承載項目。使用冊別與冊內頁碼共同定位，例如主課程 01 與習作 01 對應不同的全課 ID。活動區段順序按全課母稿核對，分冊時保持各冊相對順序。同一題答組不得分屬兩冊。合併的項目分別回指同一實際頁，口頭引導在教師提示中記錄所屬冊別及播放頁碼。學生版、教師版與解答版篩選後不重新編號。教師提示頁另計，不佔播放頁碼。
+
+page_number_system.visibility_policy 固定要求所有學生投影片顯示頁碼，navigation_marker.page_number_token 為該頁的實際播放序號，分冊時採冊內序號。decorative_symbol 可設計但不能取代數字；來源頁碼另存，不冒充投影片頁碼。既有已核准稿缺頁碼時只建立頁碼局部修訂，保留圖像與其他內容。
