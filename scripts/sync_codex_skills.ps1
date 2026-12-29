@@ -103,6 +103,41 @@ function Get-SkillDigest([string]$Directory) {
     } finally { $sha.Dispose() }
 }
 
+function Test-LegacyTree([string]$Commit, [string]$Name, [string]$Directory) {
+    # A missing historic digest is not proof of ownership. Compare all blobs,
+    # including support files, with the exact previously recorded Git tree.
+    if ($Commit -notmatch '^[0-9a-f]{40}$') { return $false }
+    $prefix = "skills/$Name/"
+    if (-not (git -C $CacheDir rev-parse --verify --quiet "$Commit^{commit}")) {
+        if ($DryRun) { return $false }
+        & git -C $CacheDir fetch --no-tags --depth 1 origin $Commit 2>$null | Out-Null
+        if ($LASTEXITCODE -ne 0) { return $false }
+    }
+    $expected = @{}
+    $rows = & git -C $CacheDir -c core.quotePath=false ls-tree -r $Commit -- $prefix
+    if ($LASTEXITCODE -ne 0 -or -not $rows) { return $false }
+    foreach ($row in $rows) {
+        if ($row -notmatch '^100(?:644|755) blob ([0-9a-f]{40})\t(.+)$') { return $false }
+        $path = $Matches[2]
+        if (-not $path.StartsWith($prefix) -or $expected.ContainsKey($path)) { return $false }
+        $expected[$path] = $Matches[1]
+    }
+    $base = (Get-Item -LiteralPath $Directory).FullName
+    foreach ($local in (Get-ChildItem -LiteralPath $Directory -Recurse -Force)) {
+        $path = $prefix + $local.FullName.Substring($base.Length + 1).Replace('\','/')
+        if ($local.PSIsContainer) {
+            if (-not ($expected.Keys | Where-Object { $_.StartsWith("$path/") })) { return $false }
+            continue
+        }
+        if (-not $expected.ContainsKey($path)) { return $false }
+        # Apply Git's checkout text policy (e.g. Windows CRLF) for this path.
+        $blob = & git -C $CacheDir hash-object "--path=$path" -- $local.FullName
+        if ($LASTEXITCODE -ne 0 -or $blob -ne $expected[$path]) { return $false }
+        $expected.Remove($path)
+    }
+    return ($expected.Count -eq 0)
+}
+
 $manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
 $previous = @{}
 if (Test-Path -LiteralPath $manifestPath) {
@@ -134,9 +169,12 @@ foreach ($skill in $skillDirs) {
         $entry = $previous[$name]
         $actual = Get-SkillDigest $dst
         $checked[$name] = $actual
-        # Legacy manifests have no digest. Adopt only byte-identical trees.
-        if (-not $entry -or $entry.destination -ne $dst -or
-            ($actual -ne $entry.tree_sha256 -and $actual -ne $digests[$name])) {
+        $owned = $entry -and $entry.destination -eq $dst -and $entry.source -eq "skills/$name"
+        $verified = $actual -eq $entry.tree_sha256 -or $actual -eq $digests[$name]
+        if ($owned -and -not $verified -and -not $entry.tree_sha256) {
+            $verified = Test-LegacyTree $old.source_commit $name $dst
+        }
+        if (-not $owned -or -not $verified) {
             $custom[$name] = $true
             if (-not $Force -and -not $DryRun) { throw "CONFLICT: unmanaged or modified skill $name" }
         }

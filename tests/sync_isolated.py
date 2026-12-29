@@ -56,6 +56,39 @@ class SyncTests(unittest.TestCase):
         self.sync(False)
         self.assertEqual((self.dst / 'SKILL.md').read_text(), 'custom')
 
+    def legacy_manifest(self):
+        self.sync()
+        manifest = self.dest / '.vmax-managed-skills.json'
+        data = json.loads(manifest.read_text(encoding='utf-8-sig'))
+        for entry in data['skills']:
+            entry.pop('tree_sha256')
+            entry.pop('skill_sha256')
+        manifest.write_text(json.dumps(data), encoding='utf8')
+        (self.src / 'ref.txt').write_text('v2')
+        self.commit()
+        return manifest
+
+    def test_legacy_upgrade_from_verified_commit(self):
+        manifest = self.legacy_manifest()
+        self.sync()
+        self.assertEqual((self.dst/'ref.txt').read_text(), 'v2')
+        record = json.loads(manifest.read_text(encoding='utf-8-sig'))['skills'][0]
+        self.assertEqual(len(record['tree_sha256']), 64)
+
+    def test_legacy_custom_reference_is_not_replaced(self):
+        self.legacy_manifest()
+        (self.dst/'ref.txt').write_text('local edit')
+        self.sync(False)
+        self.assertEqual((self.dst/'ref.txt').read_text(), 'local edit')
+
+    def test_legacy_unknown_commit(self):
+        manifest = self.legacy_manifest()
+        data = json.loads(manifest.read_text(encoding='utf-8-sig'))
+        data.pop('source_commit')
+        manifest.write_text(json.dumps(data), encoding='utf8')
+        self.sync(False)
+        self.assertEqual((self.dst/'ref.txt').read_text(), 'v1')
+
     def test_duplicate_source_declaration(self):
         shutil.copytree(self.src, self.src.parent / 'wrong-folder')
         self.commit()
