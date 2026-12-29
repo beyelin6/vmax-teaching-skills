@@ -86,6 +86,13 @@ if (-not $skillDirs) {
     throw "No valid skills containing SKILL.md were found in $sourceSkills"
 }
 
+function Get-SkillFileHash([string]$Path) {
+    $stream = [IO.File]::OpenRead($Path)
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try { return [BitConverter]::ToString($sha.ComputeHash($stream)).Replace('-', '') }
+    finally { $stream.Dispose(); $sha.Dispose() }
+}
+
 function Get-SkillDigest([string]$Directory) {
     $root = Get-Item -Force -LiteralPath $Directory
     if (-not $root.PSIsContainer -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
@@ -94,7 +101,7 @@ function Get-SkillDigest([string]$Directory) {
     $lines = foreach ($file in (Get-ChildItem -Force -LiteralPath $Directory -Recurse | Sort-Object FullName)) {
         if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "CONFLICT: linked skill file $file" }
         $relative = $file.FullName.Substring($root.FullName.Length)
-        $hash = if ($file.PSIsContainer) { 'DIR' } else { (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
+        $hash = if ($file.PSIsContainer) { 'DIR' } else { (Get-SkillFileHash $file.FullName) }
         "$relative $hash"
     }
     $sha = [Security.Cryptography.SHA256]::Create()
@@ -174,6 +181,17 @@ foreach ($skill in $skillDirs) {
         if ($owned -and -not $verified -and -not $entry.tree_sha256) {
             $verified = Test-LegacyTree $old.source_commit $name $dst
         }
+        # Pre-path manifests: adopt only a single, byte-identical official file.
+        if ($entry -and -not $entry.source -and -not $entry.destination -and
+            -not $entry.tree_sha256 -and -not $entry.skill_sha256) {
+            $localFiles = @(Get-ChildItem -Force -LiteralPath $dst)
+            if ($localFiles.Count -eq 1 -and $localFiles[0].Name -ceq 'SKILL.md' -and
+                -not $localFiles[0].PSIsContainer -and
+                (Get-SkillFileHash $localFiles[0].FullName) -eq (Get-SkillFileHash (Join-Path $skill.FullName 'SKILL.md'))) {
+                $owned = $true
+                $verified = $true
+            }
+        }
         if (-not $owned -or -not $verified) {
             $custom[$name] = $true
             if (-not $Force -and -not $DryRun) { throw "CONFLICT: unmanaged or modified skill $name" }
@@ -225,7 +243,7 @@ foreach ($skill in $skillDirs) {
     }
 
     $managed += [ordered]@{
-        skill_sha256 = (Get-FileHash -LiteralPath (Join-Path $src "SKILL.md") -Algorithm SHA256).Hash
+        skill_sha256 = (Get-SkillFileHash (Join-Path $src "SKILL.md"))
         tree_sha256 = $digests[$skill.Name]
         name = $skill.Name
         version = $version

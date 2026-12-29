@@ -1,5 +1,13 @@
 # V-MAX Manifest 3.10.25
 
+## 現行工作流索引
+
+- 完整課程依 core/governance/vmax-main-workflow.md。細分 STEP 與 HOLD 僅適用 DETAILED_LESSON。
+- 國語視覺簡報優先依 core/governance/chinese-visual-presentation-workflow.md。教師端依課程內容、視覺設計、代表頁三次確認，VP1–5 是內部記錄。維持 AI 原生生圖優先及既有核准範圍。
+- core/governance/visual-teaching-presentation-workflow.md 是 REVIEW 跨科參考，不能覆蓋正式流程。舊版小步確認及舊報告不得當作國語簡報現行停點。
+- 獨立預習單、課後短文單、文件美編、字群比較依 AGENTS.md 與各自 SKILL.md，只載入當前產物需要的引用。
+- 平台入口只負責定位版本、能力與任務；無工具時不可填造摘要、已讀或執行回條，僅交接待驗項目。
+
 ## Current Canonical Files
 
 ```yaml

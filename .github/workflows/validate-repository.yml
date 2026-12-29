@@ -3,14 +3,21 @@ name: Validate repository
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, dev/reliability-2027]
 
 jobs:
   validate:
-    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    env:
+      PYTHONUTF8: "1"
+      PYTHONDONTWRITEBYTECODE: "1"
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install contract test dependency
@@ -20,3 +27,6 @@ jobs:
       - name: Validate repository structure
         if: ${{ !cancelled() }}
         run: python scripts/validate_repository.py
+      - name: Isolated sync and upgrade checks
+        if: runner.os == 'Windows'
+        run: python tests/sync_isolated.py
