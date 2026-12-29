@@ -86,45 +86,82 @@ if (-not $skillDirs) {
     throw "No valid skills containing SKILL.md were found in $sourceSkills"
 }
 
-$previousManaged = @{}
-$legacyManaged = @{}
-$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
-if (Test-Path $manifestPath) {
+function Get-SkillDigest([string]$Directory) {
+    $root = Get-Item -Force -LiteralPath $Directory
+    if (-not $root.PSIsContainer -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "CONFLICT: unsafe skill directory $Directory"
+    }
+    $lines = foreach ($file in (Get-ChildItem -Force -LiteralPath $Directory -Recurse | Sort-Object FullName)) {
+        if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "CONFLICT: linked skill file $file" }
+        $relative = $file.FullName.Substring($root.FullName.Length)
+        $hash = if ($file.PSIsContainer) { 'DIR' } else { (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
+        "$relative $hash"
+    }
+    $sha = [Security.Cryptography.SHA256]::Create()
     try {
-        $prevReport = Get-Content -Raw -Encoding UTF8 $manifestPath | ConvertFrom-Json
-        foreach ($entry in $prevReport.skills) {
-            if ($entry.name -and $entry.skill_sha256) {
-                $previousManaged[$entry.name] = $entry.skill_sha256
-            } elseif ($entry.name) {
-                $legacyManaged[$entry.name] = $true
-            }
-        }
-    } catch { }
+        return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($lines -join "`n")))).Replace('-', '')
+    } finally { $sha.Dispose() }
 }
 
-function Test-MatchesHistoricalSkill([string]$SkillName, [string]$DstHash) {
-    if (-not (Test-Path (Join-Path $CacheDir ".git"))) { return $false }
+function Test-MatchesHistoricalSkill([string]$SkillName, [string]$DstSkillMd) {
+    if (-not (Test-Path -LiteralPath $DstSkillMd) -or -not (Test-Path (Join-Path $CacheDir ".git"))) { return $false }
+    $dstHash = (Get-FileHash -Algorithm SHA256 -Path $DstSkillMd).Hash
     $rel = "skills/$SkillName/SKILL.md"
     $commits = & git -C $CacheDir log -n 20 --format=%H -- $rel 2>$null
     if ($LASTEXITCODE -ne 0 -or -not $commits) { return $false }
-    $sha256 = [System.Security.Cryptography.SHA256]::Create()
-    try {
-        foreach ($c in $commits) {
-            $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("vmax-hist-" + [guid]::NewGuid().ToString("N") + ".md")
-            try {
-                & cmd /c "git -C `"$CacheDir`" show ${c}:${rel} > `"$tmp`" 2>nul"
-                if ($LASTEXITCODE -eq 0 -and (Test-Path $tmp)) {
-                    $histHash = (Get-FileHash -Algorithm SHA256 -Path $tmp).Hash
-                    if ($histHash -eq $DstHash) { return $true }
-                }
-            } finally {
-                if (Test-Path $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+    foreach ($c in $commits) {
+        $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("vmax-hist-" + [guid]::NewGuid().ToString("N") + ".md")
+        try {
+            & cmd /c "git -C `"$CacheDir`" show ${c}:${rel} > `"$tmp`" 2>nul"
+            if ($LASTEXITCODE -eq 0 -and (Test-Path $tmp)) {
+                $histHash = (Get-FileHash -Algorithm SHA256 -Path $tmp).Hash
+                if ($histHash -eq $dstHash) { return $true }
             }
+        } finally {
+            if (Test-Path $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
         }
-    } finally {
-        $sha256.Dispose()
     }
     return $false
+}
+
+$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
+$previous = @{}
+if (Test-Path -LiteralPath $manifestPath) {
+    if ((Get-Item -LiteralPath $manifestPath -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw "CONFLICT: linked manifest"
+    }
+    $old = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($old.repository -ne $RepoUrl -or $old.codex_skills_dir -ne $CodexSkillsDir) {
+        throw "CONFLICT: different managed source or destination"
+    }
+    foreach ($entry in $old.skills) { $previous[$entry.name] = $entry }
+}
+$digests = @{}
+$checked = @{}
+$custom = @{}
+foreach ($skill in $skillDirs) {
+    $text = Get-Content -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -Raw -Encoding UTF8
+    $header = [regex]::Match($text, '(?ms)\A---\s*\r?\n(.*?)^---\s*$')
+    $names = [regex]::Matches($header.Groups[1].Value, '(?m)^name:[ \t]*([^\r\n]+)')
+    $name = $skill.Name
+    if ($names.Count -ne 1 -or $names[0].Groups[1].Value.Trim() -cne $name -or
+        $name -cnotmatch '^[a-z0-9-]+$' -or $digests.ContainsKey($name)) {
+        throw "CONFLICT: invalid or duplicate skill name $name"
+    }
+    $digests[$name] = Get-SkillDigest $skill.FullName
+    $dst = Join-Path $CodexSkillsDir $name
+    if (Test-Path -LiteralPath "$dst.previous") { throw "CONFLICT: existing recovery backup $dst.previous" }
+    if (Test-Path -LiteralPath $dst) {
+        $entry = $previous[$name]
+        $actual = Get-SkillDigest $dst
+        $checked[$name] = $actual
+        $legacyOk = ($entry -and -not $entry.tree_sha256 -and (Test-MatchesHistoricalSkill -SkillName $name -DstSkillMd (Join-Path $dst 'SKILL.md')))
+        if (-not $entry -or (($entry.destination -and $entry.destination -ne $dst)) -or
+            (-not $legacyOk -and $actual -ne $entry.tree_sha256 -and $actual -ne $digests[$name])) {
+            $custom[$name] = $true
+            if (-not $Force -and -not $DryRun) { throw "CONFLICT: unmanaged or modified skill $name" }
+        }
+    }
 }
 
 $managed = @()
@@ -132,36 +169,9 @@ foreach ($skill in $skillDirs) {
     $src = $skill.FullName
     $dst = Join-Path $CodexSkillsDir $skill.Name
     $version = Read-SkillVersion (Join-Path $src "SKILL.md")
-    $srcHash = (Get-FileHash -Algorithm SHA256 -Path (Join-Path $src "SKILL.md")).Hash
     $action = if (Test-Path $dst) { "update" } else { "install" }
-
-    if ((Test-Path $dst) -and (-not $Force)) {
-        $dstSkillMd = Join-Path $dst "SKILL.md"
-        $isManaged = $previousManaged.ContainsKey($skill.Name)
-        $isLegacy = $legacyManaged.ContainsKey($skill.Name)
-        $isUnmodified = $false
-        if (Test-Path $dstSkillMd) {
-            $dstHash = (Get-FileHash -Algorithm SHA256 -Path $dstSkillMd).Hash
-            if ($dstHash -eq $srcHash) {
-                $isUnmodified = $true
-            } elseif ($isManaged -and ($dstHash -eq $previousManaged[$skill.Name])) {
-                $isUnmodified = $true
-            } elseif ($isLegacy -and (Test-MatchesHistoricalSkill -SkillName $skill.Name -DstHash $dstHash)) {
-                $isUnmodified = $true
-            }
-        }
-        if (-not $isUnmodified) {
-            Write-Step "skip customized or unmanaged skill $($skill.Name) (use -Force to overwrite)"
-            $managed += [ordered]@{
-                name = $skill.Name
-                version = $version
-                source = "skills/$($skill.Name)"
-                destination = $dst
-                action = "skipped_custom"
-                skill_sha256 = $previousManaged[$skill.Name]
-            }
-            continue
-        }
+    if ($custom[$skill.Name]) {
+        $action = if ($Force) { "backup_and_replace_custom" } else { "skipped_custom" }
     }
 
     $versionLabel = if ($version) { " v$version" } else { "" }
@@ -170,6 +180,10 @@ foreach ($skill in $skillDirs) {
     if (-not $DryRun) {
         $stage = Join-Path (Split-Path -Parent $dst) ("." + $skill.Name + ".sync-" + [guid]::NewGuid().ToString("N"))
         $backup = "$dst.previous"
+        if ($custom[$skill.Name]) {
+            $backup = Join-Path (Split-Path -Parent $CodexSkillsDir) ($skill.Name + ".saved-" + [guid]::NewGuid().ToString("N"))
+            Write-Step "Preserving custom directory at $backup"
+        }
         New-Item -ItemType Directory -Force -Path $stage | Out-Null
         robocopy $src $stage /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
         $rc = $LASTEXITCODE
@@ -177,11 +191,15 @@ foreach ($skill in $skillDirs) {
             Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
             throw "robocopy failed for $($skill.Name) with exit code $rc"
         }
-        if (Test-Path $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
-        if (Test-Path $dst) { Move-Item -LiteralPath $dst -Destination $backup }
+        if ((Get-SkillDigest $stage) -ne $digests[$skill.Name]) { throw "CONFLICT: staged copy differs" }
+        if (Test-Path -LiteralPath $backup) { throw "CONFLICT: backup appeared during sync" }
+        if (Test-Path -LiteralPath $dst) {
+            if ((Get-SkillDigest $dst) -ne $checked[$skill.Name]) { throw "CONFLICT: destination changed during sync" }
+            Move-Item -LiteralPath $dst -Destination $backup
+        }
         try {
             Move-Item -LiteralPath $stage -Destination $dst
-            if (Test-Path $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
+            if (-not $custom[$skill.Name] -and (Test-Path $backup)) { Remove-Item -LiteralPath $backup -Recurse -Force }
         } catch {
             if (Test-Path $dst) { Remove-Item -LiteralPath $dst -Recurse -Force -ErrorAction SilentlyContinue }
             if (Test-Path $backup) { Move-Item -LiteralPath $backup -Destination $dst }
@@ -190,12 +208,13 @@ foreach ($skill in $skillDirs) {
     }
 
     $managed += [ordered]@{
+        skill_sha256 = (Get-FileHash -LiteralPath (Join-Path $src "SKILL.md") -Algorithm SHA256).Hash
+        tree_sha256 = $digests[$skill.Name]
         name = $skill.Name
         version = $version
         source = "skills/$($skill.Name)"
         destination = $dst
         action = $action
-        skill_sha256 = $srcHash
     }
 }
 
