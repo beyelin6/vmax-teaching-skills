@@ -30,13 +30,25 @@ class SyncTests(unittest.TestCase):
         self.git('add', '.')
         self.git('commit', '-m', 'fixture')
 
-    def sync(self, ok=True):
+    def sync(self, ok=True, flags=()):
         result = subprocess.run(['pwsh', '-NoProfile', '-File', str(ROOT / 'scripts/sync_codex_skills.ps1'),
                                  '-RepoUrl', str(self.repo), '-CodexSkillsDir', str(self.dest),
-                                 '-CacheDir', str(self.root / 'cache')], capture_output=True, timeout=60)
+                                 '-CacheDir', str(self.root / 'cache'), *flags], capture_output=True, timeout=90)
         self.assertEqual(result.returncode == 0, ok, result.stderr[-350:])
         if not ok:
             self.assertIn(b'CONFLICT', result.stderr)
+        return result.stdout
+
+    def test_dry_run_and_explicit_backup(self):
+        self.dst.mkdir(parents=True)
+        (self.dst / 'SKILL.md').write_text('custom')
+        self.assertIn(b'skipped_custom', self.sync(flags=['-DryRun']))
+        self.assertEqual((self.dst / 'SKILL.md').read_text(), 'custom')
+        self.sync(flags=['-Force'])
+        backups = list(self.root.glob(self.name+'.saved-*'))
+        self.assertEqual(len(backups), 1)
+        self.assertEqual((backups[0]/'SKILL.md').read_text(), 'custom')
+        self.assertEqual((self.dst / 'ref.txt').read_text(), 'v1')
 
     def test_unmanaged_same_name(self):
         self.dst.mkdir(parents=True)

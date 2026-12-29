@@ -1,9 +1,10 @@
-param(
+﻿param(
     [string]$RepoUrl = "https://github.com/beyelin6/vmax-teaching-skills.git",
     [string]$Branch = "main",
     [string]$CodexSkillsDir = "$HOME\.codex\skills",
     [string]$CacheDir = "$HOME\.codex\vmax-teaching-skills-cache",
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -116,6 +117,7 @@ if (Test-Path -LiteralPath $manifestPath) {
 }
 $digests = @{}
 $checked = @{}
+$custom = @{}
 foreach ($skill in $skillDirs) {
     $text = Get-Content -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -Raw -Encoding UTF8
     $header = [regex]::Match($text, '(?ms)\A---\s*\r?\n(.*?)^---\s*$')
@@ -130,12 +132,13 @@ foreach ($skill in $skillDirs) {
     if (Test-Path -LiteralPath "$dst.previous") { throw "CONFLICT: existing recovery backup $dst.previous" }
     if (Test-Path -LiteralPath $dst) {
         $entry = $previous[$name]
-        if (-not $entry -or $entry.destination -ne $dst) { throw "CONFLICT: unmanaged skill $name" }
         $actual = Get-SkillDigest $dst
         $checked[$name] = $actual
         # Legacy manifests have no digest. Adopt only byte-identical trees.
-        if ($actual -ne $entry.tree_sha256 -and $actual -ne $digests[$name]) {
-            throw "CONFLICT: local changes or unverified legacy skill $name"
+        if (-not $entry -or $entry.destination -ne $dst -or
+            ($actual -ne $entry.tree_sha256 -and $actual -ne $digests[$name])) {
+            $custom[$name] = $true
+            if (-not $Force -and -not $DryRun) { throw "CONFLICT: unmanaged or modified skill $name" }
         }
     }
 }
@@ -146,6 +149,9 @@ foreach ($skill in $skillDirs) {
     $dst = Join-Path $CodexSkillsDir $skill.Name
     $version = Read-SkillVersion (Join-Path $src "SKILL.md")
     $action = if (Test-Path $dst) { "update" } else { "install" }
+    if ($custom[$skill.Name]) {
+        $action = if ($Force) { "backup_and_replace_custom" } else { "skipped_custom" }
+    }
 
     $versionLabel = if ($version) { " v$version" } else { "" }
     Write-Step "$action $($skill.Name)$versionLabel"
@@ -153,6 +159,10 @@ foreach ($skill in $skillDirs) {
     if (-not $DryRun) {
         $stage = Join-Path (Split-Path -Parent $dst) ("." + $skill.Name + ".sync-" + [guid]::NewGuid().ToString("N"))
         $backup = "$dst.previous"
+        if ($custom[$skill.Name]) {
+            $backup = Join-Path (Split-Path -Parent $CodexSkillsDir) ($skill.Name + ".saved-" + [guid]::NewGuid().ToString("N"))
+            Write-Step "Preserving custom directory at $backup"
+        }
         New-Item -ItemType Directory -Force -Path $stage | Out-Null
         robocopy $src $stage /MIR /R:2 /W:1 /NFL /NDL /NJH /NJS /NP | Out-Null
         $rc = $LASTEXITCODE
@@ -168,7 +178,7 @@ foreach ($skill in $skillDirs) {
         }
         try {
             Move-Item -LiteralPath $stage -Destination $dst
-            if (Test-Path $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
+            if (-not $custom[$skill.Name] -and (Test-Path $backup)) { Remove-Item -LiteralPath $backup -Recurse -Force }
         } catch {
             if (Test-Path $dst) { Remove-Item -LiteralPath $dst -Recurse -Force -ErrorAction SilentlyContinue }
             if (Test-Path $backup) { Move-Item -LiteralPath $backup -Destination $dst }
@@ -177,6 +187,7 @@ foreach ($skill in $skillDirs) {
     }
 
     $managed += [ordered]@{
+        skill_sha256 = (Get-FileHash -LiteralPath (Join-Path $src "SKILL.md") -Algorithm SHA256).Hash
         tree_sha256 = $digests[$skill.Name]
         name = $skill.Name
         version = $version
