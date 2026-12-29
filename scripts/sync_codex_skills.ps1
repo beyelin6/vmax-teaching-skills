@@ -1,9 +1,10 @@
-param(
+﻿param(
     [string]$RepoUrl = "https://github.com/beyelin6/vmax-teaching-skills.git",
     [string]$Branch = "main",
     [string]$CodexSkillsDir = "$HOME\.codex\skills",
     [string]$CacheDir = "$HOME\.codex\vmax-teaching-skills-cache",
-    [switch]$DryRun
+    [switch]$DryRun,
+    [switch]$Force
 )
 
 $ErrorActionPreference = "Stop"
@@ -85,12 +86,48 @@ if (-not $skillDirs) {
     throw "No valid skills containing SKILL.md were found in $sourceSkills"
 }
 
+$previousManaged = @{}
+$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
+if (Test-Path $manifestPath) {
+    try {
+        $prevReport = Get-Content -Raw -Encoding UTF8 $manifestPath | ConvertFrom-Json
+        foreach ($entry in $prevReport.skills) {
+            if ($entry.name -and $entry.skill_sha256) {
+                $previousManaged[$entry.name] = $entry.skill_sha256
+            }
+        }
+    } catch { }
+}
+
 $managed = @()
 foreach ($skill in $skillDirs) {
     $src = $skill.FullName
     $dst = Join-Path $CodexSkillsDir $skill.Name
     $version = Read-SkillVersion (Join-Path $src "SKILL.md")
+    $srcHash = (Get-FileHash -Algorithm SHA256 -Path (Join-Path $src "SKILL.md")).Hash
     $action = if (Test-Path $dst) { "update" } else { "install" }
+
+    if ((Test-Path $dst) -and (-not $Force)) {
+        $dstSkillMd = Join-Path $dst "SKILL.md"
+        $isManaged = $previousManaged.ContainsKey($skill.Name)
+        $isUnmodified = $false
+        if ($isManaged -and (Test-Path $dstSkillMd)) {
+            $dstHash = (Get-FileHash -Algorithm SHA256 -Path $dstSkillMd).Hash
+            $isUnmodified = ($dstHash -eq $previousManaged[$skill.Name]) -or ($dstHash -eq $srcHash)
+        }
+        if (-not $isUnmodified) {
+            Write-Step "skip customized or unmanaged skill $($skill.Name) (use -Force to overwrite)"
+            $managed += [ordered]@{
+                name = $skill.Name
+                version = $version
+                source = "skills/$($skill.Name)"
+                destination = $dst
+                action = "skipped_custom"
+                skill_sha256 = $previousManaged[$skill.Name]
+            }
+            continue
+        }
+    }
 
     $versionLabel = if ($version) { " v$version" } else { "" }
     Write-Step "$action $($skill.Name)$versionLabel"
@@ -123,10 +160,10 @@ foreach ($skill in $skillDirs) {
         source = "skills/$($skill.Name)"
         destination = $dst
         action = $action
+        skill_sha256 = $srcHash
     }
 }
 
-$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
 $report = [ordered]@{
     schema = "vmax-codex-skill-sync/1.0"
     repository = $RepoUrl
