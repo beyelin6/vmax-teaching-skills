@@ -87,6 +87,7 @@ if (-not $skillDirs) {
 }
 
 $previousManaged = @{}
+$legacyManaged = @{}
 $manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
 if (Test-Path $manifestPath) {
     try {
@@ -94,9 +95,36 @@ if (Test-Path $manifestPath) {
         foreach ($entry in $prevReport.skills) {
             if ($entry.name -and $entry.skill_sha256) {
                 $previousManaged[$entry.name] = $entry.skill_sha256
+            } elseif ($entry.name) {
+                $legacyManaged[$entry.name] = $true
             }
         }
     } catch { }
+}
+
+function Test-MatchesHistoricalSkill([string]$SkillName, [string]$DstHash) {
+    if (-not (Test-Path (Join-Path $CacheDir ".git"))) { return $false }
+    $rel = "skills/$SkillName/SKILL.md"
+    $commits = & git -C $CacheDir log -n 20 --format=%H -- $rel 2>$null
+    if ($LASTEXITCODE -ne 0 -or -not $commits) { return $false }
+    $sha256 = [System.Security.Cryptography.SHA256]::Create()
+    try {
+        foreach ($c in $commits) {
+            $tmp = Join-Path ([System.IO.Path]::GetTempPath()) ("vmax-hist-" + [guid]::NewGuid().ToString("N") + ".md")
+            try {
+                & cmd /c "git -C `"$CacheDir`" show ${c}:${rel} > `"$tmp`" 2>nul"
+                if ($LASTEXITCODE -eq 0 -and (Test-Path $tmp)) {
+                    $histHash = (Get-FileHash -Algorithm SHA256 -Path $tmp).Hash
+                    if ($histHash -eq $DstHash) { return $true }
+                }
+            } finally {
+                if (Test-Path $tmp) { Remove-Item -LiteralPath $tmp -Force -ErrorAction SilentlyContinue }
+            }
+        }
+    } finally {
+        $sha256.Dispose()
+    }
+    return $false
 }
 
 $managed = @()
@@ -110,10 +138,17 @@ foreach ($skill in $skillDirs) {
     if ((Test-Path $dst) -and (-not $Force)) {
         $dstSkillMd = Join-Path $dst "SKILL.md"
         $isManaged = $previousManaged.ContainsKey($skill.Name)
+        $isLegacy = $legacyManaged.ContainsKey($skill.Name)
         $isUnmodified = $false
-        if ($isManaged -and (Test-Path $dstSkillMd)) {
+        if (Test-Path $dstSkillMd) {
             $dstHash = (Get-FileHash -Algorithm SHA256 -Path $dstSkillMd).Hash
-            $isUnmodified = ($dstHash -eq $previousManaged[$skill.Name]) -or ($dstHash -eq $srcHash)
+            if ($dstHash -eq $srcHash) {
+                $isUnmodified = $true
+            } elseif ($isManaged -and ($dstHash -eq $previousManaged[$skill.Name])) {
+                $isUnmodified = $true
+            } elseif ($isLegacy -and (Test-MatchesHistoricalSkill -SkillName $skill.Name -DstHash $dstHash)) {
+                $isUnmodified = $true
+            }
         }
         if (-not $isUnmodified) {
             Write-Step "skip customized or unmanaged skill $($skill.Name) (use -Force to overwrite)"
