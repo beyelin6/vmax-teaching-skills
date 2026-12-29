@@ -85,6 +85,61 @@ if (-not $skillDirs) {
     throw "No valid skills containing SKILL.md were found in $sourceSkills"
 }
 
+function Get-SkillDigest([string]$Directory) {
+    $root = Get-Item -Force -LiteralPath $Directory
+    if (-not $root.PSIsContainer -or ($root.Attributes -band [IO.FileAttributes]::ReparsePoint)) {
+        throw "CONFLICT: unsafe skill directory $Directory"
+    }
+    $lines = foreach ($file in (Get-ChildItem -Force -LiteralPath $Directory -Recurse | Sort-Object FullName)) {
+        if ($file.Attributes -band [IO.FileAttributes]::ReparsePoint) { throw "CONFLICT: linked skill file $file" }
+        $relative = $file.FullName.Substring($root.FullName.Length)
+        $hash = if ($file.PSIsContainer) { 'DIR' } else { (Get-FileHash -LiteralPath $file.FullName -Algorithm SHA256).Hash }
+        "$relative $hash"
+    }
+    $sha = [Security.Cryptography.SHA256]::Create()
+    try {
+        return [BitConverter]::ToString($sha.ComputeHash([Text.Encoding]::UTF8.GetBytes(($lines -join "`n")))).Replace('-', '')
+    } finally { $sha.Dispose() }
+}
+
+$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
+$previous = @{}
+if (Test-Path -LiteralPath $manifestPath) {
+    if ((Get-Item -LiteralPath $manifestPath -Force).Attributes -band [IO.FileAttributes]::ReparsePoint) {
+        throw "CONFLICT: linked manifest"
+    }
+    $old = Get-Content -LiteralPath $manifestPath -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($old.repository -ne $RepoUrl -or $old.codex_skills_dir -ne $CodexSkillsDir) {
+        throw "CONFLICT: different managed source or destination"
+    }
+    foreach ($entry in $old.skills) { $previous[$entry.name] = $entry }
+}
+$digests = @{}
+$checked = @{}
+foreach ($skill in $skillDirs) {
+    $text = Get-Content -LiteralPath (Join-Path $skill.FullName 'SKILL.md') -Raw -Encoding UTF8
+    $header = [regex]::Match($text, '(?ms)\A---\s*\r?\n(.*?)^---\s*$')
+    $names = [regex]::Matches($header.Groups[1].Value, '(?m)^name:[ \t]*([^\r\n]+)')
+    $name = $skill.Name
+    if ($names.Count -ne 1 -or $names[0].Groups[1].Value.Trim() -cne $name -or
+        $name -cnotmatch '^[a-z0-9-]+$' -or $digests.ContainsKey($name)) {
+        throw "CONFLICT: invalid or duplicate skill name $name"
+    }
+    $digests[$name] = Get-SkillDigest $skill.FullName
+    $dst = Join-Path $CodexSkillsDir $name
+    if (Test-Path -LiteralPath "$dst.previous") { throw "CONFLICT: existing recovery backup $dst.previous" }
+    if (Test-Path -LiteralPath $dst) {
+        $entry = $previous[$name]
+        if (-not $entry -or $entry.destination -ne $dst) { throw "CONFLICT: unmanaged skill $name" }
+        $actual = Get-SkillDigest $dst
+        $checked[$name] = $actual
+        # Legacy manifests have no digest. Adopt only byte-identical trees.
+        if ($actual -ne $entry.tree_sha256 -and $actual -ne $digests[$name]) {
+            throw "CONFLICT: local changes or unverified legacy skill $name"
+        }
+    }
+}
+
 $managed = @()
 foreach ($skill in $skillDirs) {
     $src = $skill.FullName
@@ -105,8 +160,12 @@ foreach ($skill in $skillDirs) {
             Remove-Item -LiteralPath $stage -Recurse -Force -ErrorAction SilentlyContinue
             throw "robocopy failed for $($skill.Name) with exit code $rc"
         }
-        if (Test-Path $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
-        if (Test-Path $dst) { Move-Item -LiteralPath $dst -Destination $backup }
+        if ((Get-SkillDigest $stage) -ne $digests[$skill.Name]) { throw "CONFLICT: staged copy differs" }
+        if (Test-Path -LiteralPath $backup) { throw "CONFLICT: backup appeared during sync" }
+        if (Test-Path -LiteralPath $dst) {
+            if ((Get-SkillDigest $dst) -ne $checked[$skill.Name]) { throw "CONFLICT: destination changed during sync" }
+            Move-Item -LiteralPath $dst -Destination $backup
+        }
         try {
             Move-Item -LiteralPath $stage -Destination $dst
             if (Test-Path $backup) { Remove-Item -LiteralPath $backup -Recurse -Force }
@@ -118,6 +177,7 @@ foreach ($skill in $skillDirs) {
     }
 
     $managed += [ordered]@{
+        tree_sha256 = $digests[$skill.Name]
         name = $skill.Name
         version = $version
         source = "skills/$($skill.Name)"
@@ -126,7 +186,6 @@ foreach ($skill in $skillDirs) {
     }
 }
 
-$manifestPath = Join-Path $CodexSkillsDir ".vmax-managed-skills.json"
 $report = [ordered]@{
     schema = "vmax-codex-skill-sync/1.0"
     repository = $RepoUrl
