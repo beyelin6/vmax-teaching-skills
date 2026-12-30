@@ -5,6 +5,7 @@
   "type": "object",
   "required": ["object_type", "lesson_id", "source_master_version", "candidate_inventory_version", "version", "status", "selections"],
   "properties": {
+    "social": {"type": "array", "items": {"type": "object", "properties": {"knowledge_id": {"type": "string", "minLength": 1}, "approved_selection_ref": {"type": "string", "minLength": 1}}, "required": ["knowledge_id", "approved_selection_ref"], "additionalProperties": false}, "minItems": 1, "uniqueItems": true},
     "object_type": { "const": "APPROVED_TEACHING_SELECTION" },
     "lesson_id": { "type": "string" },
     "source_master_version": { "type": "string" },

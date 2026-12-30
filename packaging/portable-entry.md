@@ -1,9 +1,11 @@
 ---
 name: vmax-chinese-teaching
-description: 製作、分析或續作臺灣國小國語教材時使用 V-MAX：教材轉錄與語文閱讀分析、整課視覺簡報、課前預習單及課後短文單。適用「國語簡報」「繼續這一課」「V-MAX」。獨立學習單直接路由專門模組，已有教育文件的純美編使用 vmax-education-document-design，不啟動整課流程。
+description: 國小社會科備課、簡報、學習單及多成品接續。製作、分析或續作臺灣國小國語教材時使用 V-MAX：教材轉錄與語文閱讀分析、整課視覺簡報、課前預習單及課後短文單。適用「國語簡報」「繼續這一課」「V-MAX」。獨立學習單直接路由專門模組，已有教育文件的純美編使用 vmax-education-document-design，不啟動整課流程。
 ---
 
-# V-MAX 國語教材可攜入口
+# V-MAX 國語與社會教材可攜入口
+
+社會科依本包雙庫版本回條，實讀 core/governance/social-studies-workflow.md。新課先讀 skills/vmax-social-teaching/SKILL.md，核准稿或簡報局修讀 skills/vmax-social-slides/SKILL.md。不混讀 main。下列國語規則只適用國語。
 
 版本依同資料夾 VERSION 與 V-MAX_MANIFEST.md。本包所有根目錄路徑相對於本資料夾，內層 MODULE.md 是參考模組，不要再註冊為獨立技能。優先 Adapter：`adapters/{target}.md`。
 

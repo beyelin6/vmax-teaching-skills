@@ -5,6 +5,8 @@
   "type": "object",
   "required": ["object_type", "lesson_id", "slide_script_version", "version", "status", "outputs", "derived_from", "canvas_lock"],
   "properties": {
+    "selection_version": {"type":"string","minLength":1},
+    "social": {"type": "array", "items": {"type": "object", "properties": {"knowledge_id": {"type": "string", "minLength": 1}, "product": {"enum": ["page", "worksheet", "lyric", "shot", "question"]}, "item_id": {"type": "string", "minLength": 1}, "coverage": {"enum": ["covered", "exempt", "pending"]}, "teacher_event": {"type": "string", "minLength": 1}}, "required": ["knowledge_id", "product", "item_id", "coverage"], "additionalProperties": false, "if": {"properties": {"coverage": {"const": "exempt"}}}, "then": {"required": ["teacher_event"]}}, "minItems": 1, "uniqueItems": true},
     "object_type": { "const": "OUTPUT_MANIFEST" },
     "lesson_id": { "type": "string" },
     "slide_script_version": { "type": "string" },

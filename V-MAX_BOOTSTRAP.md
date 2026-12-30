@@ -1,5 +1,8 @@
 # V-MAX Bootstrap 1.8.2
 
+社會科試行優先分流：核對兩庫固定 SHA，依 subject、intent、source_state、approvals 讀 core/governance/social-studies-workflow.md。新課進 vmax-social-teaching，核准逐頁稿、PPT 接續或局修進 vmax-social-slides。兩者共用同一工作流。國語沿用原流程。社會科不可回退讀 main。
+
+
 ## 目的
 
 國語視覺簡報預設 `CHINESE_VISUAL_PRESENTATION`，必讀 `core/governance/chinese-visual-presentation-workflow.md`。本模式按五個大階段集中審核；本檔的細部內容檢查保留，小步 HOLD、先後與停等只適用 `DETAILED_LESSON`。內部分析與候選準備不等於正式選教核准。

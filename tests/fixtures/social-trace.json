@@ -1,0 +1,106 @@
+{
+  "source": {
+    "lesson_id": "sample",
+    "version": "s1",
+    "evidence_index": [
+      {
+        "evidence_id": "e1",
+        "source_ref": "book",
+        "printed_page": "8",
+        "pdf_page": 9
+      }
+    ],
+    "social": [
+      {
+        "knowledge_id": "k1",
+        "source_ref": "book",
+        "source_page": "8",
+        "source_kind": "教材事實",
+        "evidence_id": "e1",
+        "component": "圖說",
+        "text": "測試文字",
+        "concept": "測試",
+        "lineage": "s1"
+      }
+    ]
+  },
+  "selection": {
+    "lesson_id": "sample",
+    "version": "a1",
+    "status": "LESSON_LOCKED",
+    "teacher_confirmation_status": "CONFIRMED",
+    "source_master_version": "s1",
+    "selections": [
+      {
+        "candidate_id": "c1",
+        "decision": "MUST_TEACH",
+        "student_visible": true,
+        "confirmed_by_teacher": true
+      }
+    ],
+    "social": [
+      {
+        "knowledge_id": "k1",
+        "approved_selection_ref": "c1"
+      }
+    ]
+  },
+  "requested": [
+    "page",
+    "worksheet",
+    "lyric",
+    "shot"
+  ],
+  "outputs": [
+    {
+      "lesson_id": "sample",
+      "slide_script_version": "p1",
+      "selection_version": "a1",
+      "social": [
+        {
+          "knowledge_id": "k1",
+          "item_id": "01",
+          "product": "page",
+          "coverage": "covered"
+        },
+        {
+          "knowledge_id": "k1",
+          "item_id": "01",
+          "product": "worksheet",
+          "coverage": "covered"
+        },
+        {
+          "knowledge_id": "k1",
+          "item_id": "01",
+          "product": "lyric",
+          "coverage": "covered"
+        },
+        {
+          "knowledge_id": "k1",
+          "item_id": "01",
+          "product": "shot",
+          "coverage": "covered"
+        }
+      ]
+    }
+  ],
+  "script": {
+    "lesson_id": "sample",
+    "version": "p1",
+    "approved_selection_version": "a1",
+    "source_master_version": "s1",
+    "slides": [
+      {
+        "slide_id": "01"
+      }
+    ],
+    "social": [
+      {
+        "knowledge_id": "k1",
+        "page_id": "01",
+        "style_id": "field",
+        "anchor_sha256": "dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd"
+      }
+    ]
+  }
+}

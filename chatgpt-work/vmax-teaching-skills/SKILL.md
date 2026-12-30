@@ -1,11 +1,14 @@
 ---
 name: vmax-teaching-skills-chatgpt-work
-description: chatgpt 的 V-MAX 共用技能入口。製作、分析、續作國語教材或將已有 Slides／PPTX 轉為圖片式教學簡報時，讀取 GitHub 共用規則並按任務路由；獨立學習單與文件美編讀專門模組。
+description: 國小社會科教學、簡報、學習單與跨成品接續。chatgpt 的 V-MAX 共用技能入口。製作、分析、續作國語教材或將已有 Slides／PPTX 轉為圖片式教學簡報時，讀取 GitHub 共用規則並按任務路由；獨立學習單與文件美編讀專門模組。
 ---
 
 # V-MAX chatgpt Launcher
 
 版本：2.3
+
+社會科試行專用：由驗收回條取得兩庫完整 SHA，依能力用 REMOTE 固定 commit、BUNDLED 受信包或 REPOSITORY 指定 checkout。實讀同版 core/governance/shared-platform-loading-policy.md、Bootstrap、Manifest 與平台 adapter。缺件回報 BOOTSTRAP_BLOCKED。依能力交付原生圖像或明示待施工稿，不能冒報生成。以下 main 更新段僅供原流程。
+
 
 規格來源：`https://github.com/beyelin6/vmax-teaching-skills`；platform：`chatgpt`。
 

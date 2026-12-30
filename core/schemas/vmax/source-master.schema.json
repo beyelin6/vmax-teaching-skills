@@ -5,6 +5,7 @@
   "type": "object",
   "required": ["object_type", "lesson_id", "book_id", "version", "status", "teacher_confirmation_status", "source_layers", "text_segments", "evidence_index", "fingerprints", "derived_from"],
   "properties": {
+    "social": {"type": "array", "items": {"type": "object", "properties": {"knowledge_id": {"type": "string", "minLength": 1}, "source_page": {"type": "string", "minLength": 1}, "source_ref": {"type": "string", "minLength": 1}, "evidence_id": {"type": "string", "minLength": 1}, "component": {"enum": ["正文", "圖片", "圖說", "任務", "地圖", "圖表", "延伸"]}, "source_kind": {"enum": ["教材事實", "核實延伸", "待驗"]}, "concept": {"type": "string", "minLength": 1}, "text": {"type": "string", "minLength": 1}, "lineage": {"type": "string", "minLength": 1}}, "required": ["knowledge_id", "source_page", "source_ref", "evidence_id", "component", "source_kind", "concept", "text", "lineage"], "additionalProperties": false}, "minItems": 1, "uniqueItems": true},
     "object_type": { "const": "SOURCE_MASTER" },
     "lesson_id": { "type": "string" },
     "book_id": { "type": "string" },

@@ -25,3 +25,6 @@ PNG／PDF 預設作為視覺基準。若沒有可搜尋的正式文字來源，�
 `Lesson Execution Rules → Artifact Registry → Slide/Page Layout Brief → Style／Page-family Matrix → Canvas Lock → Teacher Confirmation → Slide Script → PRE_RENDER_RULE_COMPLIANCE_CHECK`
 
 只有 preflight PASS 才能呼叫 Renderer。平台差異只允許存在於工具與輸出轉譯，不得改變 V-MAX 的教材來源、頁型、角色、文字與教師確認規則。
+
+## 社會試行
+以固定 checkout 執行，回傳實讀版本與逐頁證據。

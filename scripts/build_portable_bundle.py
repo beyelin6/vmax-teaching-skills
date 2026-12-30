@@ -68,7 +68,9 @@ GEMINI_KEEP = {"core/schemas/vmax/README.md", "core/schemas/vmax/migrations/READ
                "V-MAX_MANIFEST.md", "V-MAX_BOOTSTRAP.md", "adapters/gemini.md",
                "docs/V-MAX_Quality_Standard.md", "docs/TEACHING_DNA.md",
                "core/ui/text-ui-system-2.md", "runtime/lesson-state.md"}
-GEMINI_SKIP = {"scripts/build_portable_bundle.py", "scripts/validate_repository.py",
+GEMINI_SKIP = {"docs/social-source-sha256.txt", "core/schemas/vmax/examples/role-selection-profile.example.json",
+               "core/schemas/vmax/examples/status-transition.example.json",
+               "scripts/build_portable_bundle.py", "scripts/validate_repository.py",
                "skills/traditional-chinese-font-safety/scripts/bootstrap_fonts.py"}
 
 
@@ -115,8 +117,10 @@ def build(output, target, source=ROOT):
     names = [n for n in names if n not in excluded]
     groups = gemini_groups(names) if target == "gemini" else {}
     if target == "claude":
-        for folder in ("schemas", "core/governance", "core/visual", "core/director", "core/pedagogy", "core/presentation"):
+        for folder in ("tests", "schemas", "core/governance", "core/visual", "core/director", "core/pedagogy", "core/presentation"):
             members = [n for n in names if str(Path(n).parent).replace("\\", "/") == folder and n.endswith(".md")]
+            if folder == "tests":
+                members = [m for m in members if m != "tests/workflow-hold-regression-cases.md"]
             if members:
                 groups[folder + "/BUNDLE_REFERENCE.md"] = members
     def anchor(name):

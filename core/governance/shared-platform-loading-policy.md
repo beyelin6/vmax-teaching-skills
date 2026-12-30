@@ -1,5 +1,8 @@
 # 共用平台入口與重新載入契約
 
+社會科試行優先分流：核對兩庫固定 SHA，依 subject、intent、source_state、approvals 讀 core/governance/social-studies-workflow.md。新課進 vmax-social-teaching，核准逐頁稿、PPT 接續或局修進 vmax-social-slides。兩者共用同一工作流。國語沿用原流程。社會科不可回退讀 main。
+
+
 版本：1.1
 
 ## 單一維護來源

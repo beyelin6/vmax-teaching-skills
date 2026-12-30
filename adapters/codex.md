@@ -113,3 +113,6 @@ Standalone education-document-design 若不需要課程 Drive Runtime 或 Lesson
 > Codex 負責把 V-MAX 做得可維護、可驗證、可自動化；不取代教師與 Core 的教學判斷。
 
 > Standalone 文件任務先讀 standalone Skill；完整課程任務才進 Golden Path。
+
+## 社會試行
+讀固定 checkout，執行離線覆蓋檢查並保存退出碼。

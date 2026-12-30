@@ -1,9 +1,12 @@
 ---
 name: vmax-teaching-skills
-description: V-MAX 國語整課教材與視覺簡報的總入口。當教師要求整課備課、製作或續作國語簡報、重製課程或沿用 Golden Path 時，載入共用規則並按目前階段路由。獨立預習單、短文單或純教育文件美編直接使用各自技能，不啟動整課流程。
+description: 國小社會科依科目分流。V-MAX 國語整課教材與視覺簡報的總入口。當教師要求整課備課、製作或續作國語簡報、重製課程或沿用 Golden Path 時，載入共用規則並按目前階段路由。獨立預習單、短文單或純教育文件美編直接使用各自技能，不啟動整課流程。
 ---
 
 # V-MAX Teaching Skills Front Door
+
+社會科試行優先分流：核對兩庫固定 SHA，依 subject、intent、source_state、approvals 讀 core/governance/social-studies-workflow.md。新課進 vmax-social-teaching，核准逐頁稿、PPT 接續或局修進 vmax-social-slides。兩者共用同一工作流。國語沿用原流程。社會科不可回退讀 main。
+
 
 版本：1.9.2
 

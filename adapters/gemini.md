@@ -51,3 +51,6 @@ Gemini 若要把資料交給 NotebookLM：
 ## 核心金句
 
 > Gemini 可以換，V-MAX 不跟著換；平台只負責轉譯與執行。
+
+## 社會試行
+App 用受信包，CLI 用固定 checkout。提示語可依工具轉英文，學生文字不變。

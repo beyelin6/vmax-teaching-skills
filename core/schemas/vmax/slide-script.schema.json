@@ -14,6 +14,7 @@
     "canvas_lock"
   ],
   "properties": {
+    "social": {"type": "array", "items": {"type": "object", "properties": {"knowledge_id": {"type": "string", "minLength": 1}, "page_id": {"type": "string", "minLength": 1}, "style_id": {"type": "string", "minLength": 1}, "anchor_sha256": {"type": "string", "minLength": 1, "pattern": "^[a-f0-9]{64}$"}}, "required": ["knowledge_id", "page_id", "style_id", "anchor_sha256"], "additionalProperties": false}, "minItems": 1, "uniqueItems": true},
     "object_type": {
       "const": "SLIDE_SCRIPT"
     },
