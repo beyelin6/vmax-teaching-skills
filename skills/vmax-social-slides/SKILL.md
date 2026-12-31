@@ -1,6 +1,6 @@
 ---
 name: vmax-social-slides
-version: 2027.3.0
+version: 2027.3.1
 description: 承接社會科核准設計、既有簡報、局修與指定成品。
 ---
 
