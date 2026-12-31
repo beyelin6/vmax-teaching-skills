@@ -16,3 +16,5 @@ Claude 網頁的技能上傳與 Claude Code 的檔案系統安裝是不同入口
 
 ## 社會試行
 免費版僅選用精簡審核包。Claude 與 Muse 均非必要。
+
+社會試行回條依 shared-platform-loading-policy。Web 與 Code 分開記錄；缺圖像工具只交接審查意見。未執行記 NOT_RUN。

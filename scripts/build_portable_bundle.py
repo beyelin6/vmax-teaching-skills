@@ -101,7 +101,7 @@ def gemini_rewrite(text, name, paths):
     return re.sub(pattern, lambda match: mapping.get(match[0], match[0]), text)
 
 
-def build(output, target, source=ROOT):
+def build(output, target, source=ROOT, *, pair=None, canonical=None):
     source, output = Path(source).resolve(), Path(output).resolve()
     if target not in TARGETS:
         raise ValueError("Unsupported target")
@@ -136,6 +136,7 @@ def build(output, target, source=ROOT):
     if target == "gemini":
         destinations["VERSION"] = "VERSION.txt"
     sections = {}
+    mapping = {}
     for name in names:
         path = source / name
         if path.is_symlink() or not path.resolve().is_relative_to(source):
@@ -155,6 +156,7 @@ def build(output, target, source=ROOT):
             if target == "claude" and path.suffix == ".md":
                 text = rewrite(text, relocated)
             content = text.replace("\r\n", "\n").encode("utf-8")
+        mapping[name] = relocated.get(name, destinations.get(name, name))
         if name in relocated:
             sections[name] = content.decode("utf-8")
         else:
@@ -189,6 +191,12 @@ def build(output, target, source=ROOT):
         "files": {p.relative_to(root).as_posix(): hashlib.sha256(p.read_bytes()).hexdigest()
                   for p in sorted(root.rglob("*")) if p.is_file()},
     }
+    if pair is not None:
+        if dirty is not False or commit != pair["teaching"]["commit"] or not canonical:
+            raise ValueError("Candidate requires a clean pinned checkout")
+        mapping["packaging/portable-entry.md"] = "SKILL.md"
+        info.update(pair=pair, subjects=["chinese", "social"], mapping=mapping,
+                    canonical_sha256={n: canonical[n] for n in mapping})
     (root / "bundle-manifest.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
     verify(root)
     archive = root.parent / f"vmax-chinese-teaching-{target}-{version}.zip"

@@ -9,7 +9,12 @@
 
 教學方法、任務路由、階段、核准、文字與品質規則只在 canonical Core／skills 維護。Launcher 只保存 repository 位址、平台識別與本契約的固定讀取位置；Adapter 只處理工具與媒介差異。平台文件中重述的流程不是第二份權威；有差異時依 Manifest 指定的共用規則執行。
 
-## REMOTE 啟動與更新
+## 社會試行載入（含重新讀取）
+
+subject=social 只用受信 release-receipt.json 的 teaching.commit 與 os.commit，禁止 main 回退。依 intent、source_state、approvals 與 lesson_id 選教學或施工入口。以同一 ref 實讀下節第 2 項的必要檔、社會工作流與所需模組，對照來源指紋。更新只讀新受信回條，保留原知識 ID、State、角色、風格、代表頁與 Drive binding。離線包用 mapping 定位章節。REPOSITORY 用完整雙庫執行 strict，禁止用 MODULE.md 代替原檔。
+回條記 platform、runtime_variant、load_mode、repo_version、manifest_version、social_version、雙 SHA 或受信包指紋、loaded_paths、mapping、hash_scope、subject、intent、source_state、approvals、lesson_id、capabilities 與實證、missing_dependencies、status、next。LOADED 不代表 EXECUTED。不能驗指紋標 MANUAL_REFERENCE_CHECK，無圖像能力標 IMAGE_HANDOFF_READY，Drive 不可寫標 PENDING_SYNC。題庫只在受信執行環境按需使用 openpyxl 3.1.x，缺件交接 JSON，不宣稱產生 XLSX。MV 為 PENDING_SOURCE，不阻擋其他產品。
+
+## REMOTE 啟動與更新（國語沿用，社會略過 main 查詢）
 
 1. 以實際 GitHub connector、HTTP／瀏覽讀取或 git 取得 `https://api.github.com/repos/beyelin6/vmax-teaching-skills/commits/main` 的完整 SHA。
 2. 以 `https://raw.githubusercontent.com/beyelin6/vmax-teaching-skills/<SHA>/<path>` 讀本契約、VERSION、V-MAX_MANIFEST.md、V-MAX_BOOTSTRAP.md、core/governance/portable-runtime-policy.md 及對應 adapters/<platform>.md。所有後續文件固定使用同一 SHA；預設以 repository 根目錄解析完整路徑（如 `core/…`、`skills/…`）。技能內以 `references/` 起頭的引用，以該技能檔所在目錄解析，不能以入口或 repository 根目錄直接拼接。例如 `director-designer` 的 `references/director-and-shot-map-spec.md` 在 REMOTE 使用同一 SHA 的 `skills/director-designer/references/director-and-shot-map-spec.md`。LOCAL 以該技能的 SKILL.md、BUNDLED 以該模組的 MODULE.md 所在目錄套用同一規則。

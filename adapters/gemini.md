@@ -54,3 +54,5 @@ Gemini 若要把資料交給 NotebookLM：
 
 ## 社會試行
 App 用受信包，CLI 用固定 checkout。提示語可依工具轉英文，學生文字不變。
+
+社會試行回條依 shared-platform-loading-policy。區分 App 和 CLI，逐項報告查卷、讀圖與影音能力。未執行記 NOT_RUN。

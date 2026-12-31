@@ -7,7 +7,10 @@ description: 國小社會科教學、簡報、學習單與跨成品接續。gemi
 
 版本：1.0
 
-社會科試行專用：由驗收回條取得兩庫完整 SHA，依能力用 REMOTE 固定 commit、BUNDLED 受信包或 REPOSITORY 指定 checkout。實讀同版 core/governance/shared-platform-loading-policy.md、Bootstrap、Manifest 與平台 adapter。缺件回報 BOOTSTRAP_BLOCKED。依能力交付原生圖像或明示待施工稿，不能冒報生成。以下 main 更新段僅供原流程。
+先依明示科目與既有 State 判定 subject、intent。歧義只補問必要資料。自然科不得套用社會課程。subject=social 時，初次、跨階段及更新都只讀操作者外部受信 release-receipt.json，核對兩庫完整 SHA 和本入口指紋。REMOTE 以 teaching.commit 取代 <SHA>，讀 https://raw.githubusercontent.com/beyelin6/vmax-teaching-skills/<SHA>/core/governance/shared-platform-loading-policy.md 並循同版契約載入。無法查核指紋標 MANUAL_REFERENCE_CHECK；缺件 BOOTSTRAP_BLOCKED。停止於此分流，不查 main。已有受信 BUNDLED 或 REPOSITORY 時只用該模式，不重複註冊。
+
+## 以下更新段僅供原國語流程
+
 
 
 規格來源：`https://github.com/beyelin6/vmax-teaching-skills`；platform：`gemini`。

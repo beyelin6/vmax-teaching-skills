@@ -35,7 +35,7 @@ def verify_gemini(root, files, version):
         raise ValueError("Gemini version mismatch")
 
 
-def verify(root):
+def verify(root, *, trusted=None, target=None):
     root = Path(root).resolve()
     manifest = json.loads((root / "bundle-manifest.json").read_text(encoding="utf-8"))
     files = manifest["files"]
@@ -84,6 +84,23 @@ def verify(root):
         for ref in re.findall(r"(?:skills|chatgpt-work)/[\w-]+/MODULE\.md", text):
             if not (root / ref).is_file():
                 raise ValueError(f"Missing module reference {ref} in {path.name}")
+    if trusted is not None:
+        record = trusted["bundles"][target]
+        digest = hashlib.sha256((root / "bundle-manifest.json").read_bytes()).hexdigest()
+        if digest != record["manifest_sha256"] or manifest["target"] != target:
+            raise ValueError("Untrusted bundle-manifest.json or target")
+        pair = trusted["pair"]
+        if (manifest.get("pair") != pair or manifest["source_dirty"] is not False
+                or manifest["source_commit"] != pair["teaching"]["commit"]
+                or manifest["version"] != pair["repo_version"]):
+            raise ValueError("Candidate version mismatch")
+        for src in trusted["required"] + [f"adapters/{target}.md"]:
+            dest = manifest["mapping"].get(src, "").partition("#")[0]
+            if dest not in files or manifest["canonical_sha256"].get(src) != trusted["source"][src]:
+                raise ValueError("Missing social source: "+src)
+            if src.startswith("skills/vmax-social-") and src.endswith("/SKILL.md"):
+                if "version: "+pair["social_version"] not in (root/dest).read_text(encoding="utf8").splitlines():
+                    raise ValueError("Social version mismatch: "+src)
     return manifest
 
 

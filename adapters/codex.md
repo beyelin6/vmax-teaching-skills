@@ -116,3 +116,5 @@ Standalone education-document-design 若不需要課程 Drive Runtime 或 Lesson
 
 ## 社會試行
 讀固定 checkout，執行離線覆蓋檢查並保存退出碼。
+
+社會試行回條依 shared-platform-loading-policy。REPOSITORY 優先，核對雙庫後才用 strict CLI。未執行記 NOT_RUN。

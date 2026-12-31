@@ -28,3 +28,5 @@ PNG／PDF 預設作為視覺基準。若沒有可搜尋的正式文字來源，�
 
 ## 社會試行
 以固定 checkout 執行，回傳實讀版本與逐頁證據。
+
+社會試行回條依 shared-platform-loading-policy。批次僅處理核准頁，回讀 checkpoint，保留 Drive binding。未執行記 NOT_RUN。
