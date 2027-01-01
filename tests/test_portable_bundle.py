@@ -110,7 +110,12 @@ class PortableBundleTests(unittest.TestCase):
             self.assertEqual(left["files"], right["files"])
             self.assertFalse((after / "docs/visual-validation").exists())
             self.assertFalse(list((after / "tests").glob("*.py")))
-            self.assertTrue((after / "tests/workflow-hold-regression-cases.md").is_file())
+            # Claude bundle compacts tests/*.md into one reference file; the
+            # regression cases stay available as anchored sections.
+            relocated = right["relocated_references"]["tests/workflow-hold-regression-cases.md"]
+            self.assertEqual(relocated["destination"],
+                             "tests/BUNDLE_REFERENCE.md#ref-workflow-hold-regression-cases")
+            self.assertTrue((after / "tests/BUNDLE_REFERENCE.md").is_file())
 
     def test_claude_budget_and_lossless_reference_relocation(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -124,7 +129,7 @@ class PortableBundleTests(unittest.TestCase):
             relocated = {n: v["destination"] for n, v in info["relocated_references"].items()}
             # Every retained source exists intact after the documented path transformations.
             for name in names:
-                if name.endswith("/agents/openai.yaml"):
+                if name.endswith("/agents/openai.yaml") or name.endswith(".ps1"):
                     self.assertIn(name, info["excluded_files"])
                     continue
                 data = (ROOT / name).read_bytes()
