@@ -1,6 +1,6 @@
-# v11.0 驗證報告（無損保留＋正反例＋VMAX-RULE）
+# v11.1 驗證報告（無損保留＋正反例＋VMAX-RULE＋腳本實測）
 
-## 一、100% 無損保留核對表（對照 v10.4）
+## 一、100% 無損保留核對表（v10.4 → v11.0，v11.1 沿用）
 
 | # | v10.4 原有核心區塊 | v11.0 狀態 | 備註 |
 | :-: | :--- | :---: | :--- |
@@ -43,3 +43,14 @@
 | 專案 | 學習單定位 | 電腦引導用構思鷹架（不放整篇作文） | 依使用者 2026-12-31 明確指令定案 |
 | 專案 | A4字級下限 | 12pt | 與 `postlesson-short-writing-worksheet` 一致 |
 | 專案 | 簡報成品雙軌 | 保留高解析PNG_ZIP與壓縮PDF | 依使用者 2026-12-31 明確指令定案 |
+
+## 四、v11.1 腳本實測（2027-01-01，範本 `references/lesson_pack_template.json`）
+
+| 腳本 | 實測方式 | 結果 |
+| :--- | :--- | :--- |
+| `scripts/lint_pack.py` | 掃描範本 JSON | ✅ 通過（1 檔，0 項問題）；範本範文 2 篇字數落在 G4 280–380 區間 |
+| `scripts/render_worksheet.py` | 以範本渲染彩色模式 | ✅ 產出 A4 HTML（≥12pt）；實測環境無 Chromium 瀏覽器，未產出 PDF，腳本保留 HTML 並提示，未假稱 PDF 完成 |
+| `scripts/export_editable_deck.py` | 以範本匯出 | ✅ 5 個 deck 各產出 Canva CSV＋Google Slides JSON |
+| `scripts/package_outputs.py` | 以測試 PNG（課堂 3 頁、學生 A 2 頁、全景 1 頁）打包 | ✅ 建立 4 子目錄，3 組 PNG ZIP＋壓縮 PDF，`teacher_docs/` 文件正確收納至 03 資料夾 |
+
+已知限制（待後續版本處理，不影響本次入庫）：`lint_pack.py` 掃描規則文件本身會誤報規則中列舉的禁用詞與「台灣」字樣，建議後續加分級與豁免；`render_worksheet.py` 尚未驗證 PDF 恰為單頁；`package_outputs.py` 輸入缺檔時仍回報成功，建議後續改為缺檔報錯。

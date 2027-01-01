@@ -1,6 +1,6 @@
 # 視覺風格與繁體中文字形 DNA 速查表
 
-本檔讓 `writing-and-slides-architect` v11.0 在無法讀取外部 `視覺風格` 或 `vmax-typography-bridge` 技能的 AI 平台上，仍能獨立生成一致且高可讀性的 16:9 教學簡報與 A4 構思學習單。
+本檔讓 `writing-and-slides-architect` v11.1 在無法讀取外部 `視覺風格` 或 `vmax-typography-bridge` 技能的 AI 平台上，仍能獨立生成一致且高可讀性的 16:9 教學簡報與 A4 構思學習單。
 
 ## 一、三大視覺風格系譜（支援單一主風格或跨頁混搭）
 

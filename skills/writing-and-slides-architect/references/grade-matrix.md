@@ -1,6 +1,6 @@
 # G1–G6 分齡寫作標準與三層句型階梯參考表
 
-本檔為 `writing-and-slides-architect` v11.0 附屬參考資料；主檔 `SKILL.md` 已內嵌核心矩陣，此處補充 `Down / Core / Up` 三層差異化句型階梯與常見年級校準提醒。
+本檔為 `writing-and-slides-architect` v11.1 附屬參考資料；主檔 `SKILL.md` 已內嵌核心矩陣，此處補充 `Down / Core / Up` 三層差異化句型階梯與常見年級校準提醒。
 
 ## 一、G1–G6 分齡字數、配速與修辭紅線
 

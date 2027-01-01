@@ -129,4 +129,4 @@ Claude 僅省略 agents/openai.yaml，將 schemas、tests 及 core/governance、
 2. 在 Gemini 網頁版「技能 → 建立 → 上傳」直接選取輸出目錄 gemini 下的 ZIP。不要上傳 GitHub 整份原始碼或再次包一層資料夾。ZIP 最外層只有一個 SKILL.md 入口。
 3. 匯入後請 Gemini 讀取 VERSION.txt、V-MAX_MANIFEST.md 和本機模組，回報版本。更新時重新建包匯入。不要同時啟用遠端入口。
 
-依 [Google 匯入規範](https://support.google.com/gemini/answer/18977944)，每技能最多 100 檔，本專案建置上限 90 檔。合併參考文件並保留原路徑對照與逐節雜湊，保留教學模組及離線驗證腳本。排除 OpenAI 入口設定、PowerShell 同步、建包與儲存庫檢查、連網下載字型腳本。腳本需平台支援及本機依賴，無法透過技能腳本連網；實際匯入、繪圖及 Drive 能力須另驗。
+依 [Google 匯入規範](https://support.google.com/gemini/answer/18977944)，每技能最多 100 檔，本專案建置上限 90 檔。合併參考文件並保留原路徑對照與逐節雜湊，保留教學模組及離線驗證腳本。排除 OpenAI 入口設定、PowerShell 同步、建包與儲存庫檢查、連網下載字型腳本，以及需本機環境（瀏覽器／Pillow）的作文產線腳本（Gemini 依技能內單檔降級流程處理）。腳本需平台支援及本機依賴，無法透過技能腳本連網；實際匯入、繪圖及 Drive 能力須另驗。

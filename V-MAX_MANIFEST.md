@@ -1,9 +1,9 @@
-# V-MAX Manifest 3.10.26
+# V-MAX Manifest 3.10.27
 
 ## Current Canonical Files
 
 ```yaml
-vmax_manifest_version: 3.10.26
+vmax_manifest_version: 3.10.27
 bootstrap: V-MAX_BOOTSTRAP.md
 continuous_batch_repair: { path: core/governance/continuous-batch-repair-policy.md, current_version: "1.1.2" }
 genre_comprehension_illustration: { path: core/pedagogy/genre-comprehension-illustration-policy.md, current_version: "1.1" }
@@ -39,7 +39,7 @@ director_engine: { path: core/director/director-engine.md, current_version: "2.1
 vqs_quality_validator: { path: skills/vqs-quality-validator/SKILL.md, current_version: "0.2.5" }
 short_writing_presentation: { path: skills/postlesson-short-writing-presentation/SKILL.md, current_version: "1.0.4" }
 short_writing_worksheet: { path: skills/postlesson-short-writing-worksheet/SKILL.md, current_version: "1.4.3" }
-writing_and_slides_architect: { path: skills/writing-and-slides-architect/SKILL.md, current_version: "11.0" }
+writing_and_slides_architect: { path: skills/writing-and-slides-architect/SKILL.md, current_version: "11.1" }
 chinese_visual_presentation_workflow: { path: core/governance/chinese-visual-presentation-workflow.md, current_version: "1.8.0" }
 teacher_review_view: { path: core/ui/teacher-review-view-contract.md, current_version: "1.3" }
 representative_page_selection: { path: schemas/representative-page-selection-profile.md, current_version: 1.1 }

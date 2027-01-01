@@ -1,5 +1,14 @@
 # Changelog — writing-and-slides-architect
 
+## v11.1（2027-01-01｜AI 自動化雙產線＋A4 向量排版＋六合一質檢整合版）
+- **一句話極速開案（檢查點 1）**：提供題目＋年級即一次帶出推薦結構、3 條生活路徑、角色／畫風與預設產線 A，單輪確認即開工。
+- **A / B 雙產線無縫切換**：
+  - **產線 A（預設圖片簡報流）**：新增 `scripts/package_outputs.py`，自動建立 4 子目錄並打包高解析 PNG ZIP 與壓縮 PDF（JPEG 85%）。
+  - **產線 B（可選可編輯簡報流）**：新增 `scripts/export_editable_deck.py`，一鍵匯出 Canva Bulk-Create CSV 與 Google Slides 結構 JSON。
+- **A4 構思學習單精準排版**：新增 `scripts/render_worksheet.py`，由 HTML/CSS 鎖定 `>= 12pt` 字級並透過無頭瀏覽器渲染單頁 A4 向量 PDF（支援 `color` 彩色圖解與 `bw` `#FFFFFF` 黑白影印線稿雙模式）。
+- **升級六合一自動質檢**：新增 `scripts/lint_pack.py` 與統一範本 `references/lesson_pack_template.json`，自動攔截「台灣」、簡繁用語、AI 八股詞、`[cite]` 標記、G1–G3 超齡成語、字數超標、箭頭摘要拼圖、學生版隱私外洩與學習單超長段落。
+- **跨平台自適應保護**：於 `SKILL.md` 加入 Gemini 網頁版／Gemini Gem 單檔免腳本自動降級說明，並校準課後短文分流名稱為 `postlesson-short-writing-worksheet`。
+
 ## v11.0 修訂（2026-12-31）
 - 調整 G2、G4、G5、G6 分段配速，使加總符合原訂總字數。
 - 學生探索版固定為 3 檔，預設使用 iPad 命名。

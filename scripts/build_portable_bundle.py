@@ -69,7 +69,13 @@ GEMINI_KEEP = {"core/schemas/vmax/README.md", "core/schemas/vmax/migrations/READ
                "docs/V-MAX_Quality_Standard.md", "docs/TEACHING_DNA.md",
                "core/ui/text-ui-system-2.md", "runtime/lesson-state.md"}
 GEMINI_SKIP = {"scripts/build_portable_bundle.py", "scripts/validate_repository.py",
-               "skills/traditional-chinese-font-safety/scripts/bootstrap_fonts.py"}
+               "skills/traditional-chinese-font-safety/scripts/bootstrap_fonts.py",
+               # Writing pipeline scripts need a local environment (browser/Pillow);
+               # the skill's Gemini single-file fallback covers this target.
+               "skills/writing-and-slides-architect/scripts/lint_pack.py",
+               "skills/writing-and-slides-architect/scripts/render_worksheet.py",
+               "skills/writing-and-slides-architect/scripts/package_outputs.py",
+               "skills/writing-and-slides-architect/scripts/export_editable_deck.py"}
 
 
 def gemini_groups(names):
