@@ -14,17 +14,7 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/"scripts"))
 from build_portable_bundle import build, TARGETS, source_inventory
-from verify_portable_bundle import verify
-
-LOCK = "1782dca95f07b882eabc76e8c1822b6c01f2e4a96bde53109f800d42964e7d67"
-WORKFLOW = "core/governance/social-studies-workflow.md"
-REQUIRED = ["VERSION","V-MAX_MANIFEST.md","V-MAX_BOOTSTRAP.md",
-            "core/governance/shared-platform-loading-policy.md",
-            "core/governance/portable-runtime-policy.md",WORKFLOW,
-            "skills/vmax-social-teaching/SKILL.md","skills/vmax-social-slides/SKILL.md",
-            "skills/vmax-social-teaching/references/inquiry.md",
-            "skills/vmax-social-teaching/scripts/create_kahoot_xlsx.py"]
-
+from verify_portable_bundle import (Receipt, trusted_receipt, verify, safe, index_hash, REQUIRED, WORKFLOW, LOCK)
 
 def sha(data):
     return hashlib.sha256(data).hexdigest()
@@ -49,23 +39,70 @@ def trusted_file(path,digest):
     return json.loads(data)
 
 
-def ref_for(subject,receipt):
+def ref_for(subject,receipt,*,target=None):
     if subject=="chinese":
         return "main"
     require(subject=="social","SUBJECT_REQUIRED")
-    for key in ("os","teaching"):
-        pin = receipt.get("pair",{}).get(key,{}).get("commit","")
-        require(re.fullmatch("[a-f0-9]{40}",pin),"BOOTSTRAP_BLOCKED: "+key)
-    return receipt["pair"]["teaching"]["commit"]
+    return trusted_receipt(receipt,target)["pair"]["teaching"]["commit"]
 
 
-def remote_read(subject,receipt,paths,fetch):
-    ref = ref_for(subject,receipt)
-    for path in paths:
-        raw = fetch(ref,path)
-        if subject=="social":
-            require(sha(raw)==receipt["source"][path],"Source mismatch: "+path)
-        yield path,sha(raw)
+def paths_for(target):
+    return [*REQUIRED, f"adapters/{target}.md"]
+
+
+def remote_read(subject,receipt,paths,fetch,*,target=None):
+    ref=ref_for(subject,receipt,target=target)
+    require(subject=="social","Social source reader only")
+    source=receipt["source"]
+    names=list(paths)
+    require(set(paths_for(target))<=set(names) and all(safe(n) and n in source for n in names),
+            "Incomplete or unsafe source request")
+    loaded=[]
+    for n in names:
+        raw=fetch(ref,n)
+        require(sha(raw)==source[n],"Source mismatch: "+n)
+        loaded.append((n,source[n]))
+    return loaded
+
+
+def load(subject,state,task,mode,target,receipt=None,fetch=None,archive=None,images=False):
+    """One dispatch path for new work, transitions and reloads. No approval mutation."""
+    previous=state.get("subject")
+    subject=subject or previous
+    require(subject and (not previous or previous==subject),"BLOCKED: subject conflict")
+    if task in ("確認","confirm"):
+        return dict(status="CONTEXT_REQUIRED",approval_granted=False)
+    if subject=="natural":
+        return dict(status="OUT_OF_SCOPE")
+    if subject=="chinese":
+        return dict(status="CHINESE_POLICY",ref="main" if mode=="REMOTE" else None)
+    ref=ref_for(subject,receipt,target=target)
+    require(state.get("receipt_sha256",receipt.sha256)==receipt.sha256,
+            "BLOCKED: prior State needs separate compatibility approval")
+    names=paths_for(target)
+    trace=dict(subject=subject,mode=mode,target=target,task=task,ref=ref,
+               pair=receipt["pair"],receipt_sha256=receipt.sha256,approval_granted=False)
+    if mode=="REMOTE":
+        try:
+            loaded=remote_read(subject,receipt,names,fetch,target=target)
+        except (OSError,ValueError,KeyError,TypeError) as exc:
+            raise ValueError("BLOCKED: "+str(exc)) from exc
+        trace.update(loaded_paths=dict(loaded),status="SOURCE_VERIFIED")
+    elif mode=="BUNDLED":
+        with tempfile.TemporaryDirectory() as tmp:
+            root,m=unpack(archive,target,receipt,Path(tmp))
+            loaded={}
+            for n in names:
+                dest=m["mapping"][n]
+                body=(root/dest.partition("#")[0]).read_bytes()
+                require(body,"Missing content "+dest)
+                loaded[n]=dest
+            trace.update(loaded_paths=loaded,status="OFFLINE_VERIFIED")
+    else:
+        raise ValueError("REPOSITORY requires strict CLI")
+    if task in ("image","repair") and not images:
+        trace.update(next="IMAGE_HANDOFF_READY",render_verified=False)
+    return trace
 
 
 def candidate(lock_path,os_root):
@@ -77,6 +114,7 @@ def candidate(lock_path,os_root):
         require(re.fullmatch("[a-f0-9]{40}",pin) and git(folder,"rev-parse","HEAD").decode().strip()==pin,
                 "Untrusted checkout: "+key)
         require(not git(folder,"status","--porcelain"),"Dirty checkout: "+key)
+        require(git(folder,"rev-parse","HEAD^{tree}").decode().strip()==os.getenv("VMAX_SOCIAL_"+key.upper()+"_TREE"),"Wrong tree")
         old = lock[key]["commit"]
         require(git(folder,"rev-parse",old+"^{tree}").decode().strip()==lock[key]["tree"],"Baseline tree")
         git(folder,"merge-base","--is-ancestor",old,pin)
@@ -104,6 +142,7 @@ def candidate(lock_path,os_root):
 
 
 def unpack(path,target,receipt,directory):
+    trusted_receipt(receipt,target)
     record = receipt["bundles"][target]
     require(sha(path.read_bytes())==record["zip_sha256"],"ZIP digest mismatch: "+path.name)
     prefix = "" if target=="gemini" else "vmax-chinese-teaching/"
@@ -141,13 +180,12 @@ def release(dest,lock,os_root):
             receipt["bundles"][target]=dict(archive=label,zip_sha256=sha(archive.read_bytes()),
                 manifest_sha256=sha(manifest.read_bytes()),files=len(info["files"])+1,
                 launcher=launcher,entry=entry.relative_to(folder).as_posix(),entry_sha256=sha(entry.read_bytes()))
-            with tempfile.TemporaryDirectory() as check:
-                unpack(folder/label,target,receipt,Path(check))
+            # The builder only creates provisional artifacts. No release verification here.
             print(target,label,len(info["files"])+1,sha(archive.read_bytes()),flush=True)
     require(receipt["pair"]==candidate(lock,os_root)["pair"],"Checkout changed")
     path = dest/"release-receipt.json"
     dump(path,receipt)
-    print("Receipt SHA256",sha(path.read_bytes()))
+    print("STRUCTURE_ONLY; review externally",sha(path.read_bytes()),"source index",index_hash(receipt["source"]))
 
 
 if __name__=="__main__":
@@ -159,17 +197,17 @@ if __name__=="__main__":
     test = sub.add_parser("verify")
     test.add_argument("receipt",type=Path)
     test.add_argument("--sha256",required=True)
+    test.add_argument("--target",choices=TARGETS,required=True)
     args = parser.parse_args()
     if args.action=="build":
         release(args.output,args.baseline,args.os_root)
     else:
-        trusted = trusted_file(args.receipt,args.sha256)
-        ref_for("social",trusted)
-        for target in TARGETS:
-            folder = args.receipt.parent/target
-            record = trusted["bundles"][target]
-            trusted_file(folder/"bundle-manifest.json",record["manifest_sha256"])
-            require(sha((folder/record["entry"]).read_bytes())==record["entry_sha256"],"Launcher mismatch")
-            with tempfile.TemporaryDirectory() as tmp:
-                unpack(folder/record["archive"],target,trusted,Path(tmp))
-            print(target,"OFFLINE_VERIFIED")
+        target=args.target
+        trusted=Receipt(args.receipt,args.sha256,target)
+        folder=args.receipt.parent/target
+        record=trusted["bundles"][target]
+        trusted_file(folder/"bundle-manifest.json",record["manifest_sha256"])
+        require(sha((folder/record["entry"]).read_bytes())==record["entry_sha256"],"Launcher mismatch")
+        with tempfile.TemporaryDirectory() as tmp:
+            unpack(folder/record["archive"],target,trusted,Path(tmp))
+        print(target,"OFFLINE_VERIFIED")

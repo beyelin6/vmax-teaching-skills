@@ -1,4 +1,5 @@
 """Verify bundle bytes and internal module references; no network or dependencies."""
+import os
 import argparse
 import hashlib
 import json
@@ -35,24 +36,130 @@ def verify_gemini(root, files, version):
         raise ValueError("Gemini version mismatch")
 
 
+LOCK = "1782dca95f07b882eabc76e8c1822b6c01f2e4a96bde53109f800d42964e7d67"
+WORKFLOW = "core/governance/social-studies-workflow.md"
+REQUIRED = ["VERSION","V-MAX_MANIFEST.md","V-MAX_BOOTSTRAP.md",
+            "core/governance/shared-platform-loading-policy.md",
+            "core/governance/portable-runtime-policy.md",WORKFLOW,
+            "skills/vmax-social-teaching/SKILL.md","skills/vmax-social-slides/SKILL.md",
+            "skills/vmax-social-teaching/references/inquiry.md",
+            "skills/vmax-social-teaching/scripts/create_kahoot_xlsx.py"]
+
+
+def require(ok,message):
+    if not ok:
+        raise ValueError(message)
+
+
+def safe(name):
+    return isinstance(name,str) and not re.search(r"[:\\#\x00-\x1f]",name) and not set(name.split("/")) & {"",".",".."}
+
+
+def unique(items):
+    result=dict(items)
+    require(len(items)==len(result),"Duplicate JSON key")
+    return result
+
+
+def digest(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def index_hash(index):
+    return digest(json.dumps(index,sort_keys=True,separators=(",",":")).encode())
+
+
+class Receipt:
+    """An immutable snapshot checked against independent operator pins before use."""
+    __slots__ = ("_data","target","sha256")
+
+    def __init__(self,path,expected,target):
+        require(target in TARGET_PROFILES and re.fullmatch("[0-9a-f]{64}",expected or ""),"Missing target or digest")
+        data=Path(path).read_bytes()
+        require(digest(data)==expected,"External receipt digest mismatch")
+        r=json.loads(data,object_pairs_hook=unique)
+        pair=r["pair"]
+        for key in ("os","teaching"):
+            for field,suffix in (("commit","SHA"),("tree","TREE")):
+                pin=os.getenv("VMAX_SOCIAL_"+key.upper()+"_"+suffix,"")
+                require(re.fullmatch("[a-f0-9]{40}",pin) and pair[key][field]==pin,"Untrusted "+key+" "+field)
+        require(r["baseline_sha256"]==LOCK and pair["repo_version"]=="0.5.16" and
+                pair["manifest_version"]=="3.10.25" and pair["social_version"]=="2027.3.1" and
+                pair["workflow_sha256"]=="8306772a55bb9b5a0b3b2e91e59e634bd5d87ec41cfbe8e9f90d9724126e3799","Invalid versions")
+        src=r["source"]
+        require(index_hash(src)==os.getenv("VMAX_SOCIAL_SOURCE_SHA256") and
+                all(safe(n) and re.fullmatch("[a-f0-9]{64}",h) for n,h in src.items()),"Source inventory mismatch")
+        require(r["required"]==REQUIRED and set(REQUIRED)<=src.keys() and
+                src[WORKFLOW]==pair["workflow_sha256"] and set(r["bundles"])==set(TARGET_PROFILES),"Missing canonical sources")
+        for t,rec in r["bundles"].items():
+            launcher=("chatgpt-work/vmax-teaching-skills/SKILL.md" if t=="chatgpt" else
+                      f"launchers/vmax-teaching-skills-{t}/SKILL.md")
+            require(rec["launcher"]==launcher and rec["entry_sha256"]==src[launcher] and
+                    f"adapters/{t}.md" in src and safe(rec["archive"]) and "/" not in rec["archive"] and
+                    rec["entry"]=="REMOTE/"+launcher.split("/")[1]+"/SKILL.md" and
+                    rec["archive"]==f"{t}-SOCIAL-2027.3.1-0.5.16-candidate.zip" and
+                    all(re.fullmatch("[a-f0-9]{64}",rec[k]) for k in ("zip_sha256","manifest_sha256")),"Invalid target "+t)
+        for k,v in (("_data",data),("target",target),("sha256",expected)):
+            object.__setattr__(self,k,v)
+
+    def __setattr__(self,k,v):
+        raise AttributeError("Immutable receipt")
+
+    def __getitem__(self,k):
+        return json.loads(self._data)[k]
+
+
+def trusted_receipt(obj,target):
+    require(type(obj) is Receipt and obj.target==target,"Validated release receipt and explicit target required")
+    return obj
+
+
 def verify(root, *, trusted=None, target=None):
+    trusted_receipt(trusted,target)
+    root=Path(root).resolve()
+    path=root/"bundle-manifest.json"
+    require(not path.is_symlink() and digest(path.read_bytes())==trusted["bundles"][target]["manifest_sha256"],
+            "Untrusted bundle-manifest.json; affected mapping includes skills/vmax-social-teaching/MODULE.md and social slides")
+    info=structure_only(root)
+    pair=trusted["pair"]
+    require(info.get("pair")==pair and info["target"]==target and info["source_dirty"] is False
+            and info["source_commit"]==pair["teaching"]["commit"] and info["version"]==pair["repo_version"]
+            and info["subjects"]==["chinese","social"],"Candidate version mismatch")
+    src=trusted["source"]
+    mapping=info["mapping"]
+    require(set(mapping)==set(src)-set(info["excluded_files"]) and
+            info["canonical_sha256"]=={k:src[k] for k in mapping},"Incomplete source mapping")
+    require(set(REQUIRED+[f"adapters/{target}.md"])<=mapping.keys(),"Required mapping missing")
+    for name,dest in mapping.items():
+        file,anchor,section=dest.partition("#")
+        require(safe(file) and file in info["files"] and
+                (not anchor or info["relocated_references"][name]["destination"]==dest),"Bad mapping "+name)
+        if name.startswith("skills/vmax-social-") and name.endswith("/SKILL.md"):
+            require("version: "+pair["social_version"] in (root/file).read_text(encoding="utf8").splitlines(),name)
+    info["verification_scope"]="OFFLINE_VERIFIED"
+    return info
+
+
+def structure_only(root):
     root = Path(root).resolve()
-    manifest = json.loads((root / "bundle-manifest.json").read_text(encoding="utf-8"))
+    require(not any(p.is_symlink() for p in root.rglob("*")),"Symlink disallowed")
+    manifest = json.loads((root / "bundle-manifest.json").read_bytes(),object_pairs_hook=unique)
     files = manifest["files"]
     profile = TARGET_PROFILES[manifest["target"]]
     count = len([p for p in root.rglob("*") if p.is_file()])
     if profile["build_budget"] is not None and count > profile["build_budget"]:
         raise ValueError(f"Target file budget exceeded: {count} > {profile['build_budget']} (platform maximum {profile['max_files']})")
     for name, digest in files.items():
+        require(safe(name),"Unsafe bundle path "+name)
         path = (root / name).resolve()
         if not path.is_relative_to(root) or not path.is_file():
             raise ValueError(f"Missing or unsafe bundle file: {name}")
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Bundle hash mismatch: {name}")
     actual = {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file()
-              and "__pycache__" not in p.parts and p.name != "bundle-manifest.json"}
+              and p != root/"bundle-manifest.json"}
     if actual != set(files):
-        raise ValueError("Unlisted bundle files")
+        raise ValueError("Unlisted bundle files: "+str(actual ^ set(files)))
     if manifest["target"] == "gemini":
         verify_gemini(root, files, manifest["version"])
     for original, info in manifest.get("relocated_references", {}).items():
@@ -84,29 +191,25 @@ def verify(root, *, trusted=None, target=None):
         for ref in re.findall(r"(?:skills|chatgpt-work)/[\w-]+/MODULE\.md", text):
             if not (root / ref).is_file():
                 raise ValueError(f"Missing module reference {ref} in {path.name}")
-    if trusted is not None:
-        record = trusted["bundles"][target]
-        digest = hashlib.sha256((root / "bundle-manifest.json").read_bytes()).hexdigest()
-        if digest != record["manifest_sha256"] or manifest["target"] != target:
-            raise ValueError("Untrusted bundle-manifest.json or target")
-        pair = trusted["pair"]
-        if (manifest.get("pair") != pair or manifest["source_dirty"] is not False
-                or manifest["source_commit"] != pair["teaching"]["commit"]
-                or manifest["version"] != pair["repo_version"]):
-            raise ValueError("Candidate version mismatch")
-        for src in trusted["required"] + [f"adapters/{target}.md"]:
-            dest = manifest["mapping"].get(src, "").partition("#")[0]
-            if dest not in files or manifest["canonical_sha256"].get(src) != trusted["source"][src]:
-                raise ValueError("Missing social source: "+src)
-            if src.startswith("skills/vmax-social-") and src.endswith("/SKILL.md"):
-                if "version: "+pair["social_version"] not in (root/dest).read_text(encoding="utf8").splitlines():
-                    raise ValueError("Social version mismatch: "+src)
+    manifest["verification_scope"]="STRUCTURE_ONLY"
     return manifest
 
 
-if __name__ == "__main__":
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("root", type=Path)
-    args = parser.parse_args()
-    info = verify(args.root)
-    print(f"Bundle integrity passed: {info['target']} {info['version']}")
+if __name__=="__main__":
+    parser=argparse.ArgumentParser()
+    parser.add_argument("root",type=Path)
+    parser.add_argument("--structure-only",action="store_true")
+    parser.add_argument("--receipt",type=Path)
+    parser.add_argument("--sha256")
+    parser.add_argument("--target",choices=TARGET_PROFILES)
+    args=parser.parse_args()
+    if args.receipt or args.sha256 or args.target:
+        if args.structure_only or not all((args.receipt,args.sha256,args.target)):
+            parser.error("Supply receipt, digest and target together")
+        info=verify(args.root,trusted=Receipt(args.receipt,args.sha256,args.target),target=args.target)
+    else:
+        info=structure_only(args.root)
+        if not args.structure_only and ("social" in info.get("subjects",[]) or info.get("pair") or
+                any(args.root.rglob("vmax-social-*")) or "SOCIAL" in (args.root/"SKILL.md").read_text(encoding="utf8")):
+            parser.error("STRUCTURE_ONLY: social modules require external receipt, digest and target")
+    print(info["verification_scope"],info["target"],info["version"])

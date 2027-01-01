@@ -7,7 +7,7 @@ import subprocess
 import zipfile
 from pathlib import Path
 
-from verify_portable_bundle import verify, TARGET_PROFILES
+from verify_portable_bundle import structure_only, TARGET_PROFILES
 
 ROOT = Path(__file__).resolve().parents[1]
 TARGETS = tuple(TARGET_PROFILES)
@@ -198,7 +198,7 @@ def build(output, target, source=ROOT, *, pair=None, canonical=None):
         info.update(pair=pair, subjects=["chinese", "social"], mapping=mapping,
                     canonical_sha256={n: canonical[n] for n in mapping})
     (root / "bundle-manifest.json").write_text(json.dumps(info, ensure_ascii=False, indent=2), encoding="utf-8")
-    verify(root)
+    structure_only(root)
     archive = root.parent / f"vmax-chinese-teaching-{target}-{version}.zip"
     with zipfile.ZipFile(archive, "x", compression=zipfile.ZIP_DEFLATED) as bundle:
         for p in sorted(root.rglob("*")):

@@ -4,7 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/"packaging"))
-from social_release import ref_for, remote_read, sha, trusted_file, REQUIRED, ROOT, TARGETS
+from social_release import load, ref_for, remote_read, sha, trusted_file, REQUIRED, ROOT, TARGETS
 
 
 class Trial(unittest.TestCase):
@@ -16,17 +16,21 @@ class Trial(unittest.TestCase):
         def fetch(ref,path):
             calls.append(ref)
             return payload
-        for _ in range(2):
-            list(remote_read("social",r,["file"],fetch))
-        with self.assertRaises(ValueError):
-            list(remote_read("social",r,["file"],lambda ref,path:b"modified"))
-        r["pair"]["os"]["commit"]=""
-        with self.assertRaises(ValueError):
-            list(remote_read("social",r,["file"],fetch))
-        self.assertEqual(calls,["a"*40]*2)
+        for target in (None,"chatgpt"):
+            with self.assertRaises(ValueError):
+                list(remote_read("social",r,["file"],fetch,target=target))
+            with self.assertRaises(ValueError):
+                ref_for("social",r,target=target)
+        self.assertEqual(calls,[])
         self.assertEqual(ref_for("chinese",r),"main")
         with self.assertRaises(ValueError):
             ref_for("unknown",r)
+
+    def test_subject_conflict(self):
+        with self.assertRaises(ValueError):
+            load("social",{"subject":"chinese"},"reload","REMOTE","chatgpt")
+        self.assertEqual(load("natural",{},"new","REMOTE","codex")["status"],"OUT_OF_SCOPE")
+        self.assertFalse(load("social",{},"確認","REMOTE","codex")["approval_granted"])
 
     def test_receipt_requires_external_digest(self):
         with TemporaryDirectory() as tmp:

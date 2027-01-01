@@ -14,7 +14,7 @@ from jsonschema import Draft202012Validator
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 from build_portable_bundle import build, rewrite, source_inventory
-from verify_portable_bundle import verify
+from verify_portable_bundle import structure_only
 
 
 class PortableBundleTests(unittest.TestCase):
@@ -23,7 +23,7 @@ class PortableBundleTests(unittest.TestCase):
             for target in ("claude", "chatgpt", "antigravity", "codex", "gemini"):
                 with self.subTest(target=target):
                     root, archive = build(tmp, target)
-                    manifest = verify(root)
+                    manifest = structure_only(root)
                     for skill, filename in (
                         ("director-designer", "director-and-shot-map-spec.md"),
                         ("character-group-visual-comparison", "page-type-and-layout-rules.md"),
@@ -52,7 +52,7 @@ class PortableBundleTests(unittest.TestCase):
                     with zipfile.ZipFile(archive) as bundle:
                         bundle.extractall(unpack)
                     extracted = unpack if target == "gemini" else unpack / "vmax-chinese-teaching"
-                    subprocess.run([sys.executable, str(extracted / "scripts/verify_portable_bundle.py"), str(extracted)], cwd=unpack, check=True, capture_output=True)
+                    subprocess.run([sys.executable, str(extracted / "scripts/verify_portable_bundle.py"), str(extracted), "--structure-only"], cwd=unpack, check=True, capture_output=True)
                     with self.assertRaises(FileExistsError):
                         build(tmp, target)
 
@@ -103,7 +103,7 @@ class PortableBundleTests(unittest.TestCase):
             (cache / "junk.pyc").write_bytes(b"cache")
             before, _ = build(Path(tmp) / "git-output", "claude")
             after, _ = build(Path(tmp) / "archive-output", "claude", source)
-            left, right = verify(before), verify(after)
+            left, right = structure_only(before), structure_only(after)
             self.assertEqual(right["source_commit"], "unknown")
             self.assertIsNone(right["source_dirty"])
             self.assertEqual(right["source_kind"], "archive")
@@ -115,7 +115,7 @@ class PortableBundleTests(unittest.TestCase):
     def test_claude_budget_and_lossless_reference_relocation(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, archive = build(tmp, "claude")
-            info = verify(root)
+            info = structure_only(root)
             with zipfile.ZipFile(archive) as z:
                 self.assertLessEqual(len(z.infolist()), 190)
                 self.assertTrue(all(not item.is_dir() for item in z.infolist()))
@@ -143,14 +143,14 @@ class PortableBundleTests(unittest.TestCase):
             for index in range(201):
                 (root / f"extra-{index}.txt").write_text("extra")
             with self.assertRaisesRegex(ValueError, "file budget exceeded"):
-                verify(root)
+                structure_only(root)
 
     def test_non_compact_targets_keep_supported_source_files(self):
         with tempfile.TemporaryDirectory() as tmp:
             names, _, _, _ = source_inventory(ROOT)
             for target in ("chatgpt", "antigravity", "codex"):
                 root, _ = build(tmp, target)
-                info = verify(root)
+                info = structure_only(root)
                 self.assertEqual(info["relocated_references"], {})
                 self.assertEqual(info["excluded_files"], [])
                 expected = {n[:-8] + "MODULE.md" if n.endswith("/SKILL.md") else n for n in names}
@@ -159,7 +159,7 @@ class PortableBundleTests(unittest.TestCase):
     def test_gemini_upload_and_module_inventory(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, archive = build(tmp, "gemini")
-            manifest = verify(root)
+            manifest = structure_only(root)
             with zipfile.ZipFile(archive) as z:
                 self.assertLessEqual(len(z.infolist()), 90)
                 self.assertEqual([n for n in z.namelist() if n.endswith("SKILL.md")], ["SKILL.md"])
@@ -179,14 +179,14 @@ class PortableBundleTests(unittest.TestCase):
             for i in range(91 - len(z.infolist())):
                 (root / f"extra-{i}.txt").write_text("extra")
             with self.assertRaisesRegex(ValueError, "file budget exceeded"):
-                verify(root)
+                structure_only(root)
 
     def test_tampered_source_is_detected(self):
         with tempfile.TemporaryDirectory() as tmp:
             root, _ = build(tmp, "claude")
             (root / "VERSION").write_text("0.0.0")
             with self.assertRaisesRegex(ValueError, "hash mismatch"):
-                verify(root)
+                structure_only(root)
 
     def test_remote_urls_are_not_relocated(self):
         path = "skills/example/SKILL.md"

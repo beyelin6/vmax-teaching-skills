@@ -5,7 +5,7 @@ description: 國小社會科備課、簡報、學習單及多成品接續。製�
 
 # V-MAX 國語與社會教材可攜入口
 
-SOCIAL 2027.3.1｜社會科只用外部受信 release-receipt.json 核對本包 ZIP、雙庫 SHA、mapping 及指紋，更新不得查 main。無法核對時標 MANUAL_REFERENCE_CHECK。缺圖像能力交 IMAGE_HANDOFF_READY，Drive 不可寫保留 State 並標 PENDING_SYNC。題庫須 openpyxl 3.1.x，無執行能力只交 JSON。MV 為 PENDING_SOURCE。社會科依受信回條，實讀 core/governance/social-studies-workflow.md。新課先讀 skills/vmax-social-teaching/SKILL.md，核准稿或簡報局修讀 skills/vmax-social-slides/SKILL.md。不混讀 main。下列國語規則只適用國語。
+SOCIAL 2027.3.1｜社會科只用外部受信 release-receipt.json（須外部提供摘要、雙庫 commit/tree、來源索引摘要及 target，科目衝突拒絕） 核對本包 ZIP、雙庫 SHA、mapping 及指紋，更新不得查 main。無法核對時標 MANUAL_REFERENCE_CHECK。缺圖像能力交 IMAGE_HANDOFF_READY，Drive 不可寫保留 State 並標 PENDING_SYNC。題庫須 openpyxl 3.1.x，無執行能力只交 JSON。MV 為 PENDING_SOURCE。社會科依受信回條，實讀 core/governance/social-studies-workflow.md。新課先讀 skills/vmax-social-teaching/SKILL.md，核准稿或簡報局修讀 skills/vmax-social-slides/SKILL.md。不混讀 main。下列國語規則只適用國語。
 
 版本依同資料夾 VERSION 與 V-MAX_MANIFEST.md。本包所有根目錄路徑相對於本資料夾，內層 MODULE.md 是參考模組，不要再註冊為獨立技能。優先 Adapter：`adapters/{target}.md`。
 
