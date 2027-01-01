@@ -36,7 +36,7 @@ def verify_gemini(root, files, version):
         raise ValueError("Gemini version mismatch")
 
 
-LOCK = "1782dca95f07b882eabc76e8c1822b6c01f2e4a96bde53109f800d42964e7d67"
+LOCK = "63dd89aa04922367517fd62c3bbd14d17cfa8585b2f38a431243107e1f3b6e50"
 WORKFLOW = "core/governance/social-studies-workflow.md"
 REQUIRED = ["VERSION","V-MAX_MANIFEST.md","V-MAX_BOOTSTRAP.md",
             "core/governance/shared-platform-loading-policy.md",
@@ -85,7 +85,7 @@ class Receipt:
                 require(re.fullmatch("[a-f0-9]{40}",pin) and pair[key][field]==pin,"Untrusted "+key+" "+field)
         require(r["baseline_sha256"]==LOCK and pair["repo_version"]=="0.5.16" and
                 pair["manifest_version"]=="3.10.25" and pair["social_version"]=="2027.3.1" and
-                pair["workflow_sha256"]=="8306772a55bb9b5a0b3b2e91e59e634bd5d87ec41cfbe8e9f90d9724126e3799","Invalid versions")
+                pair["workflow_sha256"]=="220d9d144fd86d87c4eb7cc3a414033a294a62af5811f28cd6eaa0d499c1e0c9","Invalid versions")
         src=r["source"]
         require(index_hash(src)==os.getenv("VMAX_SOCIAL_SOURCE_SHA256") and
                 all(safe(n) and re.fullmatch("[a-f0-9]{64}",h) for n,h in src.items()),"Source inventory mismatch")
