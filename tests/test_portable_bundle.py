@@ -129,7 +129,7 @@ class PortableBundleTests(unittest.TestCase):
             relocated = {n: v["destination"] for n, v in info["relocated_references"].items()}
             # Every retained source exists intact after the documented path transformations.
             for name in names:
-                if name.endswith("/agents/openai.yaml"):
+                if name.endswith("/agents/openai.yaml") or name.endswith(".ps1"):
                     self.assertIn(name, info["excluded_files"])
                     continue
                 data = (ROOT / name).read_bytes()

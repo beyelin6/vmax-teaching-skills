@@ -107,7 +107,7 @@ Repository 不保存：
 
 Claude 完整包依實測上傳拒絕訊息採 200 檔上限，建包預算為 190 檔（含 bundle-manifest.json），超過即失敗；ZIP 不加入目錄 entry。各平台設定集中在 scripts/verify_portable_bundle.py 的 TARGET_PROFILES，其餘平台不合併 Markdown 參考文件。
 
-Claude 僅省略 agents/openai.yaml，將 schemas、tests 及 core/governance、visual、director、pedagogy、presentation 的純 Markdown 合併為各目錄 BUNDLE_REFERENCE.md。全部原文保留，只重寫本機路徑為章節引用，逐節 hash 與原路徑對照寫入 manifest；JSON schema 與腳本原路徑不動。沒有停用四學、平板、決策或教學記憶。其他平台 adapter 與 launcher 保留作交接參考，不作 Claude 入口。品質 docs 保留原路徑，tests 回歸案例以合併章節保留。此為檔案及引用驗證，尚未證明 claude.ai 實際上傳或執行成功。
+Claude 僅省略 agents/openai.yaml 與 PowerShell 同步腳本，將 schemas、tests、其他平台 adapter（adapters/claude.md 除外）及 core/governance、visual、director、pedagogy、presentation、character、quality、schemas/vmax/migrations 的純 Markdown 合併為各目錄 BUNDLE_REFERENCE.md。全部原文保留，只重寫本機路徑為章節引用，逐節 hash 與原路徑對照寫入 manifest；JSON schema 與腳本原路徑不動。沒有停用四學、平板、決策或教學記憶。其他平台 adapter 與 launcher 保留作交接參考，不作 Claude 入口。品質 docs 保留原路徑，tests 回歸案例以合併章節保留。此為檔案及引用驗證，尚未證明 claude.ai 實際上傳或執行成功。
 
 ## 改一次規則，五平台重新讀取
 
@@ -129,4 +129,4 @@ Claude 僅省略 agents/openai.yaml，將 schemas、tests 及 core/governance、
 2. 在 Gemini 網頁版「技能 → 建立 → 上傳」直接選取輸出目錄 gemini 下的 ZIP。不要上傳 GitHub 整份原始碼或再次包一層資料夾。ZIP 最外層只有一個 SKILL.md 入口。
 3. 匯入後請 Gemini 讀取 VERSION.txt、V-MAX_MANIFEST.md 和本機模組，回報版本。更新時重新建包匯入。不要同時啟用遠端入口。
 
-依 [Google 匯入規範](https://support.google.com/gemini/answer/18977944)，每技能最多 100 檔，本專案建置上限 90 檔。合併參考文件並保留原路徑對照與逐節雜湊，保留教學模組及離線驗證腳本。排除 OpenAI 入口設定、PowerShell 同步、建包與儲存庫檢查、連網下載字型腳本，以及需本機環境（瀏覽器／Pillow）的作文產線腳本（Gemini 依技能內單檔降級流程處理）。腳本需平台支援及本機依賴，無法透過技能腳本連網；實際匯入、繪圖及 Drive 能力須另驗。
+依 [Google 匯入規範](https://support.google.com/gemini/answer/18977944)，每技能最多 100 檔，本專案建置上限 90 檔。合併參考文件（含 schema 範例 JSON）並保留原路徑對照與逐節雜湊，保留教學模組及離線驗證腳本。排除 OpenAI 入口設定、PowerShell 同步、建包與儲存庫檢查、連網下載字型腳本，以及需本機環境（瀏覽器／Pillow）的作文產線腳本（Gemini 依技能內單檔降級流程處理）。腳本需平台支援及本機依賴，無法透過技能腳本連網；實際匯入、繪圖及 Drive 能力須另驗。

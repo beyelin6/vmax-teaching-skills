@@ -81,6 +81,12 @@ GEMINI_SKIP = {"scripts/build_portable_bundle.py", "scripts/validate_repository.
 def gemini_groups(names):
     groups = {}
     for name in names:
+        if name.endswith(".example.json"):
+            # Schema examples are reference-only; compact them losslessly
+            # into one anchored reference file to stay within file budget.
+            folder = str(Path(name).parent).replace("\\", "/")
+            groups.setdefault(folder + "/BUNDLE_REFERENCE.md", []).append(name)
+            continue
         if not name.endswith(".md") or name in GEMINI_KEEP:
             continue
         if name.startswith("skills/") and name.endswith("/SKILL.md"):
@@ -116,15 +122,22 @@ def build(output, target, source=ROOT):
     excluded = [
         n for n in names
         if (profile["compact_markdown"] and n.endswith("/agents/openai.yaml"))
-        or (target == "gemini" and (Path(n).suffix == ".ps1" or n in GEMINI_SKIP))
+        or (target in {"gemini", "claude"} and Path(n).suffix == ".ps1")
+        or (target == "gemini" and n in GEMINI_SKIP)
     ]
     names = [n for n in names if n not in excluded]
     groups = gemini_groups(names) if target == "gemini" else {}
     if target == "claude":
-        for folder in ("schemas", "core/governance", "core/visual", "core/director", "core/pedagogy", "core/presentation", "tests"):
+        for folder in ("schemas", "core/governance", "core/visual", "core/director", "core/pedagogy", "core/presentation", "core/character", "core/quality", "core/schemas/vmax/migrations", "tests"):
             members = [n for n in names if str(Path(n).parent).replace("\\", "/") == folder and n.endswith(".md")]
             if members:
                 groups[folder + "/BUNDLE_REFERENCE.md"] = members
+        # Other platforms' adapters are handoff reference only in this bundle;
+        # keep adapters/claude.md at its own path.
+        adapters = [n for n in names if str(Path(n).parent).replace("\\", "/") == "adapters"
+                    and n.endswith(".md") and n != "adapters/claude.md"]
+        if adapters:
+            groups["adapters/BUNDLE_REFERENCE.md"] = adapters
     def anchor(name):
         if target == "gemini":
             return "ref-" + hashlib.sha256(name.encode()).hexdigest()[:16]
@@ -176,7 +189,7 @@ def build(output, target, source=ROOT):
     else:
         entry = rewrite(rewrite(entry, modules), relocated)
     if target == "claude":
-        entry += "\n## Claude 上傳包範圍\n\n本包保留全部教學模組，包含四學、平板、決策與教學記憶；未停用任何教學功能。只移除 OpenAI 專用 agents/openai.yaml（不在 Claude 註冊 OpenAI 入口）。schemas、tests 與部分 core 純 Markdown 文件合併至各目錄 BUNDLE_REFERENCE.md；引用中的 #ref-… 指章節，讀取檔名時先去掉 # 後段，再搜尋對應錨點／標記，只讀該節。原始路徑對照與逐節 hash 見 bundle-manifest.json 的 relocated_references。JSON schema 與執行脚本不搬移。\n\n其他平台 adapter、launcher 僅作共用規則引用／交接參考，不是本包安裝入口，不切換本包 BUNDLED 快照。保留品質文件及被引用的回歸案例。Windows 同步工具不在 Claude.ai 執行；需要外部平台能力時依實際工具交接，不假稱已執行。\n"
+        entry += "\n## Claude 上傳包範圍\n\n本包保留全部教學模組，包含四學、平板、決策與教學記憶；未停用任何教學功能。只移除 OpenAI 專用 agents/openai.yaml（不在 Claude 註冊 OpenAI 入口）與 PowerShell 同步腳本。schemas、tests、其他平台 adapter 與部分 core 純 Markdown 文件合併至各目錄 BUNDLE_REFERENCE.md；引用中的 #ref-… 指章節，讀取檔名時先去掉 # 後段，再搜尋對應錨點／標記，只讀該節。原始路徑對照與逐節 hash 見 bundle-manifest.json 的 relocated_references。JSON schema 與執行脚本不搬移。\n\n其他平台 adapter、launcher 僅作共用規則引用／交接參考，不是本包安裝入口，不切換本包 BUNDLED 快照。保留品質文件及被引用的回歸案例。Windows 同步工具不在本包內；需要外部平台能力時依實際工具交接，不假稱已執行。\n"
     (root / "SKILL.md").write_bytes(entry.encode("utf-8"))
     version = (root / destinations.get("VERSION", "VERSION")).read_text().strip()
     info = {
