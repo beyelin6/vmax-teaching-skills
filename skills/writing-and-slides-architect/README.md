@@ -28,7 +28,7 @@ writing-and-slides-architect/
 ## 常用觸發例句
 - 正例：「幫我設計四年級作文《我最喜歡的一堂課》，採故事山結構與 3 條生活分歧路徑。」
 - 正例：「我要給五年級上議論文《小學生該不該帶手機》，請做雙軌簡報與電腦引導用構思學習單。」
-- 分流反例：「依康軒四上國語第 12 課做一張課後短文單。」（應轉由 `vmax-chinese-short-writing-worksheet` 處理）
+- 分流反例：「依康軒四上國語第 12 課做一張課後短文單。」（應轉由 `postlesson-short-writing-worksheet` 處理）
 
 ## 建議放置位置（GitHub）
 建議提交至 `beyelin6/vmax-teaching-skills` 之 `skills/writing-and-slides-architect/` 路徑。

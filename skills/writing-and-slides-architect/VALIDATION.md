@@ -4,7 +4,7 @@
 
 | # | v10.4 原有核心區塊 | v11.0 狀態 | 備註 |
 | :-: | :--- | :---: | :--- |
-| 1 | 適用邊界（分流 `vmax-chinese-short-writing-worksheet`） | 保留 | 明確寫入前言邊界框 |
+| 1 | 適用邊界（分流 `postlesson-short-writing-worksheet`） | 保留 | 明確寫入前言邊界框 |
 | 2 | 4 子目錄結構與命名規範 | 保留 | 補充雙軌留存 PNG ZIP＋壓縮 PDF |
 | 3 | 雙軌簡報（教師 1 檔＋學生 3 獨立檔，頁數不設限） | 保留 | 強化無摘要式全文拼圖鎖 |
 | 4 | G1–G6 分齡字數配速、允許修辭與禁用紅線 | 保留 | 主檔＋`references/grade-matrix.md` 雙處可查 |
@@ -31,7 +31,7 @@
 
 ### 反例 1：單課國語課後短文單（不應誤觸發）
 - **模擬輸入**：「依康軒四上國語第 12 課做一張課後短文單。」
-- **預期與核對結果**：依適用邊界直接分流至 `vmax-chinese-short-writing-worksheet`，不啟動本技能之雙軌簡報流程 ✅
+- **預期與核對結果**：依適用邊界直接分流至 `postlesson-short-writing-worksheet`，不啟動本技能之雙軌簡報流程 ✅
 
 ## 三、VMAX-RULE 衝突檢查
 
@@ -39,7 +39,7 @@
 | :--- | :--- | :--- | :--- |
 | 全域 | 語言 | 繁體中文（臺灣） | 與 `vmax-bridge` 範例一致，無衝突 |
 | 全域 | 地區用字 | 臺灣（不使用「台灣」） | 依使用者 2026-12-31 明確指令定案 |
-| 專案 | 學生版隱私 | 絕不放標準答案與教師備註 | 與 `vmax-chinese-short-writing-worksheet` 一致 |
+| 專案 | 學生版隱私 | 絕不放標準答案與教師備註 | 與 `postlesson-short-writing-worksheet` 一致 |
 | 專案 | 學習單定位 | 電腦引導用構思鷹架（不放整篇作文） | 依使用者 2026-12-31 明確指令定案 |
-| 專案 | A4字級下限 | 12pt | 與 `vmax-chinese-short-writing-worksheet` 一致 |
+| 專案 | A4字級下限 | 12pt | 與 `postlesson-short-writing-worksheet` 一致 |
 | 專案 | 簡報成品雙軌 | 保留高解析PNG_ZIP與壓縮PDF | 依使用者 2026-12-31 明確指令定案 |
