@@ -82,12 +82,18 @@ def load(subject,state,task,mode,target,receipt=None,fetch=None,archive=None,ima
     names=paths_for(target)
     trace=dict(subject=subject,mode=mode,target=target,task=task,ref=ref,
                pair=receipt["pair"],receipt_sha256=receipt.sha256,approval_granted=False)
+    render = task in ("image", "repair")
+    trace.update(image_capability=images is True, render_verified=False)
     if mode=="REMOTE":
+        # The pinned inventory is a conservative closure, including referenced assets.
+        if render and images is True:
+            names = sorted(receipt["source"])
+            require("skills/vmax-image-renderer/SKILL.md" in names, "BLOCKED: missing renderer")
         try:
             loaded=remote_read(subject,receipt,names,fetch,target=target)
         except (OSError,ValueError,KeyError,TypeError) as exc:
             raise ValueError("BLOCKED: "+str(exc)) from exc
-        trace.update(loaded_paths=dict(loaded),status="SOURCE_VERIFIED")
+        trace.update(loaded_paths=dict(loaded),status="SOURCE_VERIFIED",scope="bootstrap")
     elif mode=="BUNDLED":
         with tempfile.TemporaryDirectory() as tmp:
             root,m=unpack(archive,target,receipt,Path(tmp))
@@ -97,10 +103,12 @@ def load(subject,state,task,mode,target,receipt=None,fetch=None,archive=None,ima
                 body=(root/dest.partition("#")[0]).read_bytes()
                 require(body,"Missing content "+dest)
                 loaded[n]=dest
-            trace.update(loaded_paths=loaded,status="OFFLINE_VERIFIED")
+            trace.update(loaded_paths=loaded,status="OFFLINE_VERIFIED",scope="bundle")
     else:
         raise ValueError("REPOSITORY requires strict CLI")
-    if task in ("image","repair") and not images:
+    if render and images is True:
+        trace.update(next="RENDER_READY", scope="render_dependencies")
+    elif render:
         trace.update(next="IMAGE_HANDOFF_READY",render_verified=False)
     return trace
 
